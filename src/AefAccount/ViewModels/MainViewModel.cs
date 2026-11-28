@@ -927,8 +927,8 @@ public sealed class MainViewModel : INotifyPropertyChanged
         var classes = data.Operators.Select(item => item.Class).Where(item => !string.IsNullOrWhiteSpace(item)).Distinct().OrderBy(item => item).ToList();
         var selectedElementKey = SelectedElement?.Key ?? FilterAllKey;
         var selectedClassKey = SelectedClass?.Key ?? FilterAllKey;
-        ReplaceOptions(ElementOptions, BuildValueOptions(elements!));
-        ReplaceOptions(ClassOptions, BuildValueOptions(classes!));
+        ReplaceOptions(ElementOptions, BuildValueOptions(elements!, "element"));
+        ReplaceOptions(ClassOptions, BuildValueOptions(classes!, "class"));
         SelectedElement = ElementOptions.FirstOrDefault(item => item.Key == selectedElementKey) ?? ElementOptions[0];
         SelectedClass = ClassOptions.FirstOrDefault(item => item.Key == selectedClassKey) ?? ClassOptions[0];
 
@@ -949,10 +949,15 @@ public sealed class MainViewModel : INotifyPropertyChanged
         UpdateFreshness();
     }
 
-    private static List<LocalizedOption> BuildValueOptions(IEnumerable<string> values) =>
+    private static List<LocalizedOption> BuildValueOptions(IEnumerable<string> values, string? prefix = null) =>
     [
         new LocalizedOption { Key = FilterAllKey, LabelKey = "filter_all" },
-        .. values.Select(value => new LocalizedOption { Key = value, Fallback = value }),
+        .. values.Select(value => new LocalizedOption
+        {
+            Key = value,
+            LabelKey = prefix is null ? null : $"{prefix}_{value.ToLowerInvariant().Replace(' ', '_').Replace('-', '_')}",
+            Fallback = value,
+        }),
     ];
 
     private static void ReplaceOptions<T>(ObservableCollection<T> target, IEnumerable<T> values)
@@ -985,7 +990,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
             if (elementKey != FilterAllKey && op.Element != elementKey) return false;
             if (classKey != FilterAllKey && op.Class != classKey) return false;
             return query.Length == 0 ||
-                   $"{op.Name} {op.DisplayName} {op.WeaponName} {op.Class} {op.Element}".Contains(query, StringComparison.OrdinalIgnoreCase);
+                   $"{op.Name} {op.DisplayName} {op.WeaponName} {op.Class} {op.Element} {op.ClassText} {op.ElementText}".Contains(query, StringComparison.OrdinalIgnoreCase);
         }).ToList();
 
         filtered = (SelectedSort?.Key ?? "rarity") switch

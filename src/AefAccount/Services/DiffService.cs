@@ -398,7 +398,7 @@ public static class DiffService
             : $"{op.WeaponName} R{op.WeaponRefine ?? 0} {L.T("level_short")}{op.WeaponLevel ?? 0} B{op.WeaponBreakthrough ?? 0}";
 
     private static string OperatorDescription(OperatorModel op) =>
-        $"{op.Rarity ?? 0}★ {op.Element ?? "—"} {op.Class ?? "—"}, P{op.Potential}, {L.T("level_short")}{op.Level?.ToString() ?? "—"}, E{op.Evolve ?? 0}";
+        $"{op.Rarity ?? 0}★ {op.ElementText} {op.ClassText}, P{op.Potential}, {L.T("level_short")}{op.Level?.ToString() ?? "—"}, E{op.Evolve ?? 0}";
 
     private static string Format(double? value)
     {

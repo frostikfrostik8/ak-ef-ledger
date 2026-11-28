@@ -130,6 +130,19 @@ public sealed class LocalizationService : INotifyPropertyChanged
         }
     }
 
+    /// <summary>
+    /// Переводит значение из API (класс, стихия, тип оружия) по ключу
+    /// <c>prefix_value</c>. Если перевода нет — возвращает исходное значение.
+    /// </summary>
+    public string ApiValue(string prefix, string? value)
+    {
+        if (string.IsNullOrWhiteSpace(value)) return "—";
+        var normalized = value.Trim().ToLowerInvariant().Replace(' ', '_').Replace('-', '_');
+        var key = prefix + "_" + normalized;
+        var translated = this[key];
+        return translated == key ? value : translated;
+    }
+
     public void SetPreference(string code)
     {
         var normalized = NormalizePreference(code);

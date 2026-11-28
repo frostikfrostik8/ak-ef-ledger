@@ -210,11 +210,11 @@
                                                Foreground="{DynamicResource Brush.Paper.Ink}" VerticalAlignment="Center"/>
 
                                     <TextBlock Grid.Row="1" Text="{loc:Loc operator_element}" Style="{StaticResource PaperLabel}" VerticalAlignment="Center"/>
-                                    <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding Element}" Style="{StaticResource PaperMono}"
+                                    <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding ElementText}" Style="{StaticResource PaperMono}"
                                                FontSize="12" Foreground="{DynamicResource Brush.Paper.Ink}" VerticalAlignment="Center"/>
 
                                     <TextBlock Grid.Row="2" Text="{loc:Loc operator_class}" Style="{StaticResource PaperLabel}" VerticalAlignment="Center"/>
-                                    <TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding Class}" Style="{StaticResource PaperMono}"
+                                    <TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding ClassText}" Style="{StaticResource PaperMono}"
                                                FontSize="12" Foreground="{DynamicResource Brush.Paper.Ink}" VerticalAlignment="Center"/>
 
                                     <TextBlock Grid.Row="3" Text="{loc:Loc operator_potential}" Style="{StaticResource PaperLabel}" VerticalAlignment="Center"/>
@@ -257,7 +257,7 @@
                                                        FontFamily="{StaticResource Font.Ui}" FontSize="15" FontWeight="SemiBold"
                                                        Foreground="{DynamicResource Brush.Paper.Ink}" Margin="0,3,0,0"/>
                                             <TextBlock Text="{Binding WeaponSummary}" Style="{StaticResource PaperMono}" Margin="0,3,0,0"/>
-                                            <TextBlock Text="{Binding WeaponGem, Converter={StaticResource LocFormat}, ConverterParameter=operator_gem}" Style="{StaticResource PaperMono}"
+                                            <TextBlock Text="{Binding WeaponGemText, Converter={StaticResource LocFormat}, ConverterParameter=operator_gem}" Style="{StaticResource PaperMono}"
                                                        Margin="0,2,0,0"/>
                                         </StackPanel>
                                         <TextBlock Grid.Column="1" Text="{Binding WeaponRefineText}" Style="{StaticResource PaperMono}"

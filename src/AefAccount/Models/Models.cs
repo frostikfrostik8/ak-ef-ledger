@@ -253,7 +253,11 @@ public sealed class OperatorModel : INotifyPropertyChanged
         "Nature" => "NAT",
         _ => "—",
     };
-    public string Subtitle => $"{Element ?? "—"} · {Class ?? "—"}";
+    public string Subtitle => $"{ElementText} · {ClassText}";
+    public string ElementText => LocalizationService.Instance.ApiValue("element", Element);
+    public string ClassText => LocalizationService.Instance.ApiValue("class", Class);
+    public string WeaponTypeText => LocalizationService.Instance.ApiValue("weapon_type", WeaponType);
+    public string WeaponGemText => LocalizationService.Instance.ApiValue("element", WeaponGem);
     public string LevelChip => L.T("level_chip", Level?.ToString() ?? "—");
     public string WeaponText => WeaponName ?? L.T("gear_not_equipped");
     public string WeaponNameText => WeaponName ?? L.T("gear_not_equipped");
@@ -266,7 +270,7 @@ public sealed class OperatorModel : INotifyPropertyChanged
     public string WeaponSummary =>
         WeaponName == null
             ? L.T("gear_not_equipped")
-            : L.T("weapon_summary", WeaponType ?? "—", WeaponRarity ?? 0, WeaponRefine ?? 0, WeaponLevel ?? 0, WeaponBreakthrough ?? 0);
+            : L.T("weapon_summary", WeaponTypeText, WeaponRarity ?? 0, WeaponRefine ?? 0, WeaponLevel ?? 0, WeaponBreakthrough ?? 0);
     public string SkillLevelsText => string.Join("  ", Skills.Select(skill => $"{skill.Level ?? 0}"));
     public bool HasSkills => Skills.Count > 0;
     public bool HasWeaponSkills => WeaponSkills.Count > 0;
@@ -679,7 +683,15 @@ public sealed class LocalizedOption : INotifyPropertyChanged
     public string Key { get; init; } = "";
     public string? LabelKey { get; init; }
     public string? Fallback { get; init; }
-    public string Label => LabelKey is null ? Fallback ?? Key : L.T(LabelKey);
+    public string Label
+    {
+        get
+        {
+            if (LabelKey is null) return Fallback ?? Key;
+            var translated = L.T(LabelKey);
+            return translated == LabelKey ? Fallback ?? Key : translated;
+        }
+    }
     public event PropertyChangedEventHandler? PropertyChanged;
     public void Refresh() => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(Label)));
 }
