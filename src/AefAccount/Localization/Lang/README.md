@@ -21,7 +21,7 @@ UI translations for AK:EF Ledger live here.
 - **прорыв** — отдельная ветка/talent break, не путать с повышением;
 - **чеканные медали**, а не «плашки»;
 - **уровень исследования** (Exploration Level), а не «World level»;
-- **подозрение** для ресурса `Seek Suspicion`.
+- **вылазка** для режима Etchspace Salvage (`seekSuspicion`).
 
 Значения API (классы, стихии, типы оружия) переводятся по ключам
 `class_*`, `element_*`, `weapon_type_*`; если ключа нет — показывается

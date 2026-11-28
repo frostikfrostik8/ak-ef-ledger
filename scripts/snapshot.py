@@ -799,8 +799,8 @@ def build_counters(detail: dict, extras: dict, achieve_count: int | None) -> dic
     add("credit.current", "Кредиты", credit.get("count"))
     add("credit.max", "Кредиты (макс.)", credit.get("total"))
     add("credit.has_today", "Кредиты получены сегодня", 1 if credit.get("hasToday") else 0)
-    add("seek.current", "Seek Suspicion", seek.get("count"))
-    add("seek.max", "Seek Suspicion (макс.)", seek.get("total"))
+    add("seek.current", "Etchspace Salvage", seek.get("count"))
+    add("seek.max", "Etchspace Salvage (макс.)", seek.get("total"))
 
     for domain in detail.get("domain") or []:
         if not isinstance(domain, dict):
@@ -1984,7 +1984,7 @@ def render_header(snap: dict) -> list[str]:
     )
     lines.append(
         f"- **Кредиты:** {fmt_ratio(snap.get('credit'), snap.get('credit_max'))} · "
-        f"**Seek Suspicion:** {fmt_ratio(snap.get('seek'), snap.get('seek_max'))}"
+        f"**Etchspace Salvage:** {fmt_ratio(snap.get('seek'), snap.get('seek_max'))}"
     )
     if snap.get("main_mission"):
         lines.append(f"- **Текущая миссия:** {snap['main_mission']}")

@@ -153,7 +153,7 @@ public static class DevDataService
             ["stamina.current"] = new() { Key = "stamina.current", Label = "Рассудок", ValueNum = stamina },
             ["stamina.max"] = new() { Key = "stamina.max", Label = "Рассудок (макс.)", ValueNum = 360 },
             ["credit.current"] = new() { Key = "credit.current", Label = "Кредиты", ValueNum = credit },
-            ["seek.current"] = new() { Key = "seek.current", Label = "Seek Suspicion", ValueNum = seek },
+            ["seek.current"] = new() { Key = "seek.current", Label = "Etchspace Salvage", ValueNum = seek },
         };
 
         return new SnapshotData
