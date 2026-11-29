@@ -53,14 +53,14 @@ PC" — this is it.
   snapshots.
 - **Progress** — regions, outposts, collections, Crisis Contract, War Echoes,
   Indie groups and inventory.
-- **Achievements** — search, categories, plated badges, clickable cards with a
+- **Achievements** — search, categories, badges, clickable cards with a
   description and a detail window.
 - **Snapshots** — dense archive, Markdown report and raw JSON.
 - **Settings** — RU/EN interface, test operators, DEV profile, art pack.
 - **Skport key** — a separate first-run screen: masked input `*`, Skport links,
   and **Exit** / **Save** buttons.
-- **Operator art** — an external `operators/` folder with `icon` / `portrait` /
-  `full`; install from a folder, a zip or GitHub Releases.
+- **Operator art** — an external art folder (`assets/operators/`) with `icon` /
+  `portrait` / `full`; install from a folder, a zip or GitHub Releases.
 - **No telemetry** — the app sends no analytics; network is used only for
   explicit snapshots and, if enabled, operator-art downloads.
 
@@ -112,11 +112,11 @@ Viewing, filters, charts and diff work fully offline.
 ## Key and privacy
 
 - The Skport key is entered in the app and stored in `.secrets/` — the active
-  file is one of `endfield_token`, `endfield_token.txt`, `token`, `token.txt`
-  (`SECURITY.md` lists the order).
-- The app never sends the key anywhere or writes it to logs. Only
-  `snapshot.py` passes it to the Skport API; `TokenService` only checks that
-  the active file is non-empty.
+  file is the first non-empty of `endfield_token`, `endfield_token.txt`,
+  `token`, `token.txt` (`SECURITY.md` lists the order).
+- The app never sends the key anywhere or writes it to logs. Only the snapshot
+  scripts (`snapshot.py` and its `sync.py` module) pass it to the Skport API;
+  `TokenService` only checks that the active file is non-empty.
 - `data/aef.db`, `data/snapshots/` and `.secrets/` are not committed.
 - No cloud, no accounts, no analytics. Network is used only for explicit
   snapshots and, if enabled, operator-art downloads.
@@ -146,7 +146,8 @@ fixed art loading/snapshot switching; **v0.4.3** added operator-art caching and
 
 ## Installation (release package)
 
-1. Install **.NET 10 Desktop Runtime** and **Python 3.10+**.
+1. Install **.NET 10 Desktop Runtime** and **Python 3.10+** (Python is needed
+   only for snapshots).
 2. Download the latest release and extract it.
 3. Create the database: `init_db.cmd`.
 4. Paste the Skport key into the first-run window, or into
@@ -193,7 +194,8 @@ snapshot and, optionally, to download missing operator-art images.
 
 **Is it safe to enter the key?**
 The key is stored locally in `.secrets/`, is not logged and is not sent by the
-app. Only `snapshot.py` uses it for the Skport API call.
+app. Only the snapshot scripts (`snapshot.py` / `sync.py`) use it for the
+Skport API call.
 
 **Why are operator arts missing?**
 Official art is copyrighted and large. It is not part of the main app package;

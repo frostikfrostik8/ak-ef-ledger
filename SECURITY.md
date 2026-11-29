@@ -5,17 +5,18 @@
 `AK:EF Ledger` uses a personal Skport token to download account snapshots.
 The token grants full access to the account.
 
-- Store it only in `.secrets/` (the active file is one of
-  `endfield_token`, `endfield_token.txt`, `token`, `token.txt`; the last
-  candidate is the legacy root `token.txt`).
+- Store it only in `.secrets/` — the active file is the first non-empty of
+  `endfield_token`, `endfield_token.txt`, `token`, `token.txt`; the legacy root
+  `token.txt` is checked last.
 - Never paste it into an issue, pull request, screenshot, chat or third-party
   website.
 - `.secrets/`, the root `token.txt` and `*.token` are gitignored in this
   repository and in the release package.
 - The WPF UI never displays the token and never sends it over the network.
   `TokenService` reads the active file only to check that it is non-empty, and
-  saving writes the masked input to that same file. `scripts/snapshot.py` is
-  the only code that passes the token to the official Skport API.
+  saving writes the entered value (masked on screen) to that same file. Only
+  the snapshot scripts — `scripts/snapshot.py` and its `scripts/sync.py`
+  module — pass the token to the official Skport API.
 
 ## Data
 

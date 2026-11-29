@@ -1,7 +1,7 @@
 # Art pack
 
 Operator art lives **outside the exe**. The application reads PNG files from an
-`operators/` folder, so the exe stays ~5.8 MB and the art can be updated,
+`operators/` folder, so the exe stays ~6.3 MB and the art can be updated,
 replaced or removed without rebuilding.
 
 ## Folder layout

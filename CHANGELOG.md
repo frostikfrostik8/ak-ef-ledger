@@ -1,6 +1,6 @@
 # Changelog
 
-## v0.4.5 - UI, Russian content and snapshot resilience (2026-11-29)
+## v0.4.5 - UI, Russian content and snapshot resilience (2026-11-30)
 
 - Roster cards: rarity chevrons replaced with six stars, operator level moved
   to the right side; long labels shorten only when they overflow.
