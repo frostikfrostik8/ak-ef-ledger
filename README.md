@@ -7,7 +7,7 @@
 > snapshot history and dynamics. Built with .NET 10 / WPF and SQLite. No web
 > server, no browser, no telemetry.
 
-![Account overview: resources, progress and diff](docs/screenshots/overview.png)
+![Account overview: resources, progress and diff](docs/screenshots/en/overview.png)
 <sub>AK:EF Ledger v0.4.5 · Windows 11 · 1480×920</sub>
 
 ## What it is
@@ -71,24 +71,25 @@ themselves are not part of the repository. -->
 
 | Overview | Roster |
 |---|---|
-| ![Overview: resources and diff](docs/screenshots/overview.png) | ![Operator roster](docs/screenshots/roster.png) |
+| ![Overview: resources and diff](docs/screenshots/en/overview.png) | ![Operator roster](docs/screenshots/en/roster.png) |
 | <sub>AK:EF Ledger v0.4.5 · 1480×920</sub> | <sub>AK:EF Ledger v0.4.5 · 1480×920</sub> |
 
 | Dynamics | Skport key |
 |---|---|
-| ![Sanity chart and A/B comparison](docs/screenshots/dynamics.png) | ![Skport key screen](docs/screenshots/key.png) |
+| ![Sanity chart and A/B comparison](docs/screenshots/en/dynamics.png) | ![Skport key screen](docs/screenshots/en/key.png) |
 | <sub>AK:EF Ledger v0.4.5 · Sanity · #17 → #23</sub> | <sub>AK:EF Ledger v0.4.5 · 1480×920</sub> |
 
 | Achievements | Snapshots |
 |---|---|
-| ![Clickable achievement cards](docs/screenshots/achievements.png) | ![Snapshot archive](docs/screenshots/snapshots.png) |
-| <sub>AK:EF Ledger v0.4.5 · RU content</sub> | <sub>AK:EF Ledger v0.4.5 · 1480×920</sub> |
+| ![Clickable achievement cards](docs/screenshots/en/achievements.png) | ![Snapshot archive](docs/screenshots/en/snapshots.png) |
+| <sub>AK:EF Ledger v0.4.5 · 164 achievements</sub> | <sub>AK:EF Ledger v0.4.5 · 1480×920</sub> |
 
-![Settings: language and art pack](docs/screenshots/settings.png)
-<sub>AK:EF Ledger v0.4.5 · Windows 11 · 1024×700</sub>
+![Settings: language and art pack](docs/screenshots/en/settings.png)
+<sub>AK:EF Ledger v0.4.5 · Windows 11 · 1480×920</sub>
 
 Screenshots show a local build with an optional art pack; the art files
-themselves are not part of the repository.
+themselves are not part of the repository. Russian screenshots are in
+[README.ru.md](README.ru.md).
 
 ## How it works
 
