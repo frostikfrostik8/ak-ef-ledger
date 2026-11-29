@@ -86,13 +86,18 @@
                                 </Button>
                             </Grid>
 
+                            <ProgressBar Style="{StaticResource AefProgress}" Height="3" Margin="0,8,0,0"
+                                         Minimum="0" Maximum="100"
+                                         Value="{Binding ArtProgress, Mode=OneWay}"
+                                         Visibility="{Binding IsArtBusy, Converter={StaticResource BoolToVisibility}}"/>
+
                             <TextBlock Text="{Binding ArtPathText}" Style="{StaticResource Text.MonoSmall}"
                                        FontSize="9" TextWrapping="Wrap" Margin="0,6,0,0"/>
 
                             <Border Style="{StaticResource Divider}" Margin="0,10,0,4"/>
 
-                            <Grid Height="46">
-                                <StackPanel VerticalAlignment="Center" Margin="0,0,12,0">
+                            <Grid MinHeight="46">
+                                <StackPanel VerticalAlignment="Center" Margin="0,0,60,0">
                                     <TextBlock Text="{loc:Loc settings_art_auto}" Style="{StaticResource Text.H3}" FontSize="13"/>
                                     <TextBlock Text="{loc:Loc settings_art_auto_hint}" Style="{StaticResource Text.Meta}"
                                                FontSize="11" TextWrapping="Wrap"/>
@@ -104,8 +109,11 @@
 
                             <ProgressBar Style="{StaticResource AefProgress}" Height="3" Margin="0,8,0,0"
                                          Minimum="0" Maximum="100"
-                                         Value="{Binding ArtProgress, Mode=OneWay}"
-                                         Visibility="{Binding IsArtBusy, Converter={StaticResource BoolToVisibility}}"/>
+                                         Value="{Binding ArtFetchProgress, Mode=OneWay}"
+                                         Visibility="{Binding IsArtFetching, Converter={StaticResource BoolToVisibility}}"/>
+                            <TextBlock Text="{Binding ArtFetchProgressText}" Style="{StaticResource Text.MonoSmall}"
+                                       FontSize="9" Margin="0,4,0,0"
+                                       Visibility="{Binding IsArtFetching, Converter={StaticResource BoolToVisibility}}"/>
 
                             <Border Style="{StaticResource Divider}" Margin="0,10,0,10"/>
 
@@ -134,9 +142,10 @@
                     <Border Style="{StaticResource PanelBorder}" Padding="18">
                         <StackPanel>
                             <Grid Height="52">
-                                <StackPanel VerticalAlignment="Center">
+                                <StackPanel VerticalAlignment="Center" Margin="0,0,110,0">
                                     <TextBlock Text="{loc:Loc settings_stub_operator}" Style="{StaticResource Text.H3}" FontSize="13"/>
-                                    <TextBlock Text="{loc:Loc settings_stub_operator_hint}" Style="{StaticResource Text.Meta}" FontSize="11"/>
+                                    <TextBlock Text="{loc:Loc settings_stub_operator_hint}" Style="{StaticResource Text.Meta}"
+                                               FontSize="11" TextWrapping="Wrap"/>
                                 </StackPanel>
                                 <Button Style="{StaticResource GhostButton}" HorizontalAlignment="Right"
                                         VerticalAlignment="Center" Command="{Binding AddTestOperatorCommand}">
@@ -147,9 +156,10 @@
                             <Border Style="{StaticResource Divider}" Margin="0,2,0,4"/>
 
                             <Grid Height="52">
-                                <StackPanel VerticalAlignment="Center">
+                                <StackPanel VerticalAlignment="Center" Margin="0,0,110,0">
                                     <TextBlock Text="{loc:Loc settings_vesper}" Style="{StaticResource Text.H3}" FontSize="13"/>
-                                    <TextBlock Text="{loc:Loc settings_vesper_hint}" Style="{StaticResource Text.Meta}" FontSize="11"/>
+                                    <TextBlock Text="{loc:Loc settings_vesper_hint}" Style="{StaticResource Text.Meta}"
+                                               FontSize="11" TextWrapping="Wrap"/>
                                 </StackPanel>
                                 <Button Style="{StaticResource GhostButton}" HorizontalAlignment="Right"
                                         VerticalAlignment="Center" Command="{Binding AddVesperCommand}">
@@ -160,9 +170,10 @@
                             <Border Style="{StaticResource Divider}" Margin="0,2,0,4"/>
 
                             <Grid Height="52">
-                                <StackPanel VerticalAlignment="Center">
+                                <StackPanel VerticalAlignment="Center" Margin="0,0,110,0">
                                     <TextBlock Text="{loc:Loc settings_dev_profile_short}" Style="{StaticResource Text.H3}" FontSize="13"/>
-                                    <TextBlock Text="{loc:Loc settings_dev_profile_short_hint}" Style="{StaticResource Text.Meta}" FontSize="11"/>
+                                    <TextBlock Text="{loc:Loc settings_dev_profile_short_hint}" Style="{StaticResource Text.Meta}"
+                                               FontSize="11" TextWrapping="Wrap"/>
                                 </StackPanel>
                                 <Button Style="{StaticResource GhostButton}" HorizontalAlignment="Right"
                                         VerticalAlignment="Center" Command="{Binding LoadDevProfileCommand}">
@@ -173,9 +184,10 @@
                             <Border Style="{StaticResource Divider}" Margin="0,2,0,4"/>
 
                             <Grid Height="52">
-                                <StackPanel VerticalAlignment="Center">
+                                <StackPanel VerticalAlignment="Center" Margin="0,0,110,0">
                                     <TextBlock Text="{loc:Loc settings_reset_test}" Style="{StaticResource Text.H3}" FontSize="13"/>
-                                    <TextBlock Text="{loc:Loc settings_reset_test_hint}" Style="{StaticResource Text.Meta}" FontSize="11"/>
+                                    <TextBlock Text="{loc:Loc settings_reset_test_hint}" Style="{StaticResource Text.Meta}"
+                                               FontSize="11" TextWrapping="Wrap"/>
                                 </StackPanel>
                                 <Button Style="{StaticResource GhostButton}" HorizontalAlignment="Right"
                                         VerticalAlignment="Center" Command="{Binding ResetTestDataCommand}">
@@ -202,9 +214,9 @@
                                 <Rectangle Width="4" Height="22" Fill="{DynamicResource Brush.Accent}" Margin="0,0,8,0"/>
                                 <TextBlock Text="AK:EF Ledger" Style="{StaticResource Text.H1}" FontSize="24"/>
                             </StackPanel>
-                            <TextBlock Text="Arknights: Endfield · account terminal" Style="{StaticResource Text.Meta}"
+                            <TextBlock Text="{loc:Loc about_tagline}" Style="{StaticResource Text.Meta}"
                                        FontSize="11" Margin="12,4,0,0"/>
-                            <TextBlock Text="v0.4.4" Style="{StaticResource Text.MonoSmall}" Margin="12,8,0,0"/>
+                            <TextBlock Text="{Binding AppVersion, StringFormat=v{0}}" Style="{StaticResource Text.MonoSmall}" Margin="12,8,0,0"/>
 
                             <Border Style="{StaticResource Divider}" Margin="0,14,0,12"/>
 
@@ -212,7 +224,7 @@
                             <TextBlock Text="{Binding DbPath}" Style="{StaticResource Text.MonoSmall}"
                                        FontSize="9" TextWrapping="Wrap" Margin="0,3,0,0"/>
                             <TextBlock Text="{loc:Loc settings_scripts}" Style="{StaticResource Text.Kicker}" FontSize="9" Margin="0,10,0,0"/>
-                            <TextBlock Text="{Binding RepoRoot, StringFormat={}{0}\scripts\snapshot.py}" Style="{StaticResource Text.MonoSmall}"
+                            <TextBlock Text="{Binding ScriptsPath}" Style="{StaticResource Text.MonoSmall}"
                                        FontSize="9" TextWrapping="Wrap" Margin="0,3,0,0"/>
                             <TextBlock Text="{loc:Loc settings_secrets}" Style="{StaticResource Text.Kicker}" FontSize="9" Margin="0,10,0,0"/>
                             <TextBlock Text="{loc:Loc settings_secrets_hint}" Style="{StaticResource Text.MonoSmall}"

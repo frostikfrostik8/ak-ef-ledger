@@ -47,51 +47,9 @@ public sealed class SnapshotSummary
     public int? AchieveCount { get; init; }
     public string? DiffSummary { get; init; }
 
-    public string DiffSummaryText
-    {
-        get
-        {
-            var raw = DiffSummary;
-            if (string.IsNullOrWhiteSpace(raw)) return "";
-            if (LocalizationService.Instance.CurrentLanguage.StartsWith("ru", StringComparison.OrdinalIgnoreCase)) return raw;
-
-            var parts = raw.Split("; ", StringSplitOptions.RemoveEmptyEntries);
-            for (var index = 0; index < parts.Length; index++)
-            {
-                var part = parts[index];
-                var separator = part.IndexOf(" ×", StringComparison.Ordinal);
-                if (separator < 0) separator = part.IndexOf(": ", StringComparison.Ordinal);
-                var name = (separator >= 0 ? part[..separator] : part).Trim();
-                if (!DiffSummaryGroupKeys.TryGetValue(name, out var key)) continue;
-                parts[index] = L.T(key) + (separator >= 0 ? part[separator..] : "");
-            }
-            return string.Join("; ", parts);
-        }
-    }
-
-    private static readonly Dictionary<string, string> DiffSummaryGroupKeys = new(StringComparer.OrdinalIgnoreCase)
-    {
-        ["новые операторы"] = "diff_group_new_operators",
-        ["пропали из ответа"] = "diff_group_removed_operators",
-        ["потенциалы"] = "diff_group_potentials",
-        ["уровни"] = "diff_group_levels",
-        ["пробуждение"] = "diff_group_evolve",
-        ["оружие"] = "diff_group_weapons",
-        ["скиллы"] = "diff_group_skills",
-        ["таланты"] = "diff_group_talents",
-        ["гир"] = "diff_group_gear",
-        ["достижения"] = "diff_group_achievements",
-        ["ресурсы"] = "diff_group_resources",
-        ["ресурсы и прогресс"] = "diff_group_resources",
-        ["домены"] = "diff_group_domains",
-        ["регионы"] = "diff_group_domains",
-        ["поселения"] = "diff_group_settlements",
-        ["аванпосты"] = "diff_group_settlements",
-        ["коллекции"] = "diff_group_collections",
-        ["первый снимок"] = "diff_first_snapshot",
-        ["без изменений"] = "diff_no_changes_short",
-    };
+    public string DiffSummaryText => DiffSummaryCodec.Format(DiffSummary);
     public string? MainMission { get; init; }
+    public string MainMissionText => ContentCatalog.MissionTitle(MainMission);
     public string? CreatedTs { get; init; }
     public string? LastLoginTs { get; init; }
     public string? ReportPath { get; init; }
@@ -99,10 +57,12 @@ public sealed class SnapshotSummary
 
     public DateTimeOffset? TakenAtTime => DateTimeOffset.TryParse(TakenAtServer, out var value) ? value : null;
     public string CreatedText => DateText.FromIso(CreatedTs);
+    public string CreatedTextShort => DateText.FromIsoShort(CreatedTs);
     public string LastLoginText => DateText.FromIso(LastLoginTs);
 
     public string DisplayDate => TakenAtTime?.ToString(AppCulture.DateFormat, AppCulture.Current) ?? "—";
     public string DisplayDateShort => TakenAtTime?.ToString(AppCulture.DateFormatShort, AppCulture.Current) ?? "—";
+    public string DisplayDateCompact => TakenAtTime?.ToString("dd.MM.yy", AppCulture.Current) ?? "—";
     public string DisplayLabel => $"#{Id} · {DisplayDate} · v{GameVersion ?? "?"}";
     public string DisplayLabelShort => $"#{Id} · {TakenAtTime?.ToString("dd.MM", AppCulture.Current) ?? "—"} · v{GameVersion ?? "?"}";
     public string StaminaText => Ratio(Stamina, StaminaMax);
@@ -119,9 +79,14 @@ public sealed class SnapshotSummary
     public double CreditPercent => Percent(Credit, CreditMax);
     public double SeekPercent => Percent(Seek, SeekMax);
 
-    public static string Ratio(int? value, int? max) => value == null && max == null
-        ? "—"
-        : string.Format(AppCulture.Current, "{0:N0} / {1:N0}", value ?? 0, max ?? 0);
+    public static string Ratio(int? value, int? max)
+    {
+        // max = null/0 — не повод рисовать «/ 0»: показываем только значение.
+        if (value == null && max is null or 0) return "—";
+        if (max is null or 0) return value!.Value.ToString("N0", AppCulture.Current);
+        if (value == null) return string.Format(AppCulture.Current, "— / {0:N0}", max.Value);
+        return string.Format(AppCulture.Current, "{0:N0} / {1:N0}", value.Value, max.Value);
+    }
 
     private static double Percent(int? value, int? max) =>
         max is > 0 ? Math.Clamp((value ?? 0) * 100.0 / max.Value, 0, 100) : 0;
@@ -201,6 +166,7 @@ public sealed class OperatorModel : INotifyPropertyChanged
     public string DisplayName => LocalizationService.Instance.CurrentLanguage.StartsWith("ru", StringComparison.OrdinalIgnoreCase)
         ? OperatorArt.RuName(Name)
         : OperatorArt.EnglishName(Name);
+    public string ShortDisplayName => TextShortener.Shorten(DisplayName, 9);
     public string EnglishName => OperatorArt.EnglishName(Name);
     public string? ArtSlug => OperatorArt.Slug(Name, CharId);
     public bool HasLocalArt => OperatorArt.Has(Name, CharId, OperatorArtKind.Portrait);
@@ -259,8 +225,9 @@ public sealed class OperatorModel : INotifyPropertyChanged
     public string WeaponTypeText => LocalizationService.Instance.ApiValue("weapon_type", WeaponType);
     public string WeaponGemText => LocalizationService.Instance.ApiValue("element", WeaponGem);
     public string LevelChip => L.T("level_chip", Level?.ToString() ?? "—");
-    public string WeaponText => WeaponName ?? L.T("gear_not_equipped");
-    public string WeaponNameText => WeaponName ?? L.T("gear_not_equipped");
+    public string WeaponText => WeaponName == null ? L.T("gear_not_equipped") : ContentCatalog.WeaponTitle(WeaponName);
+    public string WeaponNameText => WeaponName == null ? L.T("gear_not_equipped") : ContentCatalog.WeaponTitle(WeaponName);
+    public string ShortWeaponNameText => WeaponName == null ? L.T("gear_not_equipped") : TextShortener.Shorten(ContentCatalog.WeaponTitle(WeaponName), 18);
     public string WeaponRefineText => WeaponRefine is null ? "—" : $"R{WeaponRefine}";
     public string LevelText => Level?.ToString() ?? "—";
     public string PotentialText => $"P{Potential}";
@@ -360,6 +327,7 @@ public sealed class SkillModel
     public int? Max { get; init; }
     public double Percent => Max is > 0 ? Math.Clamp(Level ?? 0, 0, Max.Value) * 100.0 / Max.Value : 0;
     public string LevelText => $"{Level ?? 0}" + (Max is > 0 ? $" / {Max}" : "");
+    public string TypeText => LocalizationService.Instance.ApiValue("skill_type", Type);
 }
 
 public sealed class WeaponSkillModel
@@ -392,10 +360,29 @@ public sealed class AchievementModel
     public int? InitLevel { get; init; }
     public bool IsPlated { get; init; }
     public string? ObtainedTs { get; init; }
-    public string Initial => string.IsNullOrWhiteSpace(Name) ? "?" : Name.TrimStart('"', '“', '”').FirstOrDefault().ToString().ToUpperInvariant();
+
+    public string EnglishName => Name ?? "";
+    public string DisplayName => ContentCatalog.AchievementTitle(Name);
+    public string ShortDisplayName => TextShortener.Shorten(DisplayName, 26);
+    public string DescriptionText => ContentCatalog.AchievementDescription(Name);
+    public string ConditionText => ContentCatalog.AchievementCondition(Name);
+    public string GroupText => ContentCatalog.AchievementGroup(Category);
+    public bool HasDescription => !string.IsNullOrWhiteSpace(DescriptionText);
+    public bool HasCondition => !string.IsNullOrWhiteSpace(ConditionText);
+    public bool HasEnglishName => !string.IsNullOrWhiteSpace(EnglishName) &&
+                                  !EnglishName.Equals(DisplayName, StringComparison.Ordinal);
+    public string DescriptionOrCondition => HasDescription
+        ? DescriptionText
+        : HasCondition
+            ? ConditionText
+            : L.T("achievement_no_description");
+
+    public string Initial => string.IsNullOrWhiteSpace(DisplayName)
+        ? "?"
+        : DisplayName.TrimStart('"', '“', '”', '«').FirstOrDefault().ToString().ToUpperInvariant();
     public string ObtainedText => DateText.FromEpoch(ObtainedTs);
     public string LevelText => L.T("level_chip", Level?.ToString() ?? "—");
-    public string CategoryText => Category ?? "—";
+    public string CategoryText => string.IsNullOrWhiteSpace(Category) ? "—" : GroupText;
 }
 
 public sealed class DomainModel
@@ -473,6 +460,7 @@ public sealed class MetricModel
         "blackbox" or "boxes" => L.T("metric_blackboxes"),
         "piece" => L.T("metric_pieces"),
         "equip_chest" => L.T("metric_equip_chests"),
+        "trstar" => L.T("metric_trstar"),
         _ => Label,
     };
 }
@@ -507,17 +495,7 @@ public sealed class CounterModel
             ? ValueNum.Value.ToString("N0", AppCulture.Current)
             : ValueNum.Value.ToString("N1", AppCulture.Current))
         : ValueText ?? "—";
-    public string DisplayLabel => Key switch
-    {
-        "stamina.current" => L.T("resource_sanity"),
-        "stamina.max" => L.T("counter_sanity_max"),
-        "credit.current" => L.T("resource_credits"),
-        "seek.current" => L.T("resource_seek"),
-        "bp.current" => L.T("counter_bp"),
-        "daily.current" => L.T("counter_daily"),
-        "weekly.current" => L.T("counter_weekly"),
-        _ => Label ?? Key,
-    };
+    public string DisplayLabel => CounterLabelResolver.Resolve(Key, Label);
 }
 
 public sealed class ExtrasModel

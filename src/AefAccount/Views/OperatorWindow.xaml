@@ -5,12 +5,12 @@
         xmlns:controls="clr-namespace:AefAccount.Controls"
         xmlns:loc="clr-namespace:AefAccount.Localization"
         Title="{loc:Loc operator_window_title}"
-        Width="1000" Height="880"
-        MinWidth="840" MinHeight="640"
+        Width="960" Height="820"
+        MinWidth="780" MinHeight="600"
         WindowStartupLocation="CenterOwner"
         WindowStyle="None"
         Background="{DynamicResource Brush.Bg.Canvas}"
-        Foreground="{DynamicResource Brush.Paper.Ink}"
+        Foreground="{DynamicResource Brush.Text}"
         UseLayoutRounding="True"
         SnapsToDevicePixels="True">
     <shell:WindowChrome.WindowChrome>
@@ -19,51 +19,20 @@
     </shell:WindowChrome.WindowChrome>
 
     <Window.Resources>
-        <Style x:Key="PaperPanel" TargetType="Border">
-            <Setter Property="Background" Value="#FFFFFF"/>
-            <Setter Property="BorderBrush" Value="{DynamicResource Brush.Paper.Edge}"/>
+        <Style x:Key="DetailPanel" TargetType="Border">
+            <Setter Property="Background" Value="{DynamicResource Brush.Bg.Raised}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource Brush.Line.Soft}"/>
             <Setter Property="BorderThickness" Value="1"/>
-            <Setter Property="Padding" Value="14"/>
+            <Setter Property="Padding" Value="12"/>
             <Setter Property="SnapsToDevicePixels" Value="True"/>
         </Style>
 
-        <Style x:Key="PaperChip" TargetType="Border">
-            <Setter Property="Background" Value="Transparent"/>
-            <Setter Property="BorderBrush" Value="{DynamicResource Brush.Paper.Edge}"/>
-            <Setter Property="BorderThickness" Value="1"/>
-            <Setter Property="CornerRadius" Value="2"/>
-            <Setter Property="Padding" Value="8,2"/>
-            <Setter Property="Height" Value="22"/>
+        <Style x:Key="DetailLabel" TargetType="TextBlock" BasedOn="{StaticResource Text.Kicker}">
+            <Setter Property="FontSize" Value="9"/>
         </Style>
 
-        <Style x:Key="PaperLabel" TargetType="TextBlock">
-            <Setter Property="FontFamily" Value="{StaticResource Font.Ui}"/>
-            <Setter Property="FontSize" Value="11"/>
-            <Setter Property="FontWeight" Value="SemiBold"/>
-            <Setter Property="Foreground" Value="{DynamicResource Brush.Paper.Muted}"/>
-        </Style>
-
-        <Style x:Key="PaperMono" TargetType="TextBlock">
-            <Setter Property="FontFamily" Value="{StaticResource Font.Mono}"/>
+        <Style x:Key="DetailMono" TargetType="TextBlock" BasedOn="{StaticResource Text.MonoSmall}">
             <Setter Property="FontSize" Value="10"/>
-            <Setter Property="Foreground" Value="{DynamicResource Brush.Paper.Muted}"/>
-        </Style>
-
-        <Style x:Key="PaperProgress" TargetType="ProgressBar">
-            <Setter Property="Height" Value="4"/>
-            <Setter Property="Background" Value="{DynamicResource Brush.Paper.Edge}"/>
-            <Setter Property="Foreground" Value="{DynamicResource Brush.Accent}"/>
-            <Setter Property="BorderThickness" Value="0"/>
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="ProgressBar">
-                        <Grid>
-                            <Border x:Name="PART_Track" Background="{TemplateBinding Background}"/>
-                            <Border x:Name="PART_Indicator" Background="{TemplateBinding Foreground}" HorizontalAlignment="Left"/>
-                        </Grid>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
         </Style>
     </Window.Resources>
 
@@ -86,8 +55,7 @@
                                        Foreground="{DynamicResource Brush.Text.Muted}"
                                        HorizontalAlignment="Center" VerticalAlignment="Center"
                                        Visibility="{Binding HasIconArt, Converter={StaticResource InverseBoolToVisibility}}"/>
-                            <Image Source="{Binding ArtIcon}"
-                                   Stretch="UniformToFill"/>
+                            <Image Source="{Binding ArtIcon}" Stretch="UniformToFill"/>
                         </Grid>
                     </Border>
                     <TextBlock Text="{loc:Loc operator_kicker}" Style="{StaticResource Text.Kicker}" Margin="8,0,0,0"
@@ -103,18 +71,18 @@
             </Grid>
         </Border>
 
-        <Border Grid.Row="1" Margin="16" Background="{DynamicResource Brush.Paper}"
-                BorderBrush="{DynamicResource Brush.Paper.Edge}" BorderThickness="1">
+        <Border Grid.Row="1" Margin="14" Background="{DynamicResource Brush.Bg.Panel}"
+                BorderBrush="{DynamicResource Brush.Line}" BorderThickness="1">
             <Grid>
                 <Grid.RowDefinitions>
-                    <RowDefinition Height="4"/>
+                    <RowDefinition Height="3"/>
                     <RowDefinition Height="*"/>
                 </Grid.RowDefinitions>
 
                 <Rectangle Grid.Row="0" Fill="{DynamicResource Brush.Accent}"/>
 
                 <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
-                    <StackPanel Margin="24">
+                    <StackPanel Margin="20">
 
                         <!-- Header -->
                         <Grid>
@@ -122,61 +90,61 @@
                                 <ColumnDefinition Width="*"/>
                                 <ColumnDefinition Width="Auto"/>
                             </Grid.ColumnDefinitions>
-                            <StackPanel>
-                                <TextBlock Text="{loc:Loc operator_kicker}" Style="{StaticResource PaperMono}" FontSize="9"/>
-                                <TextBlock Text="{Binding DisplayName}" Style="{StaticResource Text.PaperName}" Margin="0,2,0,0"/>
-                                <StackPanel Orientation="Horizontal" Margin="0,2,0,0">
-                                    <TextBlock Text="{Binding EnglishName}" Style="{StaticResource PaperMono}"/>
-                                    <TextBlock Text="  ·  " Style="{StaticResource PaperMono}"/>
-                                    <TextBlock Text="{Binding Subtitle}" Style="{StaticResource PaperMono}"/>
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Text="{loc:Loc operator_kicker}" Style="{StaticResource DetailLabel}"/>
+                                <TextBlock Text="{Binding DisplayName}" Style="{StaticResource Text.H1}"
+                                           FontSize="28" Margin="0,2,0,0" TextWrapping="Wrap"/>
+                                <StackPanel Orientation="Horizontal" Margin="0,3,0,0">
+                                    <TextBlock Text="{Binding EnglishName}" Style="{StaticResource DetailMono}"/>
+                                    <TextBlock Text="  ·  " Style="{StaticResource DetailMono}"/>
+                                    <TextBlock Text="{Binding Subtitle}" Style="{StaticResource DetailMono}"/>
                                 </StackPanel>
-                                <controls:RarityChevrons Rarity="{Binding Rarity}" Margin="0,10,0,0"/>
+                                <controls:RarityStars Rarity="{Binding Rarity}" StarSize="11" Margin="0,8,0,0"/>
                             </StackPanel>
 
-                            <Border Grid.Column="1" Background="{DynamicResource Brush.Accent}" Width="118" Height="78"
+                            <Border Grid.Column="1" Background="{DynamicResource Brush.Accent}" Width="104" Height="64"
                                     VerticalAlignment="Top">
                                 <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
                                     <TextBlock Text="{Binding Level}" FontFamily="{StaticResource Font.Display}"
-                                               FontSize="38" FontWeight="SemiBold"
+                                               FontSize="32" FontWeight="SemiBold"
                                                Foreground="{DynamicResource Brush.Text.OnAccent}"
-                                               HorizontalAlignment="Center" LineHeight="40"/>
-                                    <TextBlock Text="LEVEL" FontFamily="{StaticResource Font.Mono}" FontSize="9"
-                                               FontWeight="Bold" Foreground="{DynamicResource Brush.Text.OnAccent}"
+                                               HorizontalAlignment="Center" LineHeight="34"/>
+                                    <TextBlock Text="{loc:Loc operator_level}" FontFamily="{StaticResource Font.Mono}"
+                                               FontSize="8" FontWeight="Bold"
+                                               Foreground="{DynamicResource Brush.Text.OnAccent}"
                                                HorizontalAlignment="Center"/>
                                 </StackPanel>
                             </Border>
                         </Grid>
 
-                        <Border Background="{DynamicResource Brush.Paper.Edge}" Height="1" Margin="0,20,0,20"/>
+                        <Border Style="{StaticResource Divider}" Margin="0,14,0,14"/>
 
                         <!-- Hero + stats -->
                         <Grid>
                             <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="330"/>
+                                <ColumnDefinition Width="280"/>
                                 <ColumnDefinition Width="*"/>
                             </Grid.ColumnDefinitions>
 
-                            <!-- Media: double frame -->
                             <Border Grid.Column="0" Background="{Binding ElementTintHex, Converter={StaticResource HexBrush}}"
-                                    BorderBrush="{DynamicResource Brush.Paper.Ink}" BorderThickness="1" Padding="3">
-                                <Border BorderBrush="#FFFFFFFF" BorderThickness="1" ClipToBounds="True">
-                                    <Grid Height="430">
+                                    BorderBrush="{DynamicResource Brush.Line.Strong}" BorderThickness="1" Padding="2">
+                                <Border BorderBrush="{DynamicResource Brush.Line}" BorderThickness="1" ClipToBounds="True">
+                                    <Grid Height="360">
                                         <TextBlock Text="{Binding Initial}" FontFamily="{StaticResource Font.Display}"
-                                                   FontSize="64" FontWeight="SemiBold"
-                                                   Foreground="{DynamicResource Brush.Paper.Faint}"
+                                                   FontSize="58" FontWeight="SemiBold"
+                                                   Foreground="{DynamicResource Brush.Text.Faint}"
                                                    HorizontalAlignment="Center" VerticalAlignment="Center"
                                                    Visibility="{Binding HasFullArt, Converter={StaticResource InverseBoolToVisibility}}"/>
-                                        <Image Source="{Binding ArtFull}"
-                                               Stretch="Uniform" Margin="12"
+                                        <Image Source="{Binding ArtFull}" Stretch="Uniform" Margin="8"
                                                RenderOptions.BitmapScalingMode="HighQuality"/>
-                                        <Border Width="26" Height="26" Background="#B3000000"
-                                                HorizontalAlignment="Left" VerticalAlignment="Top" Margin="10">
+                                        <Border Width="24" Height="24" Background="#B3000000"
+                                                HorizontalAlignment="Left" VerticalAlignment="Top" Margin="8">
                                             <TextBlock Text="{Binding ClassCode}" FontFamily="{StaticResource Font.Mono}"
                                                        FontSize="7" FontWeight="Bold" Foreground="White"
                                                        HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                         </Border>
-                                        <Border Width="26" Height="26" Background="{Binding ElementHex, Converter={StaticResource HexBrush}}"
-                                                HorizontalAlignment="Right" VerticalAlignment="Top" Margin="10">
+                                        <Border Width="24" Height="24" Background="{Binding ElementHex, Converter={StaticResource HexBrush}}"
+                                                HorizontalAlignment="Right" VerticalAlignment="Top" Margin="8">
                                             <TextBlock Text="{Binding ElementCode}" FontFamily="{StaticResource Font.Mono}"
                                                        FontSize="6.5" FontWeight="Bold" Foreground="White"
                                                        HorizontalAlignment="Center" VerticalAlignment="Center"/>
@@ -187,89 +155,90 @@
                                 </Border>
                             </Border>
 
-                            <!-- Stats -->
-                            <StackPanel Grid.Column="1" Margin="24,0,0,0">
-                                <TextBlock Text="{loc:Loc operator_stats}" Style="{StaticResource PaperMono}" FontSize="9"/>
-                                <Grid Margin="0,8,0,0">
+                            <StackPanel Grid.Column="1" Margin="18,0,0,0">
+                                <TextBlock Text="{loc:Loc operator_stats}" Style="{StaticResource DetailLabel}"/>
+                                <Grid Margin="0,6,0,0">
                                     <Grid.ColumnDefinitions>
                                         <ColumnDefinition Width="*"/>
                                         <ColumnDefinition Width="Auto"/>
                                     </Grid.ColumnDefinitions>
                                     <Grid.RowDefinitions>
-                                        <RowDefinition Height="32"/>
-                                        <RowDefinition Height="32"/>
-                                        <RowDefinition Height="32"/>
-                                        <RowDefinition Height="32"/>
-                                        <RowDefinition Height="32"/>
-                                        <RowDefinition Height="32"/>
+                                        <RowDefinition Height="27"/>
+                                        <RowDefinition Height="27"/>
+                                        <RowDefinition Height="27"/>
+                                        <RowDefinition Height="27"/>
+                                        <RowDefinition Height="27"/>
+                                        <RowDefinition Height="27"/>
                                     </Grid.RowDefinitions>
 
-                                    <TextBlock Grid.Row="0" Text="{loc:Loc operator_rarity}" Style="{StaticResource PaperLabel}" VerticalAlignment="Center"/>
+                                    <TextBlock Grid.Row="0" Text="{loc:Loc operator_rarity}" Style="{StaticResource Text.Meta}" FontSize="11" VerticalAlignment="Center"/>
                                     <TextBlock Grid.Row="0" Grid.Column="1" Text="{Binding Rarity, StringFormat={}{0}★}"
-                                               FontFamily="{StaticResource Font.Mono}" FontSize="13" FontWeight="SemiBold"
-                                               Foreground="{DynamicResource Brush.Paper.Ink}" VerticalAlignment="Center"/>
+                                               FontFamily="{StaticResource Font.Mono}" FontSize="12" FontWeight="SemiBold"
+                                               Foreground="{Binding RarityHex, Converter={StaticResource HexBrush}}" VerticalAlignment="Center"/>
 
-                                    <TextBlock Grid.Row="1" Text="{loc:Loc operator_element}" Style="{StaticResource PaperLabel}" VerticalAlignment="Center"/>
-                                    <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding ElementText}" Style="{StaticResource PaperMono}"
-                                               FontSize="12" Foreground="{DynamicResource Brush.Paper.Ink}" VerticalAlignment="Center"/>
+                                    <TextBlock Grid.Row="1" Text="{loc:Loc operator_element}" Style="{StaticResource Text.Meta}" FontSize="11" VerticalAlignment="Center"/>
+                                    <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding ElementText}" Style="{StaticResource Text.Mono}"
+                                               FontSize="12" VerticalAlignment="Center"/>
 
-                                    <TextBlock Grid.Row="2" Text="{loc:Loc operator_class}" Style="{StaticResource PaperLabel}" VerticalAlignment="Center"/>
-                                    <TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding ClassText}" Style="{StaticResource PaperMono}"
-                                               FontSize="12" Foreground="{DynamicResource Brush.Paper.Ink}" VerticalAlignment="Center"/>
+                                    <TextBlock Grid.Row="2" Text="{loc:Loc operator_class}" Style="{StaticResource Text.Meta}" FontSize="11" VerticalAlignment="Center"/>
+                                    <TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding ClassText}" Style="{StaticResource Text.Mono}"
+                                               FontSize="12" VerticalAlignment="Center"/>
 
-                                    <TextBlock Grid.Row="3" Text="{loc:Loc operator_potential}" Style="{StaticResource PaperLabel}" VerticalAlignment="Center"/>
-                                    <TextBlock Grid.Row="3" Grid.Column="1" Text="{Binding PotentialText}" Style="{StaticResource PaperMono}"
-                                               FontSize="12" Foreground="{DynamicResource Brush.Paper.Ink}" VerticalAlignment="Center"/>
+                                    <TextBlock Grid.Row="3" Text="{loc:Loc operator_potential}" Style="{StaticResource Text.Meta}" FontSize="11" VerticalAlignment="Center"/>
+                                    <TextBlock Grid.Row="3" Grid.Column="1" Text="{Binding PotentialText}" Style="{StaticResource Text.Mono}"
+                                               FontSize="12" VerticalAlignment="Center"/>
 
-                                    <TextBlock Grid.Row="4" Text="{loc:Loc operator_breakthrough}" Style="{StaticResource PaperLabel}" VerticalAlignment="Center"/>
-                                    <TextBlock Grid.Row="4" Grid.Column="1" Text="{Binding EvolveText}" Style="{StaticResource PaperMono}"
-                                               FontSize="12" Foreground="{DynamicResource Brush.Paper.Ink}" VerticalAlignment="Center"/>
+                                    <TextBlock Grid.Row="4" Text="{loc:Loc operator_breakthrough}" Style="{StaticResource Text.Meta}" FontSize="11" VerticalAlignment="Center"/>
+                                    <TextBlock Grid.Row="4" Grid.Column="1" Text="{Binding EvolveText}" Style="{StaticResource Text.Mono}"
+                                               FontSize="12" VerticalAlignment="Center"/>
 
-                                    <TextBlock Grid.Row="5" Text="{loc:Loc operator_obtained}" Style="{StaticResource PaperLabel}" VerticalAlignment="Center"/>
-                                    <TextBlock Grid.Row="5" Grid.Column="1" Text="{Binding AcquiredText}" Style="{StaticResource PaperMono}"
-                                               FontSize="11" Foreground="{DynamicResource Brush.Paper.Ink}" VerticalAlignment="Center"/>
+                                    <TextBlock Grid.Row="5" Text="{loc:Loc operator_obtained}" Style="{StaticResource Text.Meta}" FontSize="11" VerticalAlignment="Center"/>
+                                    <TextBlock Grid.Row="5" Grid.Column="1" Text="{Binding AcquiredText}" Style="{StaticResource Text.MonoSmall}"
+                                               FontSize="10" VerticalAlignment="Center"/>
                                 </Grid>
 
-                                <ItemsControl ItemsSource="{Binding Tags}" Margin="0,12,0,0"
+                                <ItemsControl ItemsSource="{Binding Tags}" Margin="0,8,0,0"
                                               Visibility="{Binding HasTags, Converter={StaticResource BoolToVisibility}}">
                                     <ItemsControl.ItemsPanel>
                                         <ItemsPanelTemplate><WrapPanel/></ItemsPanelTemplate>
                                     </ItemsControl.ItemsPanel>
                                     <ItemsControl.ItemTemplate>
                                         <DataTemplate>
-                                            <Border Style="{StaticResource PaperChip}" Margin="0,0,6,6">
-                                                <TextBlock Text="{Binding}" FontSize="11"
-                                                           Foreground="{DynamicResource Brush.Paper.Muted}"/>
+                                            <Border Style="{StaticResource ChipBorder}" Margin="0,0,5,5" Padding="7,2" Height="20">
+                                                <TextBlock Text="{Binding}" FontSize="10"
+                                                           Foreground="{DynamicResource Brush.Text.Secondary}"/>
                                             </Border>
                                         </DataTemplate>
                                     </ItemsControl.ItemTemplate>
                                 </ItemsControl>
 
-                                <Border Style="{StaticResource PaperPanel}" Padding="14" Margin="0,14,0,0">
+                                <Border Style="{StaticResource DetailPanel}" Padding="12" Margin="0,10,0,0">
                                     <Grid>
                                         <Grid.ColumnDefinitions>
                                             <ColumnDefinition Width="*"/>
                                             <ColumnDefinition Width="Auto"/>
                                         </Grid.ColumnDefinitions>
                                         <StackPanel>
-                                            <TextBlock Text="{loc:Loc operator_weapon}" Style="{StaticResource PaperMono}" FontSize="9"/>
-                                            <TextBlock Text="{Binding WeaponNameText}"
-                                                       FontFamily="{StaticResource Font.Ui}" FontSize="15" FontWeight="SemiBold"
-                                                       Foreground="{DynamicResource Brush.Paper.Ink}" Margin="0,3,0,0"/>
-                                            <TextBlock Text="{Binding WeaponSummary}" Style="{StaticResource PaperMono}" Margin="0,3,0,0"/>
-                                            <TextBlock Text="{Binding WeaponGemText, Converter={StaticResource LocFormat}, ConverterParameter=operator_gem}" Style="{StaticResource PaperMono}"
-                                                       Margin="0,2,0,0"/>
+                                            <TextBlock Text="{loc:Loc operator_weapon}" Style="{StaticResource DetailLabel}"/>
+                                            <controls:ShortTextBlock FullText="{Binding WeaponNameText}"
+                                                                     ShortText="{Binding ShortWeaponNameText}"
+                                                                     FontFamily="{StaticResource Font.Ui}" FontSize="14"
+                                                                     FontWeight="SemiBold" Foreground="{DynamicResource Brush.Text}"
+                                                                     Margin="0,3,0,0" TextTrimming="CharacterEllipsis"/>
+                                            <TextBlock Text="{Binding WeaponSummary}" Style="{StaticResource DetailMono}" Margin="0,3,0,0"/>
+                                            <TextBlock Text="{Binding WeaponGemText, Converter={StaticResource LocFormat}, ConverterParameter=operator_gem}"
+                                                       Style="{StaticResource DetailMono}" Margin="0,2,0,0"/>
                                         </StackPanel>
-                                        <TextBlock Grid.Column="1" Text="{Binding WeaponRefineText}" Style="{StaticResource PaperMono}"
-                                                   FontSize="18" Foreground="{DynamicResource Brush.Paper.Ink}"
+                                        <TextBlock Grid.Column="1" Text="{Binding WeaponRefineText}" Style="{StaticResource Text.Mono}"
+                                                   FontSize="16" Foreground="{DynamicResource Brush.Text}"
                                                    VerticalAlignment="Top"/>
                                     </Grid>
                                 </Border>
-                                <ItemsControl ItemsSource="{Binding WeaponSkills}" Margin="0,8,0,0"
+                                <ItemsControl ItemsSource="{Binding WeaponSkills}" Margin="0,6,0,0"
                                               Visibility="{Binding HasWeaponSkills, Converter={StaticResource BoolToVisibility}}">
                                     <ItemsControl.ItemTemplate>
                                         <DataTemplate>
-                                            <TextBlock Text="{Binding Display}" Style="{StaticResource PaperMono}" Margin="0,1,0,0"/>
+                                            <TextBlock Text="{Binding Display}" Style="{StaticResource DetailMono}" Margin="0,1,0,0"/>
                                         </DataTemplate>
                                     </ItemsControl.ItemTemplate>
                                 </ItemsControl>
@@ -277,24 +246,24 @@
                         </Grid>
 
                         <!-- Gear -->
-                        <TextBlock Text="{loc:Loc operator_gear}" Style="{StaticResource PaperMono}" FontSize="9" Margin="0,24,0,8"/>
+                        <TextBlock Text="{loc:Loc operator_gear}" Style="{StaticResource DetailLabel}" Margin="0,18,0,7"/>
                         <ItemsControl ItemsSource="{Binding GearSlots}">
                             <ItemsControl.ItemsPanel>
                                 <ItemsPanelTemplate><UniformGrid Columns="5"/></ItemsPanelTemplate>
                             </ItemsControl.ItemsPanel>
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate>
-                                    <Border Style="{StaticResource PaperPanel}" Padding="11" Margin="0,0,8,0" MinHeight="104">
+                                    <Border Style="{StaticResource DetailPanel}" Padding="9" Margin="0,0,6,0" MinHeight="88">
                                         <StackPanel>
-                                            <TextBlock Text="{Binding Label}" Style="{StaticResource PaperMono}" FontSize="9"/>
+                                            <TextBlock Text="{Binding Label}" Style="{StaticResource DetailLabel}"/>
                                             <TextBlock Text="{Binding Name}" FontFamily="{StaticResource Font.Ui}"
-                                                       FontSize="12" FontWeight="SemiBold"
-                                                       Foreground="{DynamicResource Brush.Paper.Ink}"
-                                                       TextWrapping="Wrap" Margin="0,5,0,0"/>
-                                            <TextBlock Text="{Binding Meta}" Style="{StaticResource PaperMono}" Margin="0,3,0,0"/>
-                                            <TextBlock Text="{Binding Suit}" Style="{StaticResource PaperMono}" FontSize="9"
-                                                       TextWrapping="Wrap" Margin="0,3,0,0"
-                                                       Foreground="{DynamicResource Brush.Paper.Faint}"/>
+                                                       FontSize="11.5" FontWeight="SemiBold"
+                                                       Foreground="{DynamicResource Brush.Text}"
+                                                       TextWrapping="Wrap" Margin="0,4,0,0"/>
+                                            <TextBlock Text="{Binding Meta}" Style="{StaticResource DetailMono}" Margin="0,3,0,0"/>
+                                            <TextBlock Text="{Binding Suit}" Style="{StaticResource DetailMono}" FontSize="9"
+                                                       TextWrapping="Wrap" Margin="0,2,0,0"
+                                                       Foreground="{DynamicResource Brush.Text.Faint}"/>
                                         </StackPanel>
                                     </Border>
                                 </DataTemplate>
@@ -302,69 +271,69 @@
                         </ItemsControl>
 
                         <!-- Skills -->
-                        <TextBlock Text="{loc:Loc operator_skills}" Style="{StaticResource PaperMono}" FontSize="9" Margin="0,24,0,8"/>
-                        <Border Style="{StaticResource PaperPanel}" Padding="14">
+                        <TextBlock Text="{loc:Loc operator_skills}" Style="{StaticResource DetailLabel}" Margin="0,18,0,7"/>
+                        <Border Style="{StaticResource DetailPanel}" Padding="12">
                             <StackPanel>
                                 <ItemsControl ItemsSource="{Binding Skills}"
                                               Visibility="{Binding HasSkills, Converter={StaticResource BoolToVisibility}}">
                                     <ItemsControl.ItemTemplate>
                                         <DataTemplate>
-                                            <Grid Margin="0,4">
+                                            <Grid Margin="0,3">
                                                 <Grid.ColumnDefinitions>
                                                     <ColumnDefinition Width="*"/>
-                                                    <ColumnDefinition Width="150"/>
-                                                    <ColumnDefinition Width="62"/>
+                                                    <ColumnDefinition Width="140"/>
+                                                    <ColumnDefinition Width="54"/>
                                                 </Grid.ColumnDefinitions>
                                                 <StackPanel>
                                                     <TextBlock Text="{Binding Name}" FontFamily="{StaticResource Font.Ui}"
-                                                               FontSize="12" FontWeight="SemiBold"
-                                                               Foreground="{DynamicResource Brush.Paper.Ink}"/>
-                                                    <TextBlock Text="{Binding Type}" Style="{StaticResource PaperMono}" FontSize="9"/>
+                                                               FontSize="11.5" FontWeight="SemiBold"
+                                                               Foreground="{DynamicResource Brush.Text}"/>
+                                                    <TextBlock Text="{Binding TypeText}" Style="{StaticResource DetailMono}" FontSize="9"/>
                                                 </StackPanel>
-                                                <ProgressBar Grid.Column="1" Style="{StaticResource PaperProgress}"
+                                                <ProgressBar Grid.Column="1" Style="{StaticResource AefProgress}"
                                                              Value="{Binding Percent, Mode=OneWay}"
-                                                             VerticalAlignment="Center" Margin="12,0"/>
+                                                             VerticalAlignment="Center" Margin="10,0"/>
                                                 <TextBlock Grid.Column="2" Text="{Binding LevelText}" HorizontalAlignment="Right"
-                                                           FontFamily="{StaticResource Font.Mono}" FontSize="12"
-                                                           Foreground="{DynamicResource Brush.Paper.Ink}"/>
+                                                           FontFamily="{StaticResource Font.Mono}" FontSize="11"
+                                                           Foreground="{DynamicResource Brush.Text}"/>
                                             </Grid>
                                         </DataTemplate>
                                     </ItemsControl.ItemTemplate>
                                 </ItemsControl>
-                                <TextBlock Text="{loc:Loc operator_no_skills}" Style="{StaticResource PaperMono}"
+                                <TextBlock Text="{loc:Loc operator_no_skills}" Style="{StaticResource DetailMono}"
                                            Visibility="{Binding HasSkills, Converter={StaticResource InverseBoolToVisibility}}"/>
                             </StackPanel>
                         </Border>
 
                         <!-- Talents -->
-                        <TextBlock Text="{loc:Loc operator_talents}" Style="{StaticResource PaperMono}" FontSize="9" Margin="0,24,0,8"/>
-                        <UniformGrid Columns="4" Margin="0,0,0,8">
-                            <Border Style="{StaticResource PaperPanel}" Padding="12" Margin="0,0,8,0">
+                        <TextBlock Text="{loc:Loc operator_talents}" Style="{StaticResource DetailLabel}" Margin="0,18,0,7"/>
+                        <UniformGrid Columns="4" Margin="0,0,0,6">
+                            <Border Style="{StaticResource DetailPanel}" Padding="10" Margin="0,0,6,0">
                                 <StackPanel>
-                                    <TextBlock Text="{loc:Loc operator_break}" Style="{StaticResource PaperMono}" FontSize="9"/>
+                                    <TextBlock Text="{loc:Loc operator_break}" Style="{StaticResource DetailLabel}"/>
                                     <TextBlock Text="{Binding Talents.BreakLabel}" FontFamily="{StaticResource Font.Mono}"
-                                               FontSize="14" Foreground="{DynamicResource Brush.Paper.Ink}" Margin="0,4,0,0"/>
+                                               FontSize="13" Foreground="{DynamicResource Brush.Text}" Margin="0,3,0,0"/>
                                 </StackPanel>
                             </Border>
-                            <Border Style="{StaticResource PaperPanel}" Padding="12" Margin="0,0,8,0">
+                            <Border Style="{StaticResource DetailPanel}" Padding="10" Margin="0,0,6,0">
                                 <StackPanel>
-                                    <TextBlock Text="{loc:Loc operator_passive}" Style="{StaticResource PaperMono}" FontSize="9"/>
+                                    <TextBlock Text="{loc:Loc operator_passive}" Style="{StaticResource DetailLabel}"/>
                                     <TextBlock Text="{Binding Talents.PassiveText}" FontFamily="{StaticResource Font.Mono}"
-                                               FontSize="14" Foreground="{DynamicResource Brush.Paper.Ink}" Margin="0,4,0,0"/>
+                                               FontSize="13" Foreground="{DynamicResource Brush.Text}" Margin="0,3,0,0"/>
                                 </StackPanel>
                             </Border>
-                            <Border Style="{StaticResource PaperPanel}" Padding="12" Margin="0,0,8,0">
+                            <Border Style="{StaticResource DetailPanel}" Padding="10" Margin="0,0,6,0">
                                 <StackPanel>
-                                    <TextBlock Text="{loc:Loc operator_factory}" Style="{StaticResource PaperMono}" FontSize="9"/>
+                                    <TextBlock Text="{loc:Loc operator_factory}" Style="{StaticResource DetailLabel}"/>
                                     <TextBlock Text="{Binding Talents.FactoryText}" FontFamily="{StaticResource Font.Mono}"
-                                               FontSize="14" Foreground="{DynamicResource Brush.Paper.Ink}" Margin="0,4,0,0"/>
+                                               FontSize="13" Foreground="{DynamicResource Brush.Text}" Margin="0,3,0,0"/>
                                 </StackPanel>
                             </Border>
-                            <Border Style="{StaticResource PaperPanel}" Padding="12">
+                            <Border Style="{StaticResource DetailPanel}" Padding="10">
                                 <StackPanel>
-                                    <TextBlock Text="{loc:Loc operator_ship}" Style="{StaticResource PaperMono}" FontSize="9"/>
+                                    <TextBlock Text="{loc:Loc operator_ship}" Style="{StaticResource DetailLabel}"/>
                                     <TextBlock Text="{Binding Talents.ShipText}" FontFamily="{StaticResource Font.Mono}"
-                                               FontSize="14" Foreground="{DynamicResource Brush.Paper.Ink}" Margin="0,4,0,0"/>
+                                               FontSize="13" Foreground="{DynamicResource Brush.Text}" Margin="0,3,0,0"/>
                                 </StackPanel>
                             </Border>
                         </UniformGrid>

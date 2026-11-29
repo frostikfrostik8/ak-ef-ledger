@@ -18,13 +18,14 @@ The repository is **public** since v0.4.1; this list remains the release gate.
 
 - [ ] `build.cmd` passes on a clean Windows machine with .NET 10 SDK.
 - [ ] GitHub Actions `build` workflow is green.
-- [ ] `AK-EF-Ledger-v0.4.4-win-x64.zip` extracts, `init_db.cmd` creates the DB,
+- [ ] `AK-EF-Ledger-v0.4.5-win-x64.zip` extracts, `init_db.cmd` creates the DB,
       `launch.cmd` opens the app, DEV profile works without a token.
 - [ ] `lang/ru.json` and `lang/en.json` are present in the release package.
 - [ ] Release package contains no real operator art. Vesper is embedded in
       the exe, so an empty or absent `assets/` folder is expected.
-- [ ] `AkEfLedger.exe` is ~5.8 MB and does not embed real operator art.
-- [ ] Version in `SettingsView.xaml`, csproj and release tag match.
+- [ ] `AkEfLedger.exe` is ~6.2 MB and does not embed real operator art.
+- [ ] Version in csproj/assembly and release tag match; Settings shows the
+      assembly version automatically.
 - [ ] `CHANGELOG.md` and release notes are up to date.
 
 ## Art pack
@@ -50,7 +51,7 @@ The repository is **public** since v0.4.1; this list remains the release gate.
 ## Visibility
 
 - [ ] Repository is still public (`gh repo view --json visibility`).
-- [ ] Release v0.4.4 is the latest public release.
+- [ ] Release v0.4.5 is the latest public release.
 - [ ] Watch issues/security advisories after publication.
 
 ## After publication

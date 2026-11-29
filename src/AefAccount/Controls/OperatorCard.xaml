@@ -30,7 +30,7 @@
         <Grid>
             <Grid.RowDefinitions>
                 <RowDefinition Height="215"/>
-                <RowDefinition Height="38"/>
+                <RowDefinition Height="44"/>
             </Grid.RowDefinitions>
 
             <!-- Media -->
@@ -67,13 +67,27 @@
                            Fill="{Binding ElementHex, Converter={StaticResource HexBrush}}"/>
             </Grid>
 
-            <!-- Footer -->
-            <StackPanel Grid.Row="1" Margin="8,3,8,3">
-                <TextBlock Text="{Binding DisplayName}" FontFamily="{StaticResource Font.Ui}" FontSize="12.5"
-                           FontWeight="SemiBold" Foreground="{DynamicResource Brush.Text}"
-                           TextTrimming="CharacterEllipsis"/>
-                <controls:RarityChevrons Rarity="{Binding Rarity}" Margin="0,2,0,0"/>
-            </StackPanel>
+            <!-- Footer: имя, звёзды слева, уровень справа -->
+            <Grid Grid.Row="1" Margin="8,3,8,4">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel VerticalAlignment="Center" Margin="0,0,6,0">
+                    <controls:ShortTextBlock FullText="{Binding DisplayName}"
+                                             ShortText="{Binding ShortDisplayName}"
+                                             FontFamily="{StaticResource Font.Ui}" FontSize="12.5"
+                                             FontWeight="SemiBold" Foreground="{DynamicResource Brush.Text}"
+                                             TextTrimming="CharacterEllipsis"/>
+                    <controls:RarityStars Rarity="{Binding Rarity}" StarSize="8"
+                                          Margin="0,2,0,0"/>
+                </StackPanel>
+
+                <TextBlock Grid.Column="1" Text="{Binding LevelChip}" VerticalAlignment="Center"
+                           FontFamily="{StaticResource Font.Mono}" FontSize="9.5"
+                           Foreground="{DynamicResource Brush.Text.Muted}"/>
+            </Grid>
         </Grid>
     </Button>
 </UserControl>

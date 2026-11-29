@@ -39,7 +39,7 @@ public static class DiffService
             .Select(item => new DiffLine
             {
                 Kind = DiffKind.Up,
-                Text = $"+ {item.Name} — {OperatorDescription(item)}",
+                Text = $"+ {item.DisplayName} — {OperatorDescription(item)}",
             }).ToList();
     }
 
@@ -52,7 +52,7 @@ public static class DiffService
             .Select(item => new DiffLine
             {
                 Kind = DiffKind.Down,
-                Text = $"− {item.Name} — {OperatorDescription(item)}",
+                Text = $"− {item.DisplayName} — {OperatorDescription(item)}",
             }).ToList();
     }
 
@@ -66,7 +66,7 @@ public static class DiffService
                 result.Add(new DiffLine
                 {
                     Kind = DiffKind.Up,
-                    Text = $"{newOperator.Name}: P{oldOperator.Potential} → P{newOperator.Potential}",
+                    Text = $"{newOperator.DisplayName}: P{oldOperator.Potential} → P{newOperator.Potential}",
                 });
             }
         }
@@ -83,7 +83,7 @@ public static class DiffService
                 result.Add(new DiffLine
                 {
                     Kind = DiffKind.Up,
-                    Text = $"{newOperator.Name}: {L.T("level_short")}{oldOperator.Level?.ToString() ?? "—"} → {newOperator.Level?.ToString() ?? "—"}",
+                    Text = $"{newOperator.DisplayName}: {L.T("level_short")}{oldOperator.Level?.ToString() ?? "—"} → {newOperator.Level?.ToString() ?? "—"}",
                 });
             }
         }
@@ -100,7 +100,7 @@ public static class DiffService
                 result.Add(new DiffLine
                 {
                     Kind = DiffKind.Up,
-                    Text = $"{newOperator.Name}: E{oldOperator.Evolve ?? 0} → E{newOperator.Evolve ?? 0}",
+                    Text = $"{newOperator.DisplayName}: E{oldOperator.Evolve ?? 0} → E{newOperator.Evolve ?? 0}",
                 });
             }
         }
@@ -119,7 +119,7 @@ public static class DiffService
                 result.Add(new DiffLine
                 {
                     Kind = DiffKind.Up,
-                    Text = $"{newOperator.Name}: {WeaponDescription(oldOperator)} → {WeaponDescription(newOperator)}",
+                    Text = $"{newOperator.DisplayName}: {WeaponDescription(oldOperator)} → {WeaponDescription(newOperator)}",
                 });
             }
             else if (oldOperator.WeaponGem != newOperator.WeaponGem)
@@ -127,7 +127,7 @@ public static class DiffService
                 result.Add(new DiffLine
                 {
                     Kind = DiffKind.Up,
-                    Text = $"{newOperator.Name}: {L.T("diff_weapon_gem", oldOperator.WeaponGem ?? "—", newOperator.WeaponGem ?? "—")}",
+                    Text = $"{newOperator.DisplayName}: {L.T("diff_weapon_gem", oldOperator.WeaponGem ?? "—", newOperator.WeaponGem ?? "—")}",
                 });
             }
         }
@@ -150,7 +150,7 @@ public static class DiffService
                 result.Add(new DiffLine
                 {
                     Kind = DiffKind.Up,
-                    Text = $"{newOperator.Name}: {name} {L.T("level_short")}{oldSkill?.Level?.ToString() ?? "—"} → {newSkill?.Level?.ToString() ?? "—"}",
+                    Text = $"{newOperator.DisplayName}: {name} {L.T("level_short")}{oldSkill?.Level?.ToString() ?? "—"} → {newSkill?.Level?.ToString() ?? "—"}",
                 });
             }
         }
@@ -167,7 +167,7 @@ public static class DiffService
                 result.Add(new DiffLine
                 {
                     Kind = DiffKind.Up,
-                    Text = $"{newOperator.Name}: {L.T("diff_breakthrough", oldOperator.Talents.BreakLabel, newOperator.Talents.BreakLabel)}",
+                    Text = $"{newOperator.DisplayName}: {L.T("diff_breakthrough", oldOperator.Talents.BreakLabel, newOperator.Talents.BreakLabel)}",
                 });
             }
             if (oldOperator.Talents.PassiveCount != newOperator.Talents.PassiveCount)
@@ -175,7 +175,7 @@ public static class DiffService
                 result.Add(new DiffLine
                 {
                     Kind = DiffKind.Up,
-                    Text = $"{newOperator.Name}: {L.T("diff_passive", oldOperator.Talents.PassiveCount, newOperator.Talents.PassiveCount)}",
+                    Text = $"{newOperator.DisplayName}: {L.T("diff_passive", oldOperator.Talents.PassiveCount, newOperator.Talents.PassiveCount)}",
                 });
             }
             if (oldOperator.Talents.FactoryCount != newOperator.Talents.FactoryCount)
@@ -183,7 +183,7 @@ public static class DiffService
                 result.Add(new DiffLine
                 {
                     Kind = DiffKind.Up,
-                    Text = $"{newOperator.Name}: {L.T("diff_factory", oldOperator.Talents.FactoryCount, newOperator.Talents.FactoryCount)}",
+                    Text = $"{newOperator.DisplayName}: {L.T("diff_factory", oldOperator.Talents.FactoryCount, newOperator.Talents.FactoryCount)}",
                 });
             }
             if (oldOperator.Talents.ShipCount != newOperator.Talents.ShipCount)
@@ -191,7 +191,7 @@ public static class DiffService
                 result.Add(new DiffLine
                 {
                     Kind = DiffKind.Up,
-                    Text = $"{newOperator.Name}: {L.T("diff_ship", oldOperator.Talents.ShipCount, newOperator.Talents.ShipCount)}",
+                    Text = $"{newOperator.DisplayName}: {L.T("diff_ship", oldOperator.Talents.ShipCount, newOperator.Talents.ShipCount)}",
                 });
             }
         }
@@ -208,7 +208,11 @@ public static class DiffService
         {
             oldGear.TryGetValue(key, out var oldItem);
             newGear.TryGetValue(key, out var newItem);
-            var label = $"{key.Operator}: {oldItem?.SlotLabel ?? newItem?.SlotLabel ?? key.Slot}";
+            var operatorName = OperatorArt.RuName(key.Operator) is { Length: > 0 } ruName &&
+                               LocalizationService.Instance.CurrentLanguage.StartsWith("ru", StringComparison.OrdinalIgnoreCase)
+                ? ruName
+                : key.Operator;
+            var label = $"{operatorName}: {oldItem?.SlotLabel ?? newItem?.SlotLabel ?? key.Slot}";
             if (oldItem == null && newItem != null)
             {
                 result.Add(new DiffLine { Kind = DiffKind.Up, Text = $"+ {label} — {newItem.Display}" });
@@ -235,26 +239,26 @@ public static class DiffService
             result.Add(new DiffLine
             {
                 Kind = DiffKind.Up,
-                Text = $"+ {item.Name} ({item.CategoryText})",
+                Text = $"+ {item.DisplayName} ({item.CategoryText})",
             });
         }
         foreach (var item in previous.Achievements.Where(item => !newAchievements.ContainsKey(item.Id)))
         {
-            result.Add(new DiffLine { Kind = DiffKind.Down, Text = $"− {item.Name}" });
+            result.Add(new DiffLine { Kind = DiffKind.Down, Text = $"− {item.DisplayName}" });
         }
         foreach (var (id, oldItem) in oldAchievements)
         {
             if (!newAchievements.TryGetValue(id, out var newItem)) continue;
             if (!oldItem.IsPlated && newItem.IsPlated)
             {
-                result.Add(new DiffLine { Kind = DiffKind.Up, Text = L.T("diff_plated", newItem.Name) });
+                result.Add(new DiffLine { Kind = DiffKind.Up, Text = L.T("diff_plated", newItem.DisplayName) });
             }
             if (oldItem.Level != newItem.Level)
             {
                 result.Add(new DiffLine
                 {
                     Kind = DiffKind.Up,
-                    Text = $"{newItem.Name}: {L.T("level_short")}{oldItem.Level?.ToString() ?? "—"} → {newItem.Level?.ToString() ?? "—"}",
+                    Text = $"{newItem.DisplayName}: {L.T("level_short")}{oldItem.Level?.ToString() ?? "—"} → {newItem.Level?.ToString() ?? "—"}",
                 });
             }
         }
@@ -395,7 +399,7 @@ public static class DiffService
     private static string WeaponDescription(OperatorModel op) =>
         op.WeaponName == null
             ? "—"
-            : $"{op.WeaponName} R{op.WeaponRefine ?? 0} {L.T("level_short")}{op.WeaponLevel ?? 0} B{op.WeaponBreakthrough ?? 0}";
+            : $"{ContentCatalog.WeaponTitle(op.WeaponName)} R{op.WeaponRefine ?? 0} {L.T("level_short")}{op.WeaponLevel ?? 0} B{op.WeaponBreakthrough ?? 0}";
 
     private static string OperatorDescription(OperatorModel op) =>
         $"{op.Rarity ?? 0}★ {op.ElementText} {op.ClassText}, P{op.Potential}, {L.T("level_short")}{op.Level?.ToString() ?? "—"}, E{op.Evolve ?? 0}";

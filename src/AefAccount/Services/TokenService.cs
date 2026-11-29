@@ -1,5 +1,6 @@
 using System.IO;
 using System.Text;
+using System.Threading;
 
 namespace AefAccount.Services;
 
@@ -67,13 +68,23 @@ public static class TokenService
 
     private static bool IsUsable(string path)
     {
-        try
+        if (!File.Exists(path)) return false;
+
+        // Файл может быть занят антивирусом/редактором ровно в момент старта.
+        // Не показываем экран «ключа нет» из-за временной блокировки: если
+        // файл существует, считаем ключ присутствующим, а ошибку чтения
+        // покажет уже snapshot.py.
+        for (var attempt = 0; attempt < 3; attempt++)
         {
-            return File.Exists(path) && !string.IsNullOrWhiteSpace(File.ReadAllText(path));
+            try
+            {
+                return !string.IsNullOrWhiteSpace(File.ReadAllText(path));
+            }
+            catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
+            {
+                Thread.Sleep(60);
+            }
         }
-        catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
-        {
-            return false;
-        }
+        return true;
     }
 }

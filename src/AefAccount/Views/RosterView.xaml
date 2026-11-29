@@ -37,35 +37,35 @@
                 BorderBrush="{DynamicResource Brush.Line.Soft}" BorderThickness="1"
                 Padding="12,6" Margin="0,0,0,16">
             <Grid>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="Auto"/>
-                </Grid.ColumnDefinitions>
-                <StackPanel Orientation="Horizontal">
-                    <TextBox Style="{StaticResource SearchTextBox}" Width="240" Tag="{loc:Loc roster_search_hint}"
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <WrapPanel Grid.Row="0">
+                    <TextBox Style="{StaticResource SearchTextBox}" Width="220" Tag="{loc:Loc roster_search_hint}"
                              Text="{Binding RosterSearch, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,8,0"/>
-                    <ComboBox Width="96" ItemsSource="{Binding RarityOptions}" SelectedItem="{Binding SelectedRarity}" Margin="0,0,6,0">
+                    <ComboBox Width="92" ItemsSource="{Binding RarityOptions}" SelectedItem="{Binding SelectedRarity}" Margin="0,0,6,0">
                         <ComboBox.ItemTemplate>
                             <DataTemplate><TextBlock Text="{Binding Label}" FontSize="12"/></DataTemplate>
                         </ComboBox.ItemTemplate>
                     </ComboBox>
-                    <ComboBox Width="112" ItemsSource="{Binding ElementOptions}" SelectedItem="{Binding SelectedElement}" Margin="0,0,6,0">
+                    <ComboBox Width="104" ItemsSource="{Binding ElementOptions}" SelectedItem="{Binding SelectedElement}" Margin="0,0,6,0">
                         <ComboBox.ItemTemplate>
                             <DataTemplate><TextBlock Text="{Binding Label}" FontSize="12"/></DataTemplate>
                         </ComboBox.ItemTemplate>
                     </ComboBox>
-                    <ComboBox Width="112" ItemsSource="{Binding ClassOptions}" SelectedItem="{Binding SelectedClass}" Margin="0,0,6,0">
+                    <ComboBox Width="104" ItemsSource="{Binding ClassOptions}" SelectedItem="{Binding SelectedClass}" Margin="0,0,6,0">
                         <ComboBox.ItemTemplate>
                             <DataTemplate><TextBlock Text="{Binding Label}" FontSize="12"/></DataTemplate>
                         </ComboBox.ItemTemplate>
                     </ComboBox>
-                    <ComboBox Width="122" ItemsSource="{Binding SortOptions}" SelectedItem="{Binding SelectedSort}">
+                    <ComboBox Width="118" ItemsSource="{Binding SortOptions}" SelectedItem="{Binding SelectedSort}">
                         <ComboBox.ItemTemplate>
                             <DataTemplate><TextBlock Text="{Binding Label}" FontSize="12"/></DataTemplate>
                         </ComboBox.ItemTemplate>
                     </ComboBox>
-                </StackPanel>
-                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="12,0,0,0">
+                </WrapPanel>
+                <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,6,0,0">
                     <TextBlock Text="{Binding RosterCountText}" Style="{StaticResource Text.Mono}"
                                VerticalAlignment="Center"/>
                     <TextBlock Text="{loc:Loc roster_operators_suffix}" Style="{StaticResource Text.Kicker}"

@@ -91,8 +91,9 @@ METRIC_LABELS = {
 # ---------------------------------------------------------------------------
 
 def reconfigure_stdout() -> None:
-    if hasattr(sys.stdout, "reconfigure"):
-        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8", errors="replace")
 
 
 def now_utc() -> datetime:
@@ -337,8 +338,38 @@ def read_version_file(path: Path) -> str:
 # Сеть
 # ---------------------------------------------------------------------------
 
+def classify_snapshot_error(exc: BaseException) -> str:
+    """Короткий код для UI: текст ошибки не парсим в WPF."""
+    text = str(exc).lower()
+    if isinstance(exc, (TimeoutError,)) or "timed out" in text or "timeout" in text:
+        return "timeout"
+    if isinstance(exc, json.JSONDecodeError):
+        return "server"
+    if isinstance(exc, urllib.error.HTTPError):
+        if exc.code in (400, 401, 403):
+            return "token"
+        if exc.code >= 500:
+            return "server"
+        return "unknown"
+    if "http error 5" in text or "service unavailable" in text:
+        return "server"
+    if "нет токена" in text or "no token" in text or "token" in text:
+        return "token"
+    if (
+        isinstance(exc, urllib.error.URLError)
+        or "getaddrinfo" in text
+        or "name or service not known" in text
+        or "connection refused" in text
+        or "connection reset" in text
+        or "ssl" in text
+    ):
+        return "network"
+    return "unknown"
+
+
 def with_retry(fn, attempts: int = 3, delay: float = 1.5):
     last = None
+    timeout_failures = 0
     for attempt in range(attempts):
         try:
             return fn()
@@ -348,6 +379,11 @@ def with_retry(fn, attempts: int = 3, delay: float = 1.5):
             last = exc
         except (urllib.error.URLError, TimeoutError, OSError) as exc:
             last = exc
+            # Долгий таймаут уже съел время; второй раз ждать 120 с не нужно.
+            if isinstance(exc, TimeoutError) or "timed out" in str(exc).lower():
+                timeout_failures += 1
+                if timeout_failures >= 2:
+                    raise
         if attempt < attempts - 1:
             time.sleep(delay * (attempt + 1))
     raise last  # type: ignore[misc]
@@ -1843,12 +1879,20 @@ def diff_summary(diff: dict | None) -> str:
         parts.append(f"гир ×{len(diff['gear'])}")
     if diff["ach_added"]:
         parts.append(f"достиж. +{len(diff['ach_added'])}")
+    if diff["ach_removed"]:
+        parts.append(f"достиж. −{len(diff['ach_removed'])}")
     if diff["ach_plated"]:
         parts.append(f"плашки +{len(diff['ach_plated'])}")
+    if diff["ach_level"]:
+        parts.append(f"ур. достиж. ×{len(diff['ach_level'])}")
     if diff["counters"]:
         parts.append(f"ресурсы ×{len(diff['counters'])}")
-    if diff["domains"] or diff["settlements"] or diff["collections"]:
-        parts.append("домены")
+    if diff["domains"]:
+        parts.append(f"регионы ×{len(diff['domains'])}")
+    if diff["settlements"]:
+        parts.append(f"аванпосты ×{len(diff['settlements'])}")
+    if diff["collections"]:
+        parts.append(f"коллекции ×{len(diff['collections'])}")
     return "; ".join(parts) if parts else "без изменений"
 
 
@@ -2785,7 +2829,9 @@ def main() -> None:
             cmd_versions(con, args)
         elif args.command == "version-set":
             cmd_version_set(con, args)
-    except (RuntimeError, urllib.error.HTTPError, urllib.error.URLError) as exc:
+    except (RuntimeError, urllib.error.HTTPError, urllib.error.URLError, TimeoutError, OSError, json.JSONDecodeError) as exc:
+        code = classify_snapshot_error(exc)
+        print(f"SNAPSHOT_ERROR:{code}:{exc}", file=sys.stderr)
         raise SystemExit(f"Ошибка API: {exc}") from exc
     finally:
         con.close()

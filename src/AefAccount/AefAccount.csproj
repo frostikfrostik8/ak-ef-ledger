@@ -9,9 +9,9 @@
     <AssemblyName>AkEfLedger</AssemblyName>
     <Product>AK:EF Ledger</Product>
     <Title>AK:EF Ledger</Title>
-    <Version>0.4.4</Version>
-    <FileVersion>0.4.4.0</FileVersion>
-    <AssemblyVersion>0.4.4.0</AssemblyVersion>
+    <Version>0.4.5</Version>
+    <FileVersion>0.4.5.0</FileVersion>
+    <AssemblyVersion>0.4.5.0</AssemblyVersion>
     <ApplicationIcon>Assets\akef.ico</ApplicationIcon>
   </PropertyGroup>
 
@@ -33,6 +33,16 @@
       <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
       <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
     </Content>
+  </ItemGroup>
+
+  <!-- Игровой контент: RU-названия достижений/оружия/миссий и EN-описания.
+       Внешний content/ru.json можно править без пересборки; встроенная
+       копия — резерв. -->
+  <ItemGroup>
+    <None Remove="Localization\Content\content.ru.json" />
+    <Content Include="Localization\Content\content.ru.json" Link="content\ru.json"
+             CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <EmbeddedResource Include="Localization\Content\content.ru.json" />
   </ItemGroup>
 
   <!-- Языковые файлы: внешние lang/*.json рядом с exe + встроенный резерв. -->

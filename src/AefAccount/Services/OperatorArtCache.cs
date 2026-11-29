@@ -8,6 +8,9 @@ namespace AefAccount.Services;
 /// <summary>Что именно нужно догрузить для оператора.</summary>
 public sealed record PendingArt(OperatorModel Operator, bool NeedIcon, bool NeedFull);
 
+/// <summary>Прогресс фоновой догрузки артов: сколько готово из очереди.</summary>
+public sealed record ArtFetchProgress(int Completed, int Total);
+
 /// <summary>
 /// Локальный кэш артов из API. Сначала проверяет локальный арт-пак и уже
 /// скачанный кэш; если арта нет — скачивает avatar/illustration по URL из
@@ -82,11 +85,16 @@ public static class OperatorArtCache
     /// должна быть получена через <see cref="CollectPending"/> на UI-потоке.
     /// Ошибки сети не являются ошибкой приложения.
     /// </summary>
-    public static async Task EnsureAsync(IReadOnlyList<PendingArt> pending, CancellationToken cancellationToken = default)
+    public static async Task EnsureAsync(
+        IReadOnlyList<PendingArt> pending,
+        CancellationToken cancellationToken = default,
+        IProgress<ArtFetchProgress>? progress = null)
     {
         if (string.IsNullOrWhiteSpace(_root) || pending.Count == 0) return;
 
         using var gate = new SemaphoreSlim(4);
+        var completed = 0;
+        var total = pending.Count;
         var tasks = pending.Select(async item =>
         {
             try
@@ -113,6 +121,8 @@ public static class OperatorArtCache
             finally
             {
                 gate.Release();
+                var done = Interlocked.Increment(ref completed);
+                progress?.Report(new ArtFetchProgress(done, total));
             }
         });
 

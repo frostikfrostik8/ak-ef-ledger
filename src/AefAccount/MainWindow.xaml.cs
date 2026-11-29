@@ -101,6 +101,21 @@ public partial class MainWindow : Window
             }
         }
 
+        var achievementArg = Environment.GetCommandLineArgs()
+            .FirstOrDefault(arg => arg.StartsWith("--achievement=", StringComparison.OrdinalIgnoreCase))
+            ?.Split('=', 2)[1];
+        if (!string.IsNullOrWhiteSpace(achievementArg))
+        {
+            var achievement = ViewModel.Data?.Achievements.FirstOrDefault(item =>
+                item.Id.Equals(achievementArg, StringComparison.OrdinalIgnoreCase) ||
+                (item.Name?.Contains(achievementArg, StringComparison.OrdinalIgnoreCase) ?? false) ||
+                item.DisplayName.Contains(achievementArg, StringComparison.OrdinalIgnoreCase));
+            if (achievement != null)
+            {
+                new AchievementWindow(achievement) { Owner = this }.Show();
+            }
+        }
+
         var testArg = Environment.GetCommandLineArgs()
             .FirstOrDefault(arg => arg.StartsWith("--test=", StringComparison.OrdinalIgnoreCase))
             ?.Split('=', 2)[1];
@@ -114,6 +129,9 @@ public partial class MainWindow : Window
                 break;
             case "dev":
                 ViewModel.LoadDevProfileCommand.Execute(null);
+                break;
+            case "snapshotfail":
+                ViewModel.TakeSnapshotCommand.Execute(null);
                 break;
         }
 

@@ -1,0 +1,1504 @@
+{
+  "_meta": {
+    "source": "inbox/_glossary_work/content.json + inbox/ru/achievements + inbox/ru/weapons",
+    "generated": "2026-11-29",
+    "achievements": 164,
+    "weapons": 30,
+    "unresolved": [],
+    "unverified_titles": [
+      "\"A Good Marriage Needs Good Kohl\"",
+      "\"I Dream of Honey Waffles\"",
+      "\"Professional Safe House\"",
+      "Dam Treader",
+      "Shroom World Crate Master",
+      "Ultimate Weapon"
+    ],
+    "missions": 74
+  },
+  "groups": {
+    "Chapter": "Глава",
+    "Technical": "Технические",
+    "Regional": "Региональные",
+    "Progression": "Прогресс",
+    "Construction": "Строительство",
+    "Social": "Социальные",
+    "Event": "События",
+    "Wondrous": "Чудеса"
+  },
+  "achievements": {
+    "\"A Day to Remember\"": {
+      "title": "День, который стоит запомнить",
+      "description": "Воистину чудесно: крылатый зверь, слагающий стихи, и дымящаяся печь, что трогает сердце.",
+      "condition": "Завершить побочную миссию «День, который стоит запомнить».",
+      "group": "Глава",
+      "description_en": "Truly wonderful. A fowlbeast who composes poetry, and a smoky stove that tugs at our hearts.",
+      "condition_en": "Complete side mission A Day to Remember"
+    },
+    "\"A Dialog of Swords\"": {
+      "title": "Разговор клинков",
+      "description": "Он всё понял: живые посвящают клинкам всю свою преданность.",
+      "condition": "Попрощаться с наставником Зала Таньцзянь.",
+      "group": "Глава",
+      "description_en": "He has understood. The living devote their commitment to their blades.",
+      "condition_en": "Bid farewell to an instructor of Tanjian Hall"
+    },
+    "\"A Fistful of Reflections\"": {
+      "title": "Кулак отражений",
+      "description": "Чужие кулаки ставят мою решимость под сомнение, но моя энергия ци пробивает земли и бросает вызов самому грому.",
+      "condition": "Завершить побочную миссию «Кулак отражений».",
+      "group": "Глава",
+      "description_en": "Their fists question my resolve, but my Qi punches through the lands and challenges the very thunder itself.",
+      "condition_en": "Complete the side mission: A Fistful of Reflections"
+    },
+    "\"A Goal Truly Slugged\"": {
+      "title": "«Гол что надо»",
+      "description": "Ваша техника далеко превзошла прежние миражи: каждый пинок был точным, безошибочным и в самую цель.",
+      "condition": "Забейте 18 ориджиниевых слизней в яму Суймина.",
+      "group": "Региональные",
+      "description_en": "Your techniques far exceed those of past illusions. Every kick was straight, unerring, and just right.",
+      "condition_en": "Kick 18 Originium Slugs into the Suiming Pit"
+    },
+    "\"A Good Marriage Needs Good Kohl\"": {
+      "title": "Хорошему браку — хорошая выпивка",
+      "description": "",
+      "condition": "",
+      "group": "Глава",
+      "title_status": "translation_unverified",
+      "title_note": "Kohl — местный крепкий напиток; смысловой перевод, официального RU-термина в inbox нет."
+    },
+    "\"A Seal Lifted\"": {
+      "title": "Снятая печать",
+      "description": "Ты готов взглянуть забвению в лицо: даже запечатанное на долгие годы, оно остаётся воплощением отчаяния.",
+      "condition": "Завершить главную миссию «Глава II, Процесс VII: Смело прорваться сквозь враждебные ветры».",
+      "group": "Глава",
+      "description_en": "You are prepared to stare down oblivion in its face. Though sealed away for many years, it is still the very manifestation of despair.",
+      "condition_en": "Complete the main mission Chapter Ⅱ Process Ⅶ: Bravely Breach the Hostile Winds"
+    },
+    "\"A View of the Southern Peak\"": {
+      "title": "«Вид на южную вершину»",
+      "description": "После многих поворотов путник наконец достигает высочайшей вершины, созданной на пике человеческих технологий.",
+      "condition": "Добраться до островка Вантаж.",
+      "group": "Чудеса",
+      "description_en": "After a few twists and turns, the adventurer finally reaches the tallest peak, fashioned by the zenith of human technology.",
+      "condition_en": "Reach the Vantage Islet"
+    },
+    "\"A Winter Dream Fogged Deep in the Woods\"": {
+      "title": "Зимний сон, затерянный в глубине леса",
+      "description": "Ты шёл за ищущим взглядом, отыскал путеводную стрелу, выдержал студёные ветры, пройдя сквозь туман и сны, — и услышал Её отзвуки в Снежном лесу.",
+      "condition": "Завершить побочную миссию «Зимний сон, затерянный в глубине леса».",
+      "group": "Глава",
+      "description_en": "You followed the seeking gaze, tracked down the guiding arrow, weathered the frigid winds through mist and dreams ... and heard Her echoes in the Snowy Forest.",
+      "condition_en": "Complete the side mission: A Winter Dream Fogged Deep in the Woods"
+    },
+    "\"Archer's Epiphany\"": {
+      "title": "«Прозрение лучника»",
+      "description": "Вы достигли прозрения лучника и целитесь внутренним зрением — искусство лука ещё не давалось так легко.",
+      "condition": "На Стрельбище Тифея пройдите все этапы базовой подготовки и один раз выполните «Ежедневное упражнение 04».",
+      "group": "Строительство",
+      "description_en": "You have achieved the archer's epiphany and can now aim with your mind's eye. The art of the bow has never been this easy.",
+      "condition_en": "In Typhoeus's Archery Range, complete all basic training stages, and complete \"Daily Exercise 04\" once"
+    },
+    "\"Arms Race?\"": {
+      "title": "«Гонка вооружений?»",
+      "description": "Правило гласит: «Нельзя использовать тактическое снаряжение и предметы». Но природе всё равно: она подбрасывает банановую кожуру.",
+      "condition": "Дать управляемому оперативнику поскользнуться на банановой кожуре 1 раз.",
+      "group": "Чудеса",
+      "description_en": "The rule says \"tacticals and items cannot be used\". But the wildlife ignored it and tossed the banana peels anyway.",
+      "condition_en": "Let the controlled operator slip on banana peels 1 time"
+    },
+    "\"Artful Realm of Six Cardinals\"": {
+      "title": "«Искусное царство шести кардиналов»",
+      "description": "Шаг за шагом вы освещали фрагментированные протокольные разломы и постигли знания шести искусных измерений.",
+      "condition": "В [Искатель сокровенного] пройдите все протокольные разломы «Искусное царство шести кардиналов».",
+      "group": "События",
+      "description_en": "One by one you illuminated the fragmented Protocol Space and fully grasped the knowledge of the six artful dimensions.",
+      "condition_en": "In [Delver of the Cryptic], complete all \"Artful Realm of Six Cardinals\" Protocol Spaces"
+    },
+    "\"Auditors Trapped\"": {
+      "title": "«Ревизоры в западне»",
+      "description": "Будьте спокойны: ловушки появились не специально. СОРТ проводит расследование, чтобы найти виновных.",
+      "condition": "Разрушить все слабые поверхности Первого месторождения.",
+      "group": "Чудеса",
+      "description_en": "Be rest assured. These pitfalls are not deliberate traps. The UWST is also conducting an investigation with the aim of apprehending those responsible.",
+      "condition_en": "Break all weak surfaces of the Origin Lodespring"
+    },
+    "\"Awaken\"": {
+      "title": "Пробуждение",
+      "description": "Ты вернулся на Талос II.",
+      "condition": "Завершить главную миссию «Пролог — Процесс: пробуждение».",
+      "group": "Глава",
+      "description_en": "You have returned to Talos-II.",
+      "condition_en": "Complete the main mission Prologue - Process: Awakening"
+    },
+    "\"Back to the Rustics\"": {
+      "title": "Назад к селянам",
+      "description": "Когда на обухе клинка уместятся несколько новых веточек и он запоёт, как звери, мы наконец поймём истинную суть своего замысла.",
+      "condition": "Завершить побочную миссию «К деревенской простоте».",
+      "group": "Глава",
+      "description_en": "Once the blade's ridge can hold several new twigs and sing like the beasts, we'll finally learn the true character of our intent.",
+      "condition_en": "Complete side mission Back to the Rustics"
+    },
+    "\"Battle of the Four Emperors\"": {
+      "title": "«Битва четырёх императоров»",
+      "description": "Вы помогли четырём ориджиниевым слизням переехать.",
+      "condition": "Пнуть 4 ориджиниевых слизня, чтобы они упали.",
+      "group": "Чудеса",
+      "description_en": "You helped four Originium Slugs move house.",
+      "condition_en": "Kick 4 Originium Slugs till they fall"
+    },
+    "\"Blade Hanging by a Thread\"": {
+      "title": "«Клинок на волоске»",
+      "description": "По опасной земле следует ступать крайне осторожно — но вы всё же сняли нависший клинок, державшийся на волоске.",
+      "condition": "В Зоне отчуждения северного Улина зачистить 5 участков энергетического аллювия.",
+      "group": "Чудеса",
+      "description_en": "One must be extremely cautious when treading upon dangerous grounds. Nevertheless, you have taken down the looming blade hanging by a thread.",
+      "condition_en": "In North Wuling Exclusion Zone, clear 5 energy alluvium sites"
+    },
+    "\"Blitzcrash's Silent Passing\"": {
+      "title": "Тихий уход Блицкрэша",
+      "description": "Его рёв становится всё тише и беззвучнее — как в те времена, когда он был лишь маленьким детёнышем.",
+      "condition": "Победить моротеня Блицкрэша (Blitzcrash Blightshade).",
+      "group": "Технические",
+      "description_en": "Its roaring grows increasingly soft and silent, like when it was but a little cub.",
+      "condition_en": "Defeat the Blitzcrash Blightshade"
+    },
+    "\"Brilliant Dabs and Strokes\"": {
+      "title": "«Яркие мазки и штрихи»",
+      "description": "Вы разгадали многие головоломки, оставленные Си. Даже чернильные духи, задержавшись в картине, становятся игривыми.",
+      "condition": "В Картине Си решите 11 головоломок с каменными фонарями.",
+      "group": "Региональные",
+      "description_en": "You solved the many puzzles that Si left behind. Even Ink Spirits that spend enough time in the painting will take on a playful nature.",
+      "condition_en": "In Si's Painting, solve 11 Stone Lantern puzzles"
+    },
+    "\"Child of Hope\"": {
+      "title": "Дитя надежды",
+      "description": "Её сердце бережно держали на плаву среди напластований смерти — к месту, где надежда пустит ростки.",
+      "condition": "Завершить главную миссию «Глава II, Процесс VII: Настороженно возвращается блудный страж».",
+      "group": "Глава",
+      "description_en": "Gently her heart was kept afloat through the overlapping mire of death ... to the place where hope will sprout and grow.",
+      "condition_en": "Complete the main mission Chapter Ⅱ Process Ⅶ: Warily Returns the Wandering Vigile"
+    },
+    "\"Chubby Lung Explosion\"": {
+      "title": "«Взрыв Пухлых Лунов»",
+      "description": "Ваше неустанное производство позволило полностью автоматическим Пухлым Лунам разбежаться по всей земле — поистине плоды альтруизма, которым все рады.",
+      "condition": "Во время [Поддержка АПК: атака Пухлых Лунов] заработайте 800 000 сертификатов «Плоды альтруизма».",
+      "group": "События",
+      "description_en": "Your tireless production has made it possible for fully-automatic Chubby Lungs to scamper across the land. Truly, fruits of altruism that everyone loves to see.",
+      "condition_en": "During [AIC Support: Chubby Lung Attacks], earn 800,000 Fruits of Altruism Certs"
+    },
+    "\"Completely Uprooted\"": {
+      "title": "Вырвано с корнем",
+      "description": "Ты ударил первым и вырвал древесников из земли с корнем... Буйные корни и клубни имеют обыкновение доставлять неприятности.",
+      "condition": "Заставить зарывшихся древесных странников (Woodcraft Wanderers) выйти на поверхность.",
+      "group": "Технические",
+      "description_en": "You struck early and uprooted the woodcraft from the earth... The wild and rampant roots and tubers have a habit of causing trouble.",
+      "condition_en": "Force burrowing Woodcraft Wanderers to resurface"
+    },
+    "\"Connection to the Past\"": {
+      "title": "Связь с прошлым",
+      "description": "Ксиранитовый мост соединил настоящее с прошлым — дорога перед тобой открыта.",
+      "condition": "Перекинуть ксиранитовый мост через пропасть.",
+      "group": "Глава",
+      "description_en": "A Xiranite bridge now links the present to the past. The road is now open to you.",
+      "condition_en": "Span the chasm with a Xiranite bridge"
+    },
+    "\"Conqueror's Fall\"": {
+      "title": "Падение завоевательницы",
+      "description": "Ты сокрушил злой умысел Неферит — завоевательницы, чьё сердце зажгла амбиция и кто готова принести в жертву десятки тысяч ради взгляда в запретные пределы.",
+      "condition": "Завершить главную миссию «Глава II, Процесс V: Битва у Главного столпа».",
+      "group": "Глава",
+      "description_en": "She is a conqueror whose heart was ignited by ambition, who seeks to sacrifice tens of thousands for a glimpse into the forbidden realm. You have crushed the malice of Nefarith.",
+      "condition_en": "Complete the main mission Chapter Ⅱ Process Ⅴ: Battle of the Main Pillar"
+    },
+    "\"Contention of Deathly Silences\"": {
+      "title": "Спор смертельных тишин",
+      "description": "Ты стал свидетелем распри в громовом раскате и воплощений смертельной тишины — и вновь высек своё имя на великом монументе.",
+      "condition": "В Сумрачном монументе пройти все этапы «Спор смертельных тишин» в обычном режиме.",
+      "group": "Технические",
+      "description_en": "You witnessed strife within the thunderous peal and the manifestations of deathly silence, and once again you etched your name upon the great monument.",
+      "condition_en": "In Umbral Monument, complete all \"Contention of Deathly Silences\" stages at Normal mode"
+    },
+    "\"Core ex Machina\"": {
+      "title": "Ядро ex Machina",
+      "description": "В Долину IV снизошло будущее освоения пограничных земель.",
+      "condition": "Призвать плод великого технологического начинания.",
+      "group": "Глава",
+      "description_en": "The future of frontier development has descended upon Valley IV.",
+      "condition_en": "Summon the fruit of a great technological endeavor"
+    },
+    "\"DELTA Savior\"": {
+      "title": "«Дельта-спасение»",
+      "description": "Мы собрали и расшифровали огромный объём бинарных данных. Похоже, отправители хотят выразить благодарность.",
+      "condition": "Почините 25 роботов «Дельта» в Долине IV.",
+      "group": "Региональные",
+      "description_en": "We have collected and translated vast amounts of binary data. The senders seem to be describing their gratefulness.",
+      "condition_en": "Repair 25 Delta Robots in Valley IV"
+    },
+    "\"Danse Macabre\"": {
+      "title": "Пляска смерти",
+      "description": "Погоня, свежий запах крови и старая рана, что до сих пор ноет от боли... Камиль поклялся, что его кровь навеки будет с героем.",
+      "condition": "Завершить побочную миссию «Пляска смерти».",
+      "group": "Глава",
+      "description_en": "The chase, the fresh scent of blood, and an old wound that still throbs with pain... Camille has sworn that his blood will forever be with the Endministrator.",
+      "condition_en": "Complete the side mission: Danse Macabre"
+    },
+    "\"Dataplate Counter\"": {
+      "title": "«Счётчик табличек данных»",
+      "description": "Вы не только выдающийся боец, но и мастер чисел — и невероятно удачливы.",
+      "condition": "За одно испытание наберите результат ≥ 500 000.",
+      "group": "События",
+      "description_en": "Not only are you an outstanding combatant, but you're also great with numbers and incredibly lucky.",
+      "condition_en": "From a single Trial, earn a high score of ≥ 500K"
+    },
+    "\"Delver of the Grottoes\"": {
+      "title": "«Исследование гротов»",
+      "description": "Пусть изменчивый протокольный разлом и превратил образы Улина в гроты отчаяния, но ваше решительное продвижение ничто не остановит.",
+      "condition": "В [Искатель сокровенного] пройдите все протокольные разломы «Обследование гротто».",
+      "group": "События",
+      "description_en": "The ever-changing Protocol Space may have transformed images of Wuling into grottoes of despair, but they will never stop your determined advance.",
+      "condition_en": "In [Delver of the Cryptic], complete all \"Grotto Survey\" Protocol Spaces"
+    },
+    "\"Drowning in Water\"": {
+      "title": "Погружение в воду",
+      "description": "Обещание и выбор: старый уклад утонул под чистой рябью, но где же для этих людей новый путь?",
+      "condition": "Завершить главную миссию «Глава II, Процесс III: Отступления нет».",
+      "group": "Глава",
+      "description_en": "A promise and a choice. The old way sank beneath pristine ripples, but where is the new path for these people?",
+      "condition_en": "Complete the main mission Chapter Ⅱ Process Ⅲ: No Retreat"
+    },
+    "\"Dwelling Upon Wilted Glory\"": {
+      "title": "«Думы о прошедшей славе»",
+      "description": "В ксиранитовой конструкции Столпа Тяньши в Испытательной зоне вы отыскали «цветочный бутон», которому ещё только предстоит распуститься. Станьте свидетелем преодоления увядания и возрождения.",
+      "condition": "Исследовать основание Столба Тяньши типа C.",
+      "group": "Чудеса",
+      "description_en": "From the Xiranite structure of the Test Area Tianshi Pillar, you picked up the \"flower bud\" that has yet to bloom. A vision of new birth beyond senescence is yours to witness.",
+      "condition_en": "Explore the base of Type-C Tianshi Pillar"
+    },
+    "\"Enter the Painted World\"": {
+      "title": "Войти в нарисованный мир",
+      "description": "Они увидели прекрасную картину и двинулись глубже в гору.",
+      "condition": "Завершить главную миссию «Глава II, Процесс VIII: Постоялый двор в картине».",
+      "group": "Глава",
+      "description_en": "They saw the beautiful painting, and made their way deeper into the mountain.",
+      "condition_en": "Complete main mission Chapter Ⅱ Process Ⅷ: Inn the Painting"
+    },
+    "\"Entropic Reduction\"": {
+      "title": "Снижение энтропии",
+      "description": "Пронизывающий холод замедлил тебя, не желая отпускать.",
+      "condition": "Добиться перехода любого оперативника в состояние «отвердевания» (Solidified).",
+      "group": "Технические",
+      "description_en": "The frigid cold slowed you down to keep you close.",
+      "condition_en": "Have any operators becoming Solidified"
+    },
+    "\"Expert Survivor\"": {
+      "title": "«Эксперт по выживанию»",
+      "description": "Вы успешно прошли курс выживания Клары и стали экспертом в этой теме.",
+      "condition": "В [Курс выживания] пройдите все этапы.",
+      "group": "События",
+      "description_en": "You have successfully completed Klara's survival training and became an expert of survival skills.",
+      "condition_en": "In [Survival Training], complete all stages"
+    },
+    "\"Explorer of the Realm\"": {
+      "title": "«Исследователь царства»",
+      "description": "Вы изучили сказочное царство — расскажите Элджи, что видели.",
+      "condition": "В [Укоренённое царство], фаза 2, пройдите зал [Дождь монет] 1 раз.",
+      "group": "События",
+      "description_en": "You have explored the fairytale realm. Go and tell Algy what you saw.",
+      "condition_en": "In [The Rooted Realm] Phase 2, complete the chamber [Shower of Coins] 1 time"
+    },
+    "\"Fade Beyond the Painting\"": {
+      "title": "«За гранью картины»",
+      "description": "Шаг за шагом вы освещали фрагментированные протокольные разломы и постигли сказания прошлого, живущие в мазках и за пределами полотна.",
+      "condition": "В [Искатель сокровенного] пройдите все протокольные разломы «За гранью картины».",
+      "group": "События",
+      "description_en": "One by one you illuminated the fragmented Protocol Space, and fully grasped tales of the past that linger within the brushwork and even those beyond the painting.",
+      "condition_en": "In [Delver of the Cryptic], complete all \"Fade Beyond the Painting\" Protocol Spaces"
+    },
+    "\"Fate Beneath the Snow\"": {
+      "title": "Судьба под снегом",
+      "description": "Снежная жрица оставила свои записи и свою решимость, позволив снегу похоронить её судьбу, но тихая и упорная девушка отвела снег в сторону и открыла её последнюю участь.",
+      "condition": "Завершить побочную миссию «Озарение судьбы и дело всей жизни».",
+      "group": "Глава",
+      "description_en": "A Snowpriestess left her writings and resolution ... and let the snow bury her destiny. Yet a soft, determined girl brushed it aside, and revealed her final fate.",
+      "condition_en": "Complete the side mission Illumination of Fate and Endeavor of a Lifetime"
+    },
+    "\"First Visit to Wuling\"": {
+      "title": "Первый визит в Улин",
+      "description": "Ты прибыл в город Улин.",
+      "condition": "Добраться до совершенно нового города.",
+      "group": "Глава",
+      "description_en": "You have reached Wuling City.",
+      "condition_en": "Reach an all-new city"
+    },
+    "\"Fowlbeast Water Prancer Ⅱ\"": {
+      "title": "«Водный танец крылатого зверя Ⅱ»",
+      "description": "Изящно прыгая с одной плитки на другую, вы в очередной раз восстановили идеальный баланс. «Превосходный образец стойки «Тройной кивок крылатого зверя»!»",
+      "condition": "В лагере Циньбо, Межевом камне, интерьерах Межевого камня и Испытательной зоне активируйте 6 комплектов нажимных плит.",
+      "group": "Региональные",
+      "description_en": "Once again you elegantly leaped from one pressure plate to another and restored the perfect balance. \"A wondrous display of the Fowlbeast Triple-Nod stance!\"",
+      "condition_en": "In Qingbo Stockade, Marker Stone, Marker Stone Interiors, and Test Area, activate 6 sets of pressure plates"
+    },
+    "\"Fowlbeast Water Prancer\"": {
+      "title": "«Водный танец крылатого зверя»",
+      "description": "Вы изящно перепрыгнули с плиты на плиту и восстановили идеальный баланс. «Превосходный образец стойки «Водный танец крылатого зверя»!»",
+      "condition": "Пройдите 8 испытаний с нажимными плитами в долине Цзинъюй и городе Улин.",
+      "group": "Региональные",
+      "description_en": "You elegantly leaped from one plate to another and restored the perfect balance. \"A wondrous display of the Fowlbeast Water Prancer stance!\"",
+      "condition_en": "Complete 8 pressure plate challenges in Jingyu Valley and Wuling City"
+    },
+    "\"Gently Down the Stream\"": {
+      "title": "По течению",
+      "description": "Чжуан Фанъи ждала — и ты наконец прибыл.",
+      "condition": "Завершить главную миссию «Глава II, Процесс VI: Выковано в самом начале».",
+      "group": "Глава",
+      "description_en": "Zhuang Fangyi waited, and you finally arrived.",
+      "condition_en": "Complete the main mission Chapter Ⅱ Process Ⅵ: Forged at the Very Beginning"
+    },
+    "\"Giant Ice Hammer\"": {
+      "title": "«Гигантский ледяной молот»",
+      "description": "Ваше чутьё заметило в природной среде инструмент для колки льда.",
+      "condition": "Добраться до подземной пещеры Малого грота в Снежном лесу.",
+      "group": "Чудеса",
+      "description_en": "Your keen senses have noticed an ice-breaking tool in the natural environment.",
+      "condition_en": "Reach the underground cave of Little Grotto, Snowy Forest"
+    },
+    "\"Gloomwald's Silence\"": {
+      "title": "Тишина Глумвольда",
+      "description": "Ты погасил ярость Глумвольда: его верные создания больше не ненавидят и не кипят, и мир возвращается на эту землю.",
+      "condition": "Победить «Ярость Глумвольда».",
+      "group": "Технические",
+      "description_en": "You extinguished the rage of Gloomwald. The loyal creations neither hate nor seethe, allowing peace to return to this land.",
+      "condition_en": "Defeat the Gloomwald's Rage"
+    },
+    "\"Guidance From Amma\"": {
+      "title": "«Наставление Аммы»",
+      "description": "Белая стрела пронзает небеса: с дарами Аммы вы развеяли каждый клочок тумана.",
+      "condition": "Используйте стрелы Тифея и разбейте все руны в Снежном лесу.",
+      "group": "Региональные",
+      "description_en": "Arrows white that pierces the skies. Armed with Amma's gifts, you have dispelled every patch of mist.",
+      "condition_en": "Use Typhoeus's arrows and shatter all runes in the Snowy Forest"
+    },
+    "\"Howlers of the Crag\"": {
+      "title": "Вои скал",
+      "description": "Победив, ты стоял гордо и высоко среди всех зверей гор — и вновь высек своё имя на великом монументе.",
+      "condition": "В Сумрачном монументе пройти все этапы «Вои скал» в обычном режиме.",
+      "group": "Технические",
+      "description_en": "Victorious, you stood tall and proud amongst every beast of the mountains, and once again you etched your name upon the great monument.",
+      "condition_en": "In Umbral Monument, complete all \"Howlers of the Crag\" stages at Normal mode"
+    },
+    "\"I Dream of Honey Waffles\"": {
+      "title": "Мечтаю о медовых вафлях",
+      "description": "",
+      "condition": "",
+      "group": "Глава",
+      "title_status": "translation_unverified",
+      "title_note": "Название события и побочной миссии из RU-новостей 1.7; для медали официально не подтверждено."
+    },
+    "\"In the Cryptics of the Valley\"": {
+      "title": "«Тайны Долины»",
+      "description": "Пусть изменчивый протокольный разлом и превратил образы Долины IV в странные аномалии, но ваше решительное продвижение ничто не остановит.",
+      "condition": "В [Искатель сокровенного] пройдите все протокольные разломы «Сокровенное впервые явлено».",
+      "group": "События",
+      "description_en": "The ever-changing Protocol Space may have transformed images of Valley IV into strange anomalies, but they will never stop your determined advance.",
+      "condition_en": "In [Delver of the Cryptic], complete all \"Cryptic First Revealed\" Protocol Spaces"
+    },
+    "\"Indigo Cleansed\"": {
+      "title": "«Очищенный индиго»",
+      "description": "Дар осквернён тлетворным оттенком индиго, но пока вы с нами, огонь возжигания не угаснет.",
+      "condition": "В [Чрезвычайный контракт: экспериментальная операция «Индиго»] успешно пройдите испытание с ≥ 20 суммарными критериями проверки.",
+      "group": "События",
+      "description_en": "The gift has been tainted by a corrupting hue of indigo. But as long as you are with us, the fire of re-ignition shall never die.",
+      "condition_en": "In [Contingency Contract: Indigo Experimental Operation], successfully complete a challenge with ≥ 20 Total Test Criteria"
+    },
+    "\"Inorganic Construct\"": {
+      "title": "Неорганическая постройка",
+      "description": "Ты пережил мгновение, передавшее отчаянную борьбу человечества за выживание в войне с аггелами, и вновь высек своё имя на великом монументе.",
+      "condition": "В Сумрачном монументе пройти все этапы «Неорганическая постройка» в обычном режиме.",
+      "group": "Технические",
+      "description_en": "You experienced a moment that conveyed humanity's desperate struggle for survival in the Aggeloi War. Once again you etched your name upon the great monument.",
+      "condition_en": "In Umbral Monument, complete all \"Inorganic Construct\" stages at Normal mode"
+    },
+    "\"Interceptor of Thunder\"": {
+      "title": "Громовержец",
+      "description": "Ты схватил громовой раскат за горло.",
+      "condition": "Прервать ревущую ударную волну Небесного барабанщика (Skydrummer) в бою.",
+      "group": "Технические",
+      "description_en": "You successfully grabbed the thunderous peal by its throat.",
+      "condition_en": "Interrupt the Skydrummer's roaring shockwave during combat"
+    },
+    "\"Involuntary Karma Recipient\"": {
+      "title": "«Невольный получатель кармы»",
+      "description": "Возможно, «Кипящая кара» (Simmer's Purge) лишь хотела помочь вам остыть и успокоиться.",
+      "condition": "В бою с «Кипящей карой» дать Громовой туче выпустить молнии, вызывающие оглушение.",
+      "group": "Чудеса",
+      "description_en": "Perhaps Simmer's Purge only wanted to help you simmer down and cool things off.",
+      "condition_en": "When fighting Simmer's Purge, Thunder Cloud can unleash Thunderbolts that inflict Stun."
+    },
+    "\"Let Fire Consume the Ashen Past\"": {
+      "title": "Да поглотит пламя пепел прошлого",
+      "description": "Огонь меняет шрамы воспоминаний, но даже когда фрагменты прошлого встали горами, ты взял Лэватейн за руку и покинул бесконечный коридор.",
+      "condition": "Завершить побочную миссию «Да поглотит пламя пепел прошлого».",
+      "group": "Глава",
+      "description_en": "The scars of memories may change in the fire. Though fragments of the past have built up like imposing mountains, you took Laevatain's hand and left the unending corridor.",
+      "condition_en": "Complete the side mission: Let Fire Consume the Ashen Past"
+    },
+    "\"Let Suiming Light the Way\"": {
+      "title": "Пусть Суймин осветит путь",
+      "description": "Колокол звенит вновь — и сердце снова стремится к свету.",
+      "condition": "Завершить побочную миссию «Колокол воспоминаний».",
+      "group": "Глава",
+      "description_en": "The bell strikes again, my heart pursues illumination once more.",
+      "condition_en": "Complete the side mission Bell of Recollection"
+    },
+    "\"Letter From a Messenger\"": {
+      "title": "Письмо от гонца",
+      "description": "Несколько мелких поручений и посылок — и встреча под закатным небом; пустое письмо наполнят прекрасные воспоминания и мгновения, что ты ей подарил.",
+      "condition": "Завершить побочную миссию «Письмо от гонца».",
+      "group": "Глава",
+      "description_en": "A few tiny errands, a few packages to deliver. You met her under the sunset skies. Beautiful memories and moments shall be the gifts that fill her empty letter.",
+      "condition_en": "Complete the side mission: Letter from a Messenger"
+    },
+    "\"Like a Star Streaking Through the Boundaries\"": {
+      "title": "Словно звезда, промчавшаяся сквозь границы",
+      "description": "У Компания Endfield наконец появится собственный идол-звезда... Репетиции, выступления — о боже, сколько всего нужно сделать.",
+      "condition": "Завершить побочную миссию «Словно звезда, промчавшаяся сквозь границы».",
+      "group": "Глава",
+      "description_en": "Endfield Industries is finally getting its very own celebrity brand idol... We gotta start the rehearsals, performances, and... Oh dear. There are just so many things to do.",
+      "condition_en": "Complete the side mission Like a Star Streaking Through the Boundaries"
+    },
+    "\"Lone Wolf\"": {
+      "title": "Одинокий волк",
+      "description": "Вулфгард узнал правду и покарал предателя, вонзив кинжал в землю у могилы... Стая изменилась — и он понял, что должен сделать.",
+      "condition": "Завершить побочную миссию «Одинокий волк».",
+      "group": "Глава",
+      "description_en": "Wulfgard found the truth and executed the traitor. He plunged that dagger in the earth before the grave... The Pack had changed. He knew what he had to do.",
+      "condition_en": "Complete the side mission: Lone Wolf"
+    },
+    "\"Love, Scream & The Prototype\"": {
+      "title": "Любовь, вопли и прототип",
+      "description": "Ящик красок прибыл с опозданием; ты пошёл по следу Таты и создал разные граффити — и в этих цветах Ивонна увидела возможность воссоединения.",
+      "condition": "Завершить побочную миссию «Любовь, вопли и прототип».",
+      "group": "Глава",
+      "description_en": "A crate of pigments had arrived late. You followed Tata's trail and created various graffiti. In these colors, Yvonne saw the potential of reunion.",
+      "condition_en": "Complete the side mission: Love, Scream & The Prototype"
+    },
+    "\"Marked by Dark Shadows\"": {
+      "title": "Отмеченный тёмными тенями",
+      "description": "Победив, ты рассеял пагубную печать катастрофы и вновь высек своё имя на великом монументе.",
+      "condition": "В Сумрачном монументе пройти все этапы «Отмеченный тёмными тенями» в обычном режиме.",
+      "group": "Технические",
+      "description_en": "Victorious, you dispelled the disastrous imprint of calamity, and once again you etched your name upon the great monument.",
+      "condition_en": "In Umbral Monument, complete all \"Marked by Dark Shadows\" stages at Normal mode"
+    },
+    "\"Mega-Beast Subdued\"": {
+      "title": "Укрощение мегазверя",
+      "description": "Ты укротил повелителя зверей — возможно, теперь эта роль перейдёт к тебе?",
+      "condition": "Победить скального воя (Craghowler).",
+      "group": "Технические",
+      "description_en": "You subdued the lord of the beasts. Perhaps you can be their new lord?",
+      "condition_en": "Defeat the Craghowler"
+    },
+    "\"Murmurs of the Deep Forest\"": {
+      "title": "Шёпоты глубокого леса",
+      "description": "Победив, ты внимал яростным шёпотам глубокого леса и вновь высек своё имя на великом монументе.",
+      "condition": "В Сумрачном монументе пройти все этапы «Шёпоты глубокого леса» в обычном режиме.",
+      "group": "Технические",
+      "description_en": "Victorious, you listened to the wrathful murmurs of the deep forest, and once again you etched your name upon the great monument.",
+      "condition_en": "In Umbral Monument, complete all \"Murmurs of the Deep Forest\" stages at Normal mode"
+    },
+    "\"NO MORE KIDNAPPING!\"": {
+      "title": "НИКАКИХ ПОХИЩЕНИЙ!",
+      "description": "Пираты-цанцзэй и речные разбойники известны тем, что берут людей в заложники ради выкупа, — но ты не дал им своего добиться.",
+      "condition": "Спасти товарища, захваченного Туманным Клинком (Nimbus Razor), 1 раз.",
+      "group": "Технические",
+      "description_en": "Cangzei pirates and river brigands are known for holding people hostage for ransom. Obviously, you did not let them get their way.",
+      "condition_en": "Rescue a teammate trapped by Nimbus Razor 1 time"
+    },
+    "\"Nocturnal Tactics\"": {
+      "title": "«Ночная тактика»",
+      "description": "ПОДОЖГИ! ПУСТЬ БОЕВАЯ ДУША ВСКИПИТ!",
+      "condition": "Пройдите все этапы [ЖАР ЯРОСТИ! МЕГА-АРЕНА!] в обычном режиме.",
+      "group": "События",
+      "description_en": "SET IT ON FIRE! LET YOUR BATTLE SOUL BOIL!",
+      "condition_en": "Complete all [HEAT RAGE! MEGA ARENA!] stages in Normal Mode"
+    },
+    "\"Paint with Fresh Ink\"": {
+      "title": "Рисовать свежими чернилами",
+      "description": "Разведи старые чернильные пятна водой — и картина оживёт новыми, более яркими мазками.",
+      "condition": "Завершить главную миссию «Глава II, Процесс VIII: Развязка».",
+      "group": "Глава",
+      "description_en": "Water down the old ink splotches, and more brilliant strokes can be made to make the painting anew.",
+      "condition_en": "Complete main mission Chapter Ⅱ Process Ⅷ: The Conclusion"
+    },
+    "\"Painting Mender\"": {
+      "title": "«Реставратор картины»",
+      "description": "Вы отобрали у жадных зверушек недостающие части картины и ловко вернули покой нарисованному миру.",
+      "condition": "В Картине Си восстановите 16 старых работ Си.",
+      "group": "Региональные",
+      "description_en": "You recovered missing parts of the painting from the greedy little critters. And then with deftness and skill, you restored peace to the painted realm.",
+      "condition_en": "In Si's Painting, restore 16 Old Works of Si"
+    },
+    "\"Palm Top Deliverer\"": {
+      "title": "«Доставщик с ладошки»",
+      "description": "Маленькие горлянки, поставляемые вами в поддержке АПК, оказались очень популярны.",
+      "condition": "Во время [Поддержка АПК: Спаситель с ладошки] получите 800 000 сертификатов «Плоды альтруизма».",
+      "group": "События",
+      "description_en": "The little gourds you supplied during AIC Support are very popular.",
+      "condition_en": "During [AIC Support: Palm-Top Savior], acquire 800,000 Fruits of Altruism Certs"
+    },
+    "\"Professional Safe House\"": {
+      "title": "Профессиональное укрытие",
+      "description": "",
+      "condition": "",
+      "group": "Чудеса",
+      "title_status": "translation_unverified",
+      "title_note": "Смысловой перевод; официального RU-названия в inbox нет."
+    },
+    "\"Protocol ε 20.00m\"": {
+      "title": "«Протокол ε 20,00 м»",
+      "description": "Это крылатые звери? Или обломки орбитального мусора? Нет! Это вы и ваши оперативники.",
+      "condition": "Совершить прыжковую атаку с высоты не менее 20 метров и попасть по врагу.",
+      "group": "Чудеса",
+      "description_en": "Are those fowls? Are they pieces of orbital debris? No! They're you and your operators.",
+      "condition_en": "Use a Jump attack from at least 20 meters and hit an enemy"
+    },
+    "\"Purger of the Turbid\"": {
+      "title": "«Очищение мути»",
+      "description": "Вы уничтожили все мешающие массы Мора в лагере Циньбо.",
+      "condition": "Уничтожьте каждую массу Мора в лагере Циньбо.",
+      "group": "Региональные",
+      "description_en": "You have eliminated every obstructing Blight mass in Qingbo Stockade.",
+      "condition_en": "Eliminate every Blight mass in Qingbo Stockade"
+    },
+    "\"Re-Congregated Fragments\" Ⅰ": {
+      "title": "«Объединение фрагментов» Ⅰ",
+      "description": "К вам вернулись утерянные фрагменты древнего артефакта.",
+      "condition": "Соберите 74 ауриленов в долине Цзинъюй и городе Улин.",
+      "group": "Региональные",
+      "description_en": "Lost fragments of the primal artifact have once again gathered in your hands.",
+      "condition_en": "Gather 74 Aurylenes in Jingyu Valley and Wuling City"
+    },
+    "\"Re-Congregated Fragments\" Ⅱ": {
+      "title": "«Объединение фрагментов» Ⅱ",
+      "description": "К вам вернулось больше утерянных фрагментов древнего артефакта.",
+      "condition": "В лагере Циньбо, Межевом камне, интерьерах Межевого камня и Испытательной зоне соберите 59 ауриленов.",
+      "group": "Региональные",
+      "description_en": "More fragments of the primal artifact have once again gathered in your hands.",
+      "condition_en": "In Qingbo Stockade, Marker Stone, Marker Stone Interiors, and Test Area, gather 59 Aurylenes"
+    },
+    "\"Re-Congregated Fragments\" Ⅳ": {
+      "title": "«Объединение фрагментов» Ⅳ",
+      "description": "К вам вернулись утерянные фрагменты древнего артефакта — пусть это лишь осколки света из иномирья, древние реликвии откликаются вам.",
+      "condition": "В Снежном лесу и Картине Си соберите 41 ауриленов.",
+      "group": "Региональные",
+      "description_en": "Lost fragments of the primal artifact have once again gathered in your hands. They might be slivers of light found in an outwordly realm, but these ancient artifacts respond to you.",
+      "condition_en": "In Snowy Forest and Si's Painting, gather 41 Aurylenes"
+    },
+    "\"Re-Congregated Fragments\" Ⅴ": {
+      "title": "«Объединение фрагментов» Ⅴ",
+      "description": "",
+      "condition": "",
+      "group": "Региональные"
+    },
+    "\"Returning Signs of Ill Omen\"": {
+      "title": "Возвращение зловещих знамений",
+      "description": "Зловещие знамения явились по всему Талосу II — твой путь ещё не окончен.",
+      "condition": "Завершить главную миссию «Интермедия: Конференция четырёх».",
+      "group": "Глава",
+      "description_en": "Foreboding signs have appeared throughout Talos-II. Your journey is not yet complete.",
+      "condition_en": "Complete the main mission Intermission: Conference of the Four"
+    },
+    "\"Reunited Fragments\"": {
+      "title": "«Воссоединение фрагментов»",
+      "description": "К вам вернулись утерянные фрагменты древнего артефакта.",
+      "condition": "Соберите 80 ауриленовов в Долине IV.",
+      "group": "Региональные",
+      "description_en": "Lost fragments of the primal artifact have reconvened in your hands.",
+      "condition_en": "Gather 80 Aurylenes in Valley IV"
+    },
+    "\"Rift Sealing\"": {
+      "title": "Закрытие разлома",
+      "description": "Ты и твоя команда сражались до конца и закрыли разлом, который едва не поглотил всю Долину IV.",
+      "condition": "Завершить главную миссию «Неугасимые угли».",
+      "group": "Глава",
+      "description_en": "You and your team fought hard and sealed the rift that was about to devour the entirety of Valley IV.",
+      "condition_en": "Complete the main mission Undying Cinders"
+    },
+    "\"Searing Scars\"": {
+      "title": "Жгучие шрамы",
+      "description": "Ты разорвал жгучие шрамы и выскоблил таившуюся внутри злобу — и вновь высек своё имя на великом монументе.",
+      "condition": "В Сумрачном монументе пройти все этапы «Жгучие шрамы» в обычном режиме.",
+      "group": "Технические",
+      "description_en": "You tore apart the searing scars and debrided the malicious cruelty harbored within. Once again you etched your name upon the great monument.",
+      "condition_en": "In Umbral Monument, complete all \"Searing Scars\" stages at Normal mode"
+    },
+    "\"See Through the Self\"": {
+      "title": "Увидеть себя насквозь",
+      "description": "Разъяснить свою одержимость и исцелить глубочайшие недуги.",
+      "condition": "Завершить главную миссию «Глава II, Процесс VIII: Испытание III — путь туда, где его нет».",
+      "group": "Глава",
+      "description_en": "To elucidate my obsession, and heal my deepest ills.",
+      "condition_en": "Complete main mission Chapter Ⅱ Process Ⅷ: Trial Ⅲ - A Path Where There's None"
+    },
+    "\"Shards of the Crushed Star\"": {
+      "title": "Осколки разрушенной звезды",
+      "description": "Ты победил частично возрождённого аггела огромных размеров.",
+      "condition": "Завершить главную миссию «Глава I, Процесс III: Колыбель веков».",
+      "group": "Глава",
+      "description_en": "You have defeated a partially revived Aggelos of massive proportions.",
+      "condition_en": "Complete the main mission Chapter I Process III: Cradle of the Ages"
+    },
+    "\"Shoulder to Shoulder Delivery\"": {
+      "title": "«Доставка плечом к плечу»",
+      "description": "Некоторые соперники подозревают, что вы добрались до финиша, тайно воспользовавшись технологией телепротокола.",
+      "condition": "В Долине IV выиграйте атлетический забег 4 раза.",
+      "group": "Региональные",
+      "description_en": "Several competitors suspect you secretly used Tele-Protocol tech to help you get to the finishing line.",
+      "condition_en": "In Valley IV, win Athletic Race 4 times"
+    },
+    "\"Silencing the Drum\"": {
+      "title": "И смолк барабан",
+      "description": "Ты сломал дикое знамя и заставил смолкнуть оглушительный барабан.",
+      "condition": "Победить Небесного барабанщика (Skydrummer).",
+      "group": "Технические",
+      "description_en": "You broke the feral banner and silenced the deafening drum.",
+      "condition_en": "Defeat the Skydrummer"
+    },
+    "\"Supreme Runner\"": {
+      "title": "«Верховный бегун»",
+      "description": "Ступая по облакам и оседлав ветер, вы легко покорили трассы, воплощающие захватывающие пейзажи Улина.",
+      "condition": "В [Бег с препятствиями] пройдите все гонки.",
+      "group": "События",
+      "description_en": "By stepping on nimbus and riding the wind ... you have easily conquered the tracks that symbolize the breathtaking landscapes of Wuling.",
+      "condition_en": "In [Runners' Steeplechase], complete all races"
+    },
+    "\"Swat the Lanky and Pass the Bug Ⅱ\"": {
+      "title": "«Хлопни долговязого и передай жука Ⅱ»",
+      "description": "Вам явно понравилось играть с длиннозверями. Мы проанализировали крики длиннозверя: похоже, он ждёт вас снова. «Ква-ква. Ква-а-а, ква-ква».",
+      "condition": "В лагере Циньбо, Межевом камне, интерьерах Межевого камня и Испытательной зоне пройдите 3 головоломки с передачей светлячков.",
+      "group": "Региональные",
+      "description_en": "Once again you had some fun with the lankybeasts. We analyzed their grateful croaks and they seem interested in seeing you again. \"Ribbit, ribbit. Rrrrribbit-ribbit-ribbit.\"",
+      "condition_en": "In Qingbo Stockade, Marker Stone, Marker Stone Interiors, and Test Area, complete 3 glowbug passing puzzles"
+    },
+    "\"Swat the Lanky and Pass the Bug\"": {
+      "title": "«Хлопни долговязого и передай жука»",
+      "description": "Вот это игра! Мы проанализировали крики длиннозверя: похоже, он ждёт вас снова. «Ква-ква. Ква-а-а, ква-ква».",
+      "condition": "Пройдите 6 испытаний с передачей светлячков в долине Цзинъюй и городе Улин.",
+      "group": "Региональные",
+      "description_en": "What an incredible game. We analyzed the lankybeast croaks and they seem interested to seeing you again. \"Ribbit, ribbit. Rrrrribbit-ribbit-ribbit.\"",
+      "condition_en": "Complete 6 glowbug passing challenges in Jingyu Valley and Wuling City"
+    },
+    "\"The Final Lord I Served\"": {
+      "title": "Последний из моих владык",
+      "description": "Ардашир смотрит на тебя — ему открыто то, чего ты не видишь: видения, которые ты позабыл.",
+      "condition": "Расстаться с Ардаширом в определённом ключевом месте.",
+      "group": "Глава",
+      "description_en": "Ardashir looks at you. He sees what you cannot, visions that you have forgotten.",
+      "condition_en": "Part ways with Ardashir at a certain key location"
+    },
+    "\"The Fist Misses\"": {
+      "title": "Промах кулака",
+      "description": "Ты одолел Костоломного Кулака. Принять эфир и приблизить новое будущее? Что ты думаешь о речи Неферит?",
+      "condition": "Завершить главную миссию «Глава I, Процесс I: Схватка в форте».",
+      "group": "Глава",
+      "description_en": "You have defeated the \"Bonekrushing Fist\". Embrace the Æther and usher in a new future? What is your opinion about Nefarith's speech?",
+      "condition_en": "Complete the main mission Chapter I Process I: Fort Showdown"
+    },
+    "\"The Red Knight\"": {
+      "title": "Красный рыцарь",
+      "description": "Добравшись до королевства детей, путники остановились передохнуть — кто же вспомнит разбитые коленки из давно забытых детских лет?",
+      "condition": "Завершить побочную миссию «Красный рыцарь».",
+      "group": "Глава",
+      "description_en": "When they arrived at the children's realm, the travelers stopped to rest their feet. Who can remember the scraping of knees from forgotten seasons of childhood?",
+      "condition_en": "Complete the side mission: The Red Knight"
+    },
+    "\"The Refugees Strike Back?!\"": {
+      "title": "Ответный удар беженцев",
+      "description": "Ты стал свидетелем неожиданного «взрыва» — похоже, электростанция защищена не так надёжно, как кажется.",
+      "condition": "Стать свидетелем идущей атаки.",
+      "group": "Глава",
+      "description_en": "You witnessed an unexpected \"explosion\". The Power Plant is apparently not as defensible as it seems.",
+      "condition_en": "Witness an attack in progress"
+    },
+    "\"Those Forsaken by the Land\"": {
+      "title": "Отвергнутые землёй",
+      "description": "Ты встретил тех, кто беспощадно терзал плоть и кровь Цивилизации, и вновь высек своё имя на великом монументе.",
+      "condition": "В Сумрачном монументе пройти все этапы «Отвергнутые землёй» в обычном режиме.",
+      "group": "Технические",
+      "description_en": "You faced those who brutally tore at the flesh and blood of Civilization, and once again you etched your name upon the great monument.",
+      "condition_en": "In Umbral Monument, complete all \"Those Forsaken by the Land\" stages at Normal mode"
+    },
+    "\"Thus Ends the Weeping Gash\"": {
+      "title": "Так кончается плачущая рана",
+      "description": "Плачущая рана больше не принесёт боли.",
+      "condition": "Завершить главную миссию «Глава II, Процесс VII: Возвращение домой».",
+      "group": "Глава",
+      "description_en": "The weeping gash will no longer bring pain.",
+      "condition_en": "Complete the main mission Chapter Ⅱ Process Ⅶ: Homecoming"
+    },
+    "\"Totally Cleansed and Rinsed\"": {
+      "title": "«Абсолютная очистка»",
+      "description": "Вы устранили пятна, которые мешали работникам санитарной службы.",
+      "condition": "Пройдите все задания «Очистка и промывка».",
+      "group": "События",
+      "description_en": "You have eliminated the stains that troubled the sanitation workers.",
+      "condition_en": "Complete all Cleanse and Rinse missions"
+    },
+    "\"Track Sprayer\"": {
+      "title": "«Путевой распылитель»",
+      "description": "Вы настроили и восстановили множество систем путей «Ксиранпоток».",
+      "condition": "Восстановите 8 систем путей «Ксиранпоток» в городе Улин.",
+      "group": "Региональные",
+      "description_en": "You have adjusted and restored multiple Xiranflow Track Systems.",
+      "condition_en": "Restore 8 Xiranflow Track Systems in Wuling City"
+    },
+    "\"Turbidity Manifest\"": {
+      "title": "Образ помутнения",
+      "description": "Ты выстоял перед страшным и мутным приливом, грозившим затопить всё вокруг, и вновь высек своё имя на великом монументе.",
+      "condition": "В Сумрачном монументе пройти все этапы «Явление мути» в обычном режиме.",
+      "group": "Технические",
+      "description_en": "You survived the terrifying and turbid tide that threatened to drown everything, and once again you etched your name upon the great monument.",
+      "condition_en": "In Umbral Monument, complete all \"Turbidity Manifest\" stages at Normal mode"
+    },
+    "\"Unconventional Movement\"": {
+      "title": "«Необычный ход»",
+      "description": "Специально для вас на «Дицзян» планируется разработать устройство для полётов на малой высоте.",
+      "condition": "Пройти 10 000 метров на зиплайнах, батутах и верёвках.",
+      "group": "Чудеса",
+      "description_en": "Dijiang has made plans to research and develop a device capable of low altitude flight for you.",
+      "condition_en": "Travel 10000 meters using ziplines, bounce pads, and ropes"
+    },
+    "\"Unstable Æthillu\"": {
+      "title": "Нестабильные эфирлюзии",
+      "description": "Ты разглядел эфирлюзию и развеял нестабильный материал.",
+      "condition": "В бою победить «эфирлюзию» (Æthillu) в течение 2 секунд после её возрождения.",
+      "group": "Технические",
+      "description_en": "You saw through the Æthillu and dispelled the unstable material.",
+      "condition_en": "During battle, defeat an \"Æthillu\" within 2s of its revival"
+    },
+    "\"Water Flows from the Sky\"": {
+      "title": "«Небесный поток»",
+      "description": "Вы добрались до вершины водяного колеса в лагере Циньбо и увидели чудо — небесный поток.",
+      "condition": "Подняться на вершину водяного колеса лагеря Циньбо.",
+      "group": "Чудеса",
+      "description_en": "You reached the very top of the Qingbo Stockade waterwheel and witnessed the wonder of \"water falling from the sky\".",
+      "condition_en": "Reach the top of the Qingbo Stockade waterwheel"
+    },
+    "\"Zenith of the Trials\"": {
+      "title": "«Вершина испытаний»",
+      "description": "Благодаря безупречному мастерству вы достигли вершины в «Испытании меча».",
+      "condition": "Пройдите 1 испытание, набрав в сумме 10 боевых очков.",
+      "group": "Строительство",
+      "description_en": "With impeccable tact, you ascended the zenith in the Trial of Swordmancy.",
+      "condition_en": "Complete 1 Trial with a total of 10 Battle Points"
+    },
+    "Advanced Progression": {
+      "title": "Ускоренное развитие",
+      "description": "Даже самые опасные протокольные разломы не помешают тебе добыть лучшие материалы для оперативников.",
+      "condition": "Завершить все протокольные разломы: «Ускоренное развитие».",
+      "group": "Технические",
+      "description_en": "Even the most dangerous Protocol Spaces cannot stop you from getting the best materials for your operators.",
+      "condition_en": "Complete all Protocol Spaces: Advanced Progression"
+    },
+    "Aero-Salvager": {
+      "title": "Аэросборщик",
+      "description": "Открытое небо — тоже путь для сбора. Вы освоили дешёвый и эффективный способ передвижения.",
+      "condition": "На Заставе «Инлуна» и в Зоне отчуждения северного Улина выполните аэросбор 26 раз.",
+      "group": "Региональные",
+      "description_en": "The open skies offer a salvaging route. You have now mastered a cheap and effective way of transportation.",
+      "condition_en": "In Yinglung Pass and North Wuling Exclusion Zone, complete aero-salvaging 26 times."
+    },
+    "Alluvium Dredger": {
+      "title": "Ликвидация аллювиев",
+      "description": "Скопления эфирной энергии в этих землях рассеиваются, но однажды вернутся.",
+      "condition": "Достичь уровня исследования 7 и завершить 5 различных участков сильных энергетических аллювиев.",
+      "group": "Технические",
+      "description_en": "Æther energy buildups upon this land are dissipating, but they will eventually return.",
+      "condition_en": "Reach Exploration Level 7 and complete 5 different Severe Energy Alluvium sites"
+    },
+    "Anchored to Wuling Ⅰ": {
+      "title": "Закрепление в Улине Ⅰ",
+      "description": "Вы сделали первые шаги к пробуждению протокольной сети в Улине.",
+      "condition": "Откройте 19 точек ТП в долине Цзинъюй и городе Улин.",
+      "group": "Региональные",
+      "description_en": "You have taken the first steps to awaken the Protocol Network of Wuling.",
+      "condition_en": "Unlock 19 TP Points in Jingyu Valley and Wuling City"
+    },
+    "Anchored to Wuling Ⅱ": {
+      "title": "Закрепление в Улине Ⅱ",
+      "description": "Вы продолжаете пробуждение протокольной сети в Улине.",
+      "condition": "В лагере Циньбо, Межевом камне, интерьерах Межевого камня и Испытательной зоне откройте 19 точек ТП.",
+      "group": "Региональные",
+      "description_en": "You have further awakened the Protocol Network of Wuling.",
+      "condition_en": "In Qingbo Stockade, Marker Stone, Marker Stone Interiors, and Test Area, unlock 19 TP Points"
+    },
+    "Anchored to Wuling Ⅲ": {
+      "title": "Закрепление в Улине Ⅲ",
+      "description": "Вы протянули протокольную сеть в глубь Улина.",
+      "condition": "В Долине Залежи Клинков, на Заставе «Инлуна» и в Зоне отчуждения северного Улина откройте 22 точки ТП.",
+      "group": "Региональные",
+      "description_en": "You have extended the Protocol Network into the deeper reaches of Wuling.",
+      "condition_en": "In Sword Vault Dale, Yinglung Pass and North Wuling Exclusion Zone, unlock 22 TP Points"
+    },
+    "Anchored to Wuling Ⅳ": {
+      "title": "Закрепление в Улине Ⅳ",
+      "description": "Вы протянули протокольную сеть в глубь Улина — даже туда, где эти глубины лежат в иномирных пределах.",
+      "condition": "В Снежном лесу и Картине Си откройте 18 точек ТП.",
+      "group": "Региональные",
+      "description_en": "You have extended the Protocol Network into the deeper reaches of Wuling, even if said reaches exist in outworldly realms.",
+      "condition_en": "In Snowy Forest and Si's Painting, unlock 18 TP-Points"
+    },
+    "Anchored to Wuling Ⅴ": {
+      "title": "Закрепление в Улине Ⅴ",
+      "description": "",
+      "condition": "",
+      "group": "Региональные"
+    },
+    "Arsenal Collection": {
+      "title": "Собрание арсенала",
+      "description": "Ваш арсенал оружия выглядит хорошо укомплектованным.",
+      "condition": "Получите 10 единиц оружия.",
+      "group": "Прогресс",
+      "description_en": "Your weapon arsenal seems well stocked.",
+      "condition_en": "Acquire 10 Weapons"
+    },
+    "Arts and Flow": {
+      "title": "Искусства и поток",
+      "description": "Так течёт сила ориджиниевых искусств.",
+      "condition": "Применить 50 реакций искусств.",
+      "group": "Технические",
+      "description_en": "Thus flow the Originium Arts.",
+      "condition_en": "Apply 50 Arts Reactions"
+    },
+    "Assist Recipient": {
+      "title": "Получение помощи",
+      "description": "Производственные сооружения на борту «Дицзян» работают как часы — всё благодаря помощи ваших друзей.",
+      "condition": "Получите 100 производственных подмог от друзей.",
+      "group": "Социальные",
+      "description_en": "Production facilities you furnished aboard Dijiang are working efficiently, thanks to the generous help from your friends.",
+      "condition_en": "Receive 100 production assists from your friends"
+    },
+    "Can't Do Without It": {
+      "title": "Без этого никак",
+      "description": "В сооружении провели небольшой ремонт.",
+      "condition": "Общий объект получает 50 ремонтов.",
+      "group": "Социальные",
+      "description_en": "Your facility has received some repairs.",
+      "condition_en": "Shared facility receives 50 repairs"
+    },
+    "Clue Exchanger": {
+      "title": "Обмен зацепками",
+      "description": "Вы совершили обмен зацепками определённое число раз. Мир развивается вместе с вами и благодаря собранным разведданным.",
+      "condition": "Примите участие в 50 обменах уликами в сумме.",
+      "group": "Социальные",
+      "description_en": "You performed a certain number of clue exchanges. The world grows with your vision and the intel you have collected.",
+      "condition_en": "Participate in a total of 50 clue exchanges"
+    },
+    "Combined Arms": {
+      "title": "Сплочённая работа",
+      "description": "Твои оперативники полностью обучены обрушивать на врага комбо.",
+      "condition": "Выполнить 500 комбо в бою.",
+      "group": "Технические",
+      "description_en": "Your operators are fully trained to unleash combos on the enemy.",
+      "condition_en": "Perform 500 combos during combat"
+    },
+    "Dam Treader": {
+      "title": "Покоритель Старой дамбы",
+      "description": "",
+      "condition": "",
+      "group": "Региональные",
+      "title_status": "translation_unverified",
+      "title_note": "Old Dam — «Старая дамба» (RU-новости 1.7); смысловой перевод."
+    },
+    "Deep Explorer": {
+      "title": "Исследование глубин",
+      "description": "Медаль, подтверждающая достижение более высокого уровня исследования.",
+      "condition": "Достигните 2-го уровня исследования.",
+      "group": "Прогресс",
+      "description_en": "A medal proving that you have achieved a higher Exploration Level.",
+      "condition_en": "Reach Exploration Level 2"
+    },
+    "Environment Monitor": {
+      "title": "Мониторинг окружающей среды",
+      "description": "Вы многократно провели мониторинг окружающей среды. Улин благодарит вас от лица всех зверушек, которых вы уберегли.",
+      "condition": "Выполните мониторинг окружающей среды 5 раз.",
+      "group": "Строительство",
+      "description_en": "You have performed multiple rounds of environment monitoring. Wuling hereby thanks you on behalf of all the critters you protected.",
+      "condition_en": "Complete environment monitoring 5 times"
+    },
+    "Factory Simulation": {
+      "title": "Симуляция завода",
+      "description": "Вы прошли несколько симуляций.",
+      "condition": "Запустите и завершите вручную 5 симуляций.",
+      "group": "Строительство",
+      "description_en": "You have completed a few simulations.",
+      "condition_en": "Manually start and complete 5 simulations"
+    },
+    "Friendly Giveaway": {
+      "title": "Дружеский подарок",
+      "description": "Оперативники получили от вас множество подарков.",
+      "condition": "Подарите 300 подарков, которые предпочитают ваши оперативники.",
+      "group": "Строительство",
+      "description_en": "Your operators have received a substantial number of gifts from you.",
+      "condition_en": "Offer 300 gifts that your operators prefer"
+    },
+    "Generous Helper": {
+      "title": "Щедрая помощь",
+      "description": "Вы регулярно помогали друзьям с производством. Ваша доброта — залог процветания Талоса II.",
+      "condition": "Окажите 50 производственных подмог друзьям.",
+      "group": "Социальные",
+      "description_en": "You generally offered production assist to your friends. Your altruism is the reason why Talos-II can prosper.",
+      "condition_en": "Give 50 production assists to your friends"
+    },
+    "Happy Gourmand": {
+      "title": "Счастливый гурман",
+      "description": "Ни один житель Улина за столом в усадьбе Юаньюань не устоит перед вашей изысканной кухней.",
+      "condition": "Получите 5 звёзд за сессию в 5 разных темах (не считая пробных прогонов).",
+      "group": "Строительство",
+      "description_en": "No Wulinger dining at Yuanyuan Manor can ever hope to resist your artful cuisine.",
+      "condition_en": "Achieve 5 Session Stars in 5 different themes (excludes Trial Runs)"
+    },
+    "Hardened Veteran": {
+      "title": "Закалённый ветеран",
+      "description": "Подъём по уровням влияния принёс вам небольшое достижение.",
+      "condition": "Достигните 20-го уровня влияния.",
+      "group": "Прогресс",
+      "description_en": "Ascending the Authority Levels has given you a minor achievement.",
+      "condition_en": "Reach Authority Level 20"
+    },
+    "Immense Trust": {
+      "title": "Бесконечное доверие",
+      "description": "У вас появились спутники, готовые защищать вас ценой своей жизни.",
+      "condition": "Поднимите доверие 5 оперативников до 100%.",
+      "group": "Строительство",
+      "description_en": "You have met companions who will defend you with their lives.",
+      "condition_en": "Raise the trust of 5 operators to 100%"
+    },
+    "Kaleidographer": {
+      "title": "Калейдограф",
+      "description": "Вы безошибочно различаете линии и символы — любые данные сходятся в вашем взгляде.",
+      "condition": "На Заставе «Инлуна» и в Зоне отчуждения северного Улина решите 8 головоломок-калейдографов.",
+      "group": "Региональные",
+      "description_en": "You can clearly identify different lines and symbols. Every piece of data converges in your gaze.",
+      "condition_en": "In Yinglung Pass and North Wuling Exclusion Zone, solve 8 Kaleidograph puzzles"
+    },
+    "Master Interceptor": {
+      "title": "Мастер-перехватчик",
+      "description": "Ты — эксперт по перехвату вражеских атак.",
+      "condition": "Прервать подготовку атак врагов 30 раз в бою.",
+      "group": "Технические",
+      "description_en": "You are an expert in intercepting enemy attacks.",
+      "condition_en": "Interrupt the enemies' charging states 30 times during combat"
+    },
+    "Material Gathering": {
+      "title": "Сбор материалов",
+      "description": "Даже самые опасные протокольные разломы не помешают тебе добыть ресурсы для развития оперативников.",
+      "condition": "Завершить эти протокольные разломы: «Кошмарные видения»; «Благословение Ороса»; «Безмолвный водоворот»; «Мираж башни»; «Оружейный курган»; «Испытания кузни, ур. 5».",
+      "group": "Технические",
+      "description_en": "Even the most dangerous Protocol Spaces cannot stop you from getting operator progression resources.",
+      "condition_en": "Complete these Protocol Spaces: Manifested Nightmares; Blessing of Oros; Tacit Maelstrom; Mirage of the Tower; Gunsmith's Mound; Forge Trials Lv.5"
+    },
+    "Nexus Upgrader": {
+      "title": "Улучшение нексуса",
+      "description": "Вы существенно повысили эффективность Контрольного Нексуса. Чувствуете радость «Дицзяна»?",
+      "condition": "Улучшите Контрольный Нексус «Дицзяна» до 5-го уровня.",
+      "group": "Строительство",
+      "description_en": "You have significantly boosted the performance of the Control Nexus. Can you feel the happiness and joy of Dijiang?",
+      "condition_en": "Upgrade the Control Nexus of Dijiang to Level 5"
+    },
+    "Operator Contact": {
+      "title": "Вызов оперативника",
+      "description": "Вы познакомились с несколькими оперативниками.",
+      "condition": "Получите 5 оперативников.",
+      "group": "Прогресс",
+      "description_en": "You have met several operators for the first time.",
+      "condition_en": "Acquire 5 Operators."
+    },
+    "Operator Guide": {
+      "title": "Справочник оперативника",
+      "description": "Ты хорошо знаешь, как сражаются твои оперативники.",
+      "condition": "Пройти любые 5 этапов «Справочника оперативника».",
+      "group": "Технические",
+      "description_en": "You are familiar with your operators' way of fighting.",
+      "condition_en": "Complete any 5 Operator Guide stages"
+    },
+    "Outworldly Crate Master": {
+      "title": "Мастер ящиков иномирья",
+      "description": "Вы вскрыли большинство ящиков Улина и вернули почти все искрящиеся крупицы богатства.",
+      "condition": "В Снежном лесу и Картине Си откройте 140 ящиков.",
+      "group": "Региональные",
+      "description_en": "You have opened most storage crates in Wuling and recovered most of the sparkling points of wealth.",
+      "condition_en": "In Snowy Forest and Si's Painting, open 140 crates"
+    },
+    "Perfect Gearing": {
+      "title": "Идеальное снаряжение",
+      "description": "Это снаряжение сохранило каждый отпечаток вашей жизни с самого начала: и радости, и испытания. И будет хранить до самого конца.",
+      "condition": "Улучшите все характеристики 1 единицы снаряжения до уровня «Полностью артефицировано».",
+      "group": "Прогресс",
+      "description_en": "It carried your scars, your glories, and your life from the beginning, and will keep doing so till the very end.",
+      "condition_en": "Upgrade all stats of 1 piece of gear to Fully Artificed"
+    },
+    "Potential Unleashed": {
+      "title": "Раскрытый потенциал",
+      "description": "Один из ваших оперативников полностью раскрыл потенциал.",
+      "condition": "Развейте 1 оперативника до полного потенциала.",
+      "group": "Прогресс",
+      "description_en": "Full potential has been unlocked for one of your operators.",
+      "condition_en": "Raise 1 Operator to full potential"
+    },
+    "Re-Congregated Fragments Ⅲ": {
+      "title": "Объединение фрагментов Ⅲ",
+      "description": "Множество утерянных фрагментов древнего артефакта вновь собралось в ваших руках — они услышали ваш зов.",
+      "condition": "В Долине Залежи Клинков, на Заставе «Инлуна» и в Зоне отчуждения северного Улина соберите 59 ауриленов.",
+      "group": "Региональные",
+      "description_en": "Numerous lost fragments of the primal artifact have once again gathered in your hands. These fragments have felt your call.",
+      "condition_en": "In Sword Vault Dale, Yinglung Pass and North Wuling Exclusion Zone, gather 59 Aurylenes."
+    },
+    "Resource Recycler": {
+      "title": "Переработка ресурсов",
+      "description": "Вы собрали много материалов на станциях переработки. Так и представляется, как крылатый зверь ухает: «Спасибо за очередной своевременный визит!»",
+      "condition": "Соберите ресурсы на станциях переработки 50 раз.",
+      "group": "Строительство",
+      "description_en": "You have gathered plenty of materials from Recycling Stations. In fact, you could almost hear the fowlbeast hoot: \"Thank you for another punctual visit.\"",
+      "condition_en": "Gather resources from Recycling Stations 50 times"
+    },
+    "Rift Neutralizer": {
+      "title": "Нейтрализатор разломов",
+      "description": "Вы запечатали разломы, рвущие реальность, и раны, терзающие души и дух.",
+      "condition": "В Зоне отчуждения северного Улина полностью нейтрализуйте 5 разломов.",
+      "group": "Региональные",
+      "description_en": "You have sealed rifts tearing into realspace as well as wounds that tear at their souls and spirits.",
+      "condition_en": "In North Wuling Exclusion Zone, completely neutralize 5 rifts"
+    },
+    "Shroom World Crate Master": {
+      "title": "Спец по ящикам Грибного края",
+      "description": "",
+      "condition": "",
+      "group": "Региональные",
+      "title_status": "translation_unverified",
+      "title_note": "Shroom World — «Грибной край» (RU-новости 1.7); по образцу «Спец по ящикам Улина»."
+    },
+    "Skill Master": {
+      "title": "Мастер навыков",
+      "description": "Боевые навыки некоторых оперативников достигли небывалых высот.",
+      "condition": "Улучшите 5 навыков оперативников до 3-го уровня мастерства.",
+      "group": "Прогресс",
+      "description_en": "Some of your operators have honed their battle skills to incredible levels.",
+      "condition_en": "Upgrade 5 Operator skills to Mastery 3"
+    },
+    "Smart Annihilation": {
+      "title": "Хитрое уничтожение",
+      "description": "Твои боевые сооружения доказали свою эффективность.",
+      "condition": "Победить 10 врагов с помощью боевых сооружений.",
+      "group": "Технические",
+      "description_en": "Your combat facilities have demonstrated their capabilities.",
+      "condition_en": "Defeat 10 enemies with combat facilities"
+    },
+    "Steady Sales": {
+      "title": "Стабильные продажи",
+      "description": "Вы успешно продали немало припасов и благодаря чутью, наблюдательности и своевременным поставкам не дали ни одному региону застрять в затяжном дефиците.",
+      "condition": "Продайте припасы в перераспределении запасов 15 раз.",
+      "group": "Строительство",
+      "description_en": "You have successfully sold plenty of supplies. Thanks to your intuition, keen observations, and timely allocations, you kept every region free of protracted supplies shortage.",
+      "condition_en": "Sell supplies at Stock Redistribution 15 times"
+    },
+    "Suiming Crate Master": {
+      "title": "Мастер ящиков Суймина",
+      "description": "Вы вскрыли все ящики Суймина, хотя они существуют лишь в сказаниях о прошлом.",
+      "condition": "В Суймине откройте 28 ящиков.",
+      "group": "Региональные",
+      "description_en": "You have opened every storage crate in Suiming, even though the crates only exist in stories of the past.",
+      "condition_en": "In Suiming, open 28 crates"
+    },
+    "Superactive Blight Eliminator": {
+      "title": "Устранение сверхактивного Мора",
+      "description": "Вы успешно уничтожили множество масс сверхактивного Мора.",
+      "condition": "Уничтожьте каждую массу сверхактивного Мора в Долине Залежи Клинков.",
+      "group": "Региональные",
+      "description_en": "You have successfully eliminated numerous masses of Superactive Blight.",
+      "condition_en": "Eliminate every Superactive Blight mass in Sword Vault Dale"
+    },
+    "Superb Physicals": {
+      "title": "Превосходная форма",
+      "description": "Ты продемонстрировал свои боевые приёмы.",
+      "condition": "Применить 50 физических статусов.",
+      "group": "Технические",
+      "description_en": "You have demonstrated your combat techniques.",
+      "condition_en": "Apply 50 Physical Statuses"
+    },
+    "Total Obliterator": {
+      "title": "Полное истребление",
+      "description": "Есть основания полагать, что однажды ты будешь уничтожать врагов одним взглядом.",
+      "condition": "Победить не менее 5 врагов одним ударом, наносящим урон.",
+      "group": "Технические",
+      "description_en": "We have cause to believe that one day will come when you can eliminate enemies with your gaze.",
+      "condition_en": "Defeat at least 5 enemies with a single damaging hit"
+    },
+    "True Altruist": {
+      "title": "Истинный альтруист",
+      "description": "Ты помог многим людям решить их проблемы.",
+      "condition": "Завершить 30 миссий исследования (сюда входят миссии исследования и побочные миссии).",
+      "group": "Глава",
+      "description_en": "You helped plenty of people with their problems.",
+      "condition_en": "Complete 30 exploration missions (includes Exploration/Side Missions)"
+    },
+    "Ultimate Immobilizer": {
+      "title": "Мастер обездвиживания",
+      "description": "Твои боевые приёмы захватывают дух — ты способен полностью подчинить врага.",
+      "condition": "Обездвижить одного и того же врага непрерывно на 20 секунд в бою.",
+      "group": "Технические",
+      "description_en": "Your combat techniques are breathtaking. You can unleash total and complete domination of the enemy.",
+      "condition_en": "Immobilize the same enemy continuously for 20s during combat"
+    },
+    "Ultimate Weapon": {
+      "title": "Абсолютное оружие",
+      "description": "",
+      "condition": "",
+      "group": "Прогресс",
+      "title_status": "translation_unverified",
+      "title_note": "Отдельное достижение, не Ultimate Weaponry («Совершенное оружие»); смысловой перевод."
+    },
+    "Valley Anchorer": {
+      "title": "Связующее звено Долины",
+      "description": "Вы сделали первые шаги к пробуждению протокольной сети в Долине IV.",
+      "condition": "Откройте 14 точек ТП в Долине IV.",
+      "group": "Региональные",
+      "description_en": "You have taken the first steps to awaken the Protocol Network of Valley IV.",
+      "condition_en": "Unlock 14 TP Points in Valley IV"
+    },
+    "Valley Crate Master": {
+      "title": "Спец по ящикам Долины",
+      "description": "Вы открыли множество ящиков ресурсов в Долине IV.",
+      "condition": "Откройте 120 ящиков в Долине IV.",
+      "group": "Региональные",
+      "description_en": "You have opened a number of storage crates in Valley IV.",
+      "condition_en": "Open 120 storage crates in Valley IV"
+    },
+    "Valley Factory Pioneer": {
+      "title": "Первопроходец фабрик Долины",
+      "description": "Вы изучили все технологии из стандартного плана АПК. Благодаря вашему труду фабрика АПК полностью приспособилась к суровым условиям Долины IV.",
+      "condition": "Исследуйте все технологии стандартного плана АПК.",
+      "group": "Строительство",
+      "description_en": "You have researched every technology in the Basic AIC Plan. Your hard work has completely adapted the AIC Factory to the rigors of Valley IV.",
+      "condition_en": "Research every technology in the Basic AIC Plan"
+    },
+    "Valley Investigator": {
+      "title": "Расследование в Долине",
+      "description": "Важна каждая находка. Вы обнаружили фрагменты информации, разбросанные по Долине IV.",
+      "condition": "Соберите 4 отчёта об исследовании в Долине IV.",
+      "group": "Региональные",
+      "description_en": "Every discovery matters. You have noticed pieces of intel scattered throughout Valley IV.",
+      "condition_en": "Gather 4 investigation reports in Valley IV"
+    },
+    "Valley Outpost Builder": {
+      "title": "Строительство аванпостов Долины",
+      "description": "Теперь в программу поддержки включён каждый аванпост Долины IV. Дайте удочку — и научите ловить водоплавов... Программа поддержки развивается идеальным образом.",
+      "condition": "Включите все аванпосты Долины IV в программу поддержки Компания Endfield.",
+      "group": "Строительство",
+      "description_en": "Every Valley IV outpost is now a part of your support program. Give them angling rods and teach them to fin. Your support program is proving to be absolutely on track.",
+      "condition_en": "Add all Valley IV outposts into the Endfield support program"
+    },
+    "Valley Stock Redistributor": {
+      "title": "Перераспределитель облигаций Долины",
+      "description": "Вы получили некоторое количество облигаций Долины.",
+      "condition": "Заработайте 20 000 000 облигаций Долины.",
+      "group": "Строительство",
+      "description_en": "You have acquired some Valley Stock Bills.",
+      "condition_en": "Earn 20,000,000 Valley Stock Bills"
+    },
+    "Wuling Crate Master Ⅰ": {
+      "title": "Спец по ящикам Улина Ⅰ",
+      "description": "Вы открыли множество ящиков ресурсов в Улине.",
+      "condition": "Откройте 227 ящиков в долине Цзинъюй и городе Улин.",
+      "group": "Региональные",
+      "description_en": "You have opened a number of storage crates in Wuling.",
+      "condition_en": "Open 227 storage crates in Jingyu Valley and Wuling City"
+    },
+    "Wuling Crate Master Ⅱ": {
+      "title": "Спец по ящикам Улина Ⅱ",
+      "description": "Вы открыли почти все ящики ресурсов в Улине.",
+      "condition": "В лагере Циньбо, Межевом камне, интерьерах Межевого камня и Испытательной зоне откройте 121 ящик.",
+      "group": "Региональные",
+      "description_en": "You have opened most storage crates in Wuling.",
+      "condition_en": "In Qingbo Stockade, Marker Stone, Marker Stone Interiors, and Test Area, open 121 storage crates"
+    },
+    "Wuling Crate Master Ⅲ": {
+      "title": "Спец по ящикам Улина Ⅲ",
+      "description": "Вы открыли почти все ящики ресурсов в Улине и доказали умение находить тайники.",
+      "condition": "В Долине Залежи Клинков, на Заставе «Инлуна» и в Зоне отчуждения северного Улина откройте 151 ящик.",
+      "group": "Региональные",
+      "description_en": "You have opened most storage crates in Wuling and proven your ability in discovering these stashes.",
+      "condition_en": "In Sword Vault Dale, Yinglung Pass and North Wuling Exclusion Zone, open 151 crates"
+    },
+    "Wuling Factory Pioneer Ⅰ": {
+      "title": "Индустриализация Улина Ⅰ",
+      "description": "Вы успешно завершили фазу 1 плана АПК Улина.",
+      "condition": "Исследуйте все технологии плана «АПК Улина I».",
+      "group": "Строительство",
+      "description_en": "You have successfully realized Phase 1 of the Wuling AIC Plan.",
+      "condition_en": "Research every technology in the Wuling AIC I"
+    },
+    "Wuling Factory Pioneer Ⅱ": {
+      "title": "Индустриализация Улина Ⅱ",
+      "description": "Вы изучили новые технологии из плана АПК Улина.",
+      "condition": "Исследуйте 25 технологий в плане АПК Улина.",
+      "group": "Строительство",
+      "description_en": "You have successfully researched more technologies in the Wuling AIC Plan.",
+      "condition_en": "Research 25 technologies in the Wuling AIC Plan"
+    },
+    "Wuling Factory Pioneer Ⅲ": {
+      "title": "Индустриализация Улина Ⅲ",
+      "description": "Вы изучили новые технологии из плана АПК Улина. Теперь в вашем распоряжении все передовые технологии Талоса II.",
+      "condition": "Исследуйте 34 технологии в плане АПК Улина.",
+      "group": "Строительство",
+      "description_en": "You have successfully researched more technologies in the Wuling AIC Plan. You are now at the very forefront of technology in Talos-II.",
+      "condition_en": "Research 34 technologies in the Wuling AIC Plan"
+    },
+    "Wuling Factory Pioneer Ⅳ": {
+      "title": "Индустриализация Улина Ⅳ",
+      "description": "Вы изучили новые технологии из плана АПК Улина — земля под ногами откликается на каждую вашу идею.",
+      "condition": "Исследуйте 47 технологий в плане АПК Улина.",
+      "group": "Строительство",
+      "description_en": "You have successfully researched additional technologies in the Wuling AIC Plan. At every moment, the land beneath your feet responds to your every idea.",
+      "condition_en": "Research 47 technologies in the Wuling AIC Plan"
+    },
+    "Wuling Factory Pioneer Ⅴ": {
+      "title": "Индустриализация Улина Ⅴ",
+      "description": "",
+      "condition": "",
+      "group": "Строительство"
+    },
+    "Wuling Investigator Ⅰ": {
+      "title": "Расследование в Улине Ⅰ",
+      "description": "Важна каждая находка. Вы обнаружили фрагменты информации, разбросанные по Улину.",
+      "condition": "Соберите 2 отчёта об исследовании в долине Цзинъюй и городе Улин.",
+      "group": "Региональные",
+      "description_en": "Every discovery matters. You have noticed pieces of intel scattered throughout Wuling.",
+      "condition_en": "Gather 2 investigation reports in Jingyu Valley and Wuling City"
+    },
+    "Wuling Outpost Builder Ⅰ": {
+      "title": "Строительство аванпостов Улина Ⅰ",
+      "description": "Теперь в программу поддержки включено множество аванпостов Улина. Дайте удочку — и научите ловить водоплавов... Программа поддержки развивается идеальным образом.",
+      "condition": "Включите стройплощадку «Скай Кинг Флэтс» и станцию восстановления «Кардиак» в программу поддержки Компания Endfield.",
+      "group": "Строительство",
+      "description_en": "A number of Wuling outposts are now part of your support program. Give them angling rods and teach them to fin. Your support program is proving to be absolutely on track.",
+      "condition_en": "Add Sky King Flats Construction Site and Cardiac Remediation Station into the Endfield support program"
+    },
+    "Wuling Outpost Builder Ⅱ": {
+      "title": "Строительство аванпостов Улина Ⅱ",
+      "description": "Теперь в программу поддержки включён каждый аванпост Улина: вы безупречно выстроили отношения людей с их живописным краем крутых пиков и текущих рек.",
+      "condition": "Включите все аванпосты Улина в программу поддержки.",
+      "group": "Строительство",
+      "description_en": "Every Wuling outpost is now a part of your support program. Perfectly you mediated the relationship between people and their picturesque environment of imposing peaks and flowing rivers.",
+      "condition_en": "Add all Wuling outposts into the support program"
+    },
+    "Wuling Stock Redistributor": {
+      "title": "Перераспределитель облигаций Улина",
+      "description": "Вы получили некоторое количество облигаций Улина.",
+      "condition": "Заработайте 2 000 000 облигаций Улина.",
+      "group": "Строительство",
+      "description_en": "You have acquired some Wuling Stock Bills.",
+      "condition_en": "Earn 2,000,000 Wuling Stock Bills"
+    },
+    "Wuling Stock Redistributor Ⅱ": {
+      "title": "Перераспределитель облигаций Улина Ⅱ",
+      "description": "В вашем распоряжении ещё больше облигаций Улина. Чем больше облигаций вы получаете, тем больше людей получают столь необходимые припасы. Вы проделали огромную работу.",
+      "condition": "Заработайте 10 000 000 облигаций Улина.",
+      "group": "Строительство",
+      "description_en": "You have acquired quite a lot of Wuling Stock Bills. Earning more stock bills that you have delivered desperately needed supplies to more people. You have done a monumental work.",
+      "condition_en": "Earn 10,000,000 Wuling Stock Bills"
+    },
+    "Wuling Stock Redistributor Ⅲ": {
+      "title": "Перераспределитель облигаций Улина Ⅲ",
+      "description": "В вашем распоряжении ещё больше облигаций Улина. Чем больше облигаций вы получаете, тем больше людей получают столь необходимые припасы. Вы проделали огромную работу.",
+      "condition": "Заработайте 25 000 000 облигаций Улина.",
+      "group": "Строительство",
+      "description_en": "You have acquired quite a lot of Wuling Stock Bills. Earning more stock bills means that you have delivered desperately needed supplies to more people. You have done monumental work.",
+      "condition_en": "Earn 25,000,000 Wuling Stock Bills"
+    },
+    "Wuling Stock Redistributor Ⅳ": {
+      "title": "Перераспределитель облигаций Улина Ⅳ",
+      "description": "В вашем распоряжении ещё больше облигаций Улина. Чем больше облигаций, тем яснее понимание — поток товаров в Улине не ускользает от вашего взгляда.",
+      "condition": "Заработайте 80 000 000 облигаций Улина.",
+      "group": "Строительство",
+      "description_en": "You have acquired quite a lot of Wuling Stock Bills. More stock bills mean greater understanding. The flow of goods in Wuling does not escape your eyes.",
+      "condition_en": "Earn 80,000,000 Wuling Stock Bills"
+    },
+    "Wuling Stock Redistributor Ⅴ": {
+      "title": "Перераспределитель облигаций Улина Ⅴ",
+      "description": "Вы заработали ещё больше облигаций Улина. Нужды всех закрыты, а вы выстояли перед катастрофой и удержали экономику Улина на плаву.",
+      "condition": "Заработайте 100 000 000 облигаций Улина.",
+      "group": "Строительство",
+      "description_en": "You have earned more Wuling Stock Bills. Everyone's needs have been met. You stared down a disaster and kept the Wuling economy afloat and healthy.",
+      "condition_en": "Earn 100,000,000 Wuling Stock Bills"
+    }
+  },
+  "weapons": {
+    "Amaranthine Tassel": {
+      "title": "Пурпурная кисточка"
+    },
+    "Ancient Canal": {
+      "title": "Древний канал"
+    },
+    "Artzy Tyrannical": {
+      "title": "Артист Тиранический"
+    },
+    "Aspirant": {
+      "title": "Устремление"
+    },
+    "Brigand's Calling": {
+      "title": "Призвание разбойника"
+    },
+    "Chivalric Virtues": {
+      "title": "Рыцарская добродетель"
+    },
+    "Clannibal": {
+      "title": "Кланнибал"
+    },
+    "Delivery Guaranteed": {
+      "title": "Гарантированная доставка"
+    },
+    "Dessert Moment": {
+      "title": "Время десерта"
+    },
+    "Detonation Unit": {
+      "title": "Модуль взрыва"
+    },
+    "Dreams of the Starry Beach": {
+      "title": "Мечта о звездном береге"
+    },
+    "Finchaser 3.0": {
+      "title": "Водоплаволов 3.0"
+    },
+    "Finishing Call": {
+      "title": "Финальный вызов"
+    },
+    "Forgeborn Scathe": {
+      "title": "Гнев кузни"
+    },
+    "Former Finery": {
+      "title": "Былой шик"
+    },
+    "Fortmaker": {
+      "title": "Скала"
+    },
+    "Hypernova Auto": {
+      "title": "Гиперновая"
+    },
+    "JET": {
+      "title": "Реактивная пика"
+    },
+    "Jade Vessel": {
+      "title": "Нефритовый сосуд"
+    },
+    "Lupine Scarlet": {
+      "title": "Волчий багрянец"
+    },
+    "Navigator": {
+      "title": "Навигатор"
+    },
+    "OBJ Edge of Lightness": {
+      "title": "OBJ Клинок света"
+    },
+    "OBJ Heavy Burden": {
+      "title": "OBJ Тяжелое бремя"
+    },
+    "OBJ Razorhorn": {
+      "title": "OBJ Рог-бритва"
+    },
+    "Seeker of Dark Lung": {
+      "title": "Искатель темного луна"
+    },
+    "Sundering Steel": {
+      "title": "Стальной раскол"
+    },
+    "Twelve Questions": {
+      "title": "Двенадцать вопросов"
+    },
+    "Type 42: Solemn Phalanx": {
+      "title": "Тип 42: Чинная фаланга"
+    },
+    "Umbra of Frigid Eventide": {
+      "title": "Тень закатной стужи"
+    },
+    "Valiant": {
+      "title": "Доблесть"
+    }
+  },
+  "missions": {
+    "\"Homecoming\"": "«Возвращение домой»",
+    "'Twas One River That Gave Us Drink": "«Одна река, что поила нас»",
+    "A Breach Starts with a Crack": "«Разлом начинается с трещины»",
+    "A Glance of Astonishment": "«Взгляд, полный изумления»",
+    "A Lethal Invitation": "«Смертельное приглашение»",
+    "A Past Shared by the Swordmancers": "«Общее прошлое мастеров меча»",
+    "A River Restless in Still Winds": "«Река, неспокойная в безветрии»",
+    "Another Wave Comes Crashing In": "«Новая волна обрушивается»",
+    "Arrival at Wuling": "«Прибытие в Улин»",
+    "Awaiting Thine Coming": "«В ожидании твоего прихода»",
+    "Bravely Breach the Hostile Winds": "«Смело прорваться сквозь враждебные ветры»",
+    "Break the Siege": "«Прорвать осаду»",
+    "Building an Outpost": "«Строительство аванпоста»",
+    "Conference of the Four": "«Конференция четырёх»",
+    "Counterstrike Brewing": "«Назревает контрудар»",
+    "Cradle of the Ages": "«Колыбель веков»",
+    "Cross the Science Park": "«Через научный парк»",
+    "Deep in the Mire": "«В глубине трясины»",
+    "Destination Wuling": "«Цель — Улин»",
+    "Down the Hill": "«Спуск с холма»",
+    "Enter the Painted World": "«Войти в нарисованный мир»",
+    "Entering the Endgame": "«Вступление в эндшпиль»",
+    "Eve of Battle": "«Канун битвы»",
+    "Finally Breaks the Hanging Clouds": "«Наконец разведены нависшие тучи»",
+    "Forged at the Very Beginning": "«Выковано в самом начале»",
+    "Fort Showdown": "«Схватка в форте»",
+    "Free Will": "«Свобода воли»",
+    "Freedom of Expansion": "«Свобода расширения»",
+    "Frontline Rush": "«Рывок на передовую»",
+    "Kindred Souls Who Share a Vision": "«Родственные души, разделяющие замысел»",
+    "Learn of Rise and Fall": "«Познать взлёты и падения»",
+    "Like Fire and Ice": "«Как огонь и лёд»",
+    "Lodespring Crossing": "«Переправа у Первого месторождения»",
+    "Maintenance Progress": "«Ход ремонта»",
+    "Mysterious Signal": "«Таинственный сигнал»",
+    "Mystery in the Building": "«Загадка в здании»",
+    "Of Grace and Gentle Might": "«О грации и мягкой силе»",
+    "Paint with Fresh Ink": "«Рисовать свежими чернилами»",
+    "Park Way Party": "«Прогулка по парку»",
+    "Patience Makes Greatness": "«Терпение рождает величие»",
+    "Paving the Way": "«Прокладывая путь»",
+    "Phantom Wisps": "«Призрачные огни»",
+    "Process: Awakening": "«Процесс: пробуждение»",
+    "Process: Cold Start": "«Процесс: холодный запуск»",
+    "Purity Reveals the Stubborn Stone": "«Чистота обнажает упрямый камень»",
+    "Rally and Unite": "«Сплотиться и объединиться»",
+    "Ready the Easterlies": "«Подготовить восточные ветры»",
+    "Ripples Spread Throughout the Flow": "«Круги расходятся по течению»",
+    "Same Old Faces in a Place Transformed": "«Знакомые лица в изменившемся месте»",
+    "Scaldings of Utjug": "«Ожоги Утджуга»",
+    "Secure Sanctuary": "«Обезопасить убежище»",
+    "See Through the Self": "«Увидеть себя насквозь»",
+    "Shattered Veins": "«Разбитые жилы»",
+    "Stubbornly Lingers the Setting Sun": "«Упрямо медлит закатное солнце»",
+    "Stumbling Into Qingbo Stockade": "«Наткнуться на лагерь Циньбо»",
+    "Surging From a Withered Spring": "«Волна из высохшего источника»",
+    "Temporary Peace": "«Временный покой»",
+    "The Flow Splits Course": "«Течение меняет русло»",
+    "The Mission Continues": "«Миссия продолжается»",
+    "The Surging Tide": "«Накатывающий прилив»",
+    "Through the Haze": "«Сквозь дымку»",
+    "Thus Begins the Homeward March": "«Так начинается марш домой»",
+    "Thus Rise the Wave and Wind": "«Так поднимаются волна и ветер»",
+    "Tremors of the Crashing Tide": "«Толчки обрушивающегося прилива»",
+    "Undying Cinders": "«Неугасимые угли»",
+    "Unexpected Attack": "«Внезапное нападение»",
+    "Valley Reboot": "«Перезагрузка Долины»",
+    "Walk in the Park": "«Прогулка по парку»",
+    "Warily Returns the Wandering Vigile": "«Настороженно возвращается блудный страж»",
+    "Westward into the Vale": "«На запад, в долину»",
+    "Where Danger Sleeps": "«Где таится опасность»",
+    "Where Friendship Was Made": "«Где родилась дружба»",
+    "Witness the Game Unfold": "«Увидеть, как разворачивается игра»",
+    "Work Preparation": "«Подготовка к работам»"
+  }
+}

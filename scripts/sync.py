@@ -44,13 +44,22 @@ MD_PATH = ROOT / "context" / "account-sync-legacy.md"
 APP_CODE = "6eb76d4e13aa36e6"
 PLATFORM = "3"
 VNAME = "1.0.0"
+
+# Skport может отвечать до двух минут через VPN или во время техработ.
+# Значение можно переопределить окружением, не трогая код.
+HTTP_TIMEOUT = float(os.environ.get("ENDFIELD_HTTP_TIMEOUT", "120"))
 UA = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
     "(KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36"
 )
 
 
-def http_json(url: str, payload: dict | None = None, headers: dict | None = None) -> dict:
+def http_json(
+    url: str,
+    payload: dict | None = None,
+    headers: dict | None = None,
+    timeout: float | None = None,
+) -> dict:
     data = None if payload is None else json.dumps(payload).encode("utf-8")
     h = {"User-Agent": UA, "Accept": "*/*"}
     if payload is not None:
@@ -58,7 +67,7 @@ def http_json(url: str, payload: dict | None = None, headers: dict | None = None
     if headers:
         h.update(headers)
     req = urllib.request.Request(url, data=data, headers=h, method="POST" if data else "GET")
-    with urllib.request.urlopen(req, timeout=30) as resp:
+    with urllib.request.urlopen(req, timeout=timeout or HTTP_TIMEOUT) as resp:
         raw = resp.read().decode("utf-8", "replace")
     return json.loads(raw)
 

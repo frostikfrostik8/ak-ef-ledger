@@ -1,7 +1,44 @@
 <UserControl x:Class="AefAccount.Views.AchievementsView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:AefAccount.Controls"
              xmlns:loc="clr-namespace:AefAccount.Localization">
+    <UserControl.Resources>
+        <Style x:Key="AchievementCardButton" TargetType="Button">
+            <Setter Property="Background" Value="{DynamicResource Brush.Bg.Raised}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource Brush.Line.Soft}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="12"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+            <Setter Property="VerticalContentAlignment" Value="Top"/>
+            <Setter Property="FocusVisualStyle" Value="{StaticResource FocusVisual}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Root" Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                Padding="{TemplateBinding Padding}"
+                                SnapsToDevicePixels="True">
+                            <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                              VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Root" Property="Background" Value="{DynamicResource Brush.Bg.Hover}"/>
+                                <Setter TargetName="Root" Property="BorderBrush" Value="{DynamicResource Brush.Line.Strong}"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Root" Property="Background" Value="{DynamicResource Brush.Bg.Selected}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </UserControl.Resources>
+
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
@@ -34,7 +71,7 @@
             <Border Style="{StaticResource CardBorder}" Padding="14">
                 <StackPanel>
                     <TextBlock Text="{loc:Loc achievements_latest}" Style="{StaticResource Text.Kicker}" FontSize="9"/>
-                    <TextBlock Text="{Binding Data.Achievements[0].Name}" Style="{StaticResource Text.Body}"
+                    <TextBlock Text="{Binding Data.Achievements[0].DisplayName}" Style="{StaticResource Text.Body}"
                                FontSize="12" FontWeight="SemiBold" Margin="0,4,0,0" TextTrimming="CharacterEllipsis"/>
                     <TextBlock Text="{Binding Data.Achievements[0].ObtainedText}" Style="{StaticResource Text.MonoSmall}"
                                FontSize="9" Margin="0,2,0,0"/>
@@ -73,39 +110,58 @@
                     </ItemsControl.ItemsPanel>
                     <ItemsControl.ItemTemplate>
                         <DataTemplate>
-                            <Border Style="{StaticResource CardBorder}" Padding="12" Width="380" Margin="0,0,10,10">
+                            <Button Style="{StaticResource AchievementCardButton}" Width="356"
+                                    Margin="0,0,8,8" MinHeight="104"
+                                    Click="AchievementCard_Click"
+                                    ToolTip="{Binding DescriptionOrCondition}">
                                 <Grid>
                                     <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="34"/>
+                                        <ColumnDefinition Width="40"/>
                                         <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
                                     </Grid.ColumnDefinitions>
-                                    <Border Width="34" Height="34"
+
+                                    <Border Width="38" Height="38"
                                             BorderBrush="{DynamicResource Brush.Line}" BorderThickness="1"
                                             Background="{DynamicResource Brush.Bg.Sunken}" VerticalAlignment="Top">
                                         <TextBlock Text="{Binding Initial}" Foreground="{DynamicResource Brush.Text.Secondary}"
-                                                   FontFamily="{StaticResource Font.Mono}" FontSize="13" FontWeight="Bold"
+                                                   FontFamily="{StaticResource Font.Mono}" FontSize="14" FontWeight="Bold"
                                                    HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                     </Border>
-                                    <StackPanel Grid.Column="1" Margin="10,0,0,0">
-                                        <TextBlock Text="{Binding Name}" Style="{StaticResource Text.H3}"
-                                                   FontSize="12" TextTrimming="CharacterEllipsis" ToolTip="{Binding Name}"/>
-                                        <StackPanel Orientation="Horizontal" Margin="0,3,0,0">
-                                            <TextBlock Text="{Binding CategoryText}" Style="{StaticResource Text.Meta}" FontSize="11"/>
-                                            <TextBlock Text=" · " Style="{StaticResource Text.Meta}" FontSize="11"/>
-                                            <TextBlock Text="{Binding LevelText}" Style="{StaticResource Text.Meta}" FontSize="11"/>
-                                            <TextBlock Text=" · " Style="{StaticResource Text.Meta}" FontSize="11"/>
+
+                                    <StackPanel Grid.Column="1" Margin="10,0,8,0">
+                                        <controls:ShortTextBlock FullText="{Binding DisplayName}"
+                                                                 ShortText="{Binding ShortDisplayName}"
+                                                                 Style="{StaticResource Text.H3}" FontSize="12.5"
+                                                                 TextTrimming="CharacterEllipsis"/>
+                                        <TextBlock Text="{Binding DescriptionOrCondition}"
+                                                   Style="{StaticResource Text.Meta}" FontSize="11"
+                                                   TextWrapping="Wrap" TextTrimming="CharacterEllipsis"
+                                                   MaxHeight="32" Margin="0,4,0,0"/>
+                                        <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
+                                            <TextBlock Text="{Binding CategoryText}" Style="{StaticResource Text.MonoSmall}" FontSize="9"/>
+                                            <TextBlock Text=" · " Style="{StaticResource Text.MonoSmall}" FontSize="9"/>
+                                            <TextBlock Text="{Binding LevelText}" Style="{StaticResource Text.MonoSmall}" FontSize="9"/>
+                                            <TextBlock Text=" · " Style="{StaticResource Text.MonoSmall}" FontSize="9"/>
                                             <TextBlock Text="{Binding ObtainedText}" Style="{StaticResource Text.MonoSmall}" FontSize="9"/>
                                         </StackPanel>
-                                        <Border Style="{StaticResource ChipBorder}" HorizontalAlignment="Left"
-                                                Margin="0,6,0,0" Padding="7,2"
+                                    </StackPanel>
+
+                                    <StackPanel Grid.Column="2" VerticalAlignment="Stretch">
+                                        <Border Style="{StaticResource ChipBorder}" HorizontalAlignment="Right"
+                                                Padding="6,1" Height="19"
                                                 BorderBrush="{DynamicResource Brush.Rarity.6}"
                                                 Visibility="{Binding IsPlated, Converter={StaticResource BoolToVisibility}}">
                                             <TextBlock Text="{loc:Loc achievements_plate}" FontFamily="{StaticResource Font.Mono}"
                                                        FontSize="8" Foreground="{DynamicResource Brush.Rarity.6}"/>
                                         </Border>
+                                        <TextBlock Text="&#xE76C;" FontFamily="Segoe MDL2 Assets" FontSize="11"
+                                                   Foreground="{DynamicResource Brush.Text.Faint}"
+                                                   HorizontalAlignment="Right" VerticalAlignment="Bottom"
+                                                   Margin="0,0,2,0"/>
                                     </StackPanel>
                                 </Grid>
-                            </Border>
+                            </Button>
                         </DataTemplate>
                     </ItemsControl.ItemTemplate>
                 </ItemsControl>
@@ -123,6 +179,3 @@
         </Grid>
     </Grid>
 </UserControl>
-
-
-

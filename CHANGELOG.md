@@ -1,5 +1,26 @@
 # Changelog
 
+## v0.4.5 - UI, Russian content and snapshot resilience (2026-11-29)
+
+- Roster cards: rarity chevrons replaced with six stars, operator level moved
+  to the right side; long labels shorten only when they overflow.
+- Operator detail window uses the dark application palette and a compact grid;
+  weapon names and skill types are localized.
+- Skport key screen uses the same buttons and surfaces as the rest of the app.
+- Achievements are clickable cards with descriptions and a detail window.
+  RU content catalogue covers achievements, weapons and missions; six v1.7
+  titles without an official source carry `title_status: translation_unverified`
+  and are listed in `_meta.unverified_titles`.
+  EN uses API names plus English descriptions from the same catalogue.
+- `DiffSummaryCodec` and `CounterLabelResolver` localize old summaries and
+  counter keys without a database migration.
+- Snapshot HTTP timeout is 120 s; failures show a “Snapshot failed” banner with
+  Retry instead of a traceback.
+- Snapshots table fits 1024 px; version comes from the assembly, `Ratio`
+  handles a missing max, filters reset with the data.
+- Art download progress is contextual (pack vs API), keyboard focus is visible.
+- No database schema changes.
+
 ## v0.4.4 - art loading and snapshot switching (2026-11-27)
 
 - Opening a snapshot no longer waits for operator art downloads: the

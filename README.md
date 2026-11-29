@@ -53,7 +53,8 @@ PC" — this is it.
   snapshots.
 - **Progress** — regions, outposts, collections, Crisis Contract, War Echoes,
   Indie groups and inventory.
-- **Achievements** — search, categories and plated badges.
+- **Achievements** — search, categories, plated badges, clickable cards with a
+  description and a detail window.
 - **Snapshots** — dense archive, Markdown report and raw JSON.
 - **Settings** — RU/EN interface, test operators, DEV profile, art pack.
 - **Skport key** — a separate first-run screen: masked input `*`, Skport links,
@@ -117,9 +118,10 @@ Viewing, filters, charts and diff work fully offline.
 ## Translation
 
 The UI translation is a **draft**: RU/EN already exist, but wording and terms
-will be refined. Strings that come from the API — achievement names, weapons,
-regions and items — are currently shown as a **direct translation without
-adaptation**. In the future they will be properly translated and adapted.
+will be refined. Achievement names, their descriptions, weapons and main
+missions are translated from the verified catalogue in `content.ru.json`.
+Regions, outposts, collections, events, gear and skill names still come from
+the API and are shown as-is.
 
 ## Project status
 
@@ -194,8 +196,9 @@ the art pack is installed separately.
 Not guaranteed. The format may change; back up `data/` before upgrading.
 
 **Why isn't the translation perfect?**
-The translation is a draft. API strings (achievements, weapons, regions) are
-shown as-is; they will be translated in the future.
+The UI translation is a draft. Achievements, their descriptions, weapons and
+main missions use the verified RU catalogue; regions, outposts, collections,
+events, gear and skill names still come from the API as-is.
 
 ## License
 

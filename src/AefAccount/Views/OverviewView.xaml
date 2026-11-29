@@ -40,7 +40,7 @@
                                 <ColumnDefinition Width="Auto"/>
                             </Grid.ColumnDefinitions>
                             <StackPanel>
-                                <TextBlock Text="// ENDMINISTRATOR" Style="{StaticResource Text.Kicker}"/>
+                                <TextBlock Text="{loc:Loc overview_endministrator}" Style="{StaticResource Text.Kicker}"/>
                                 <TextBlock Text="{Binding Data.Snapshot.PlayerName}" Style="{StaticResource Text.H1}"
                                            FontSize="30" Margin="0,2,0,0" TextTrimming="CharacterEllipsis"/>
                                 <TextBlock Style="{StaticResource Text.Mono}" Margin="0,6,0,0">
@@ -67,7 +67,7 @@
                                            Margin="0,2,0,0"/>
                             </StackPanel>
                             <StackPanel>
-                                <TextBlock Text="WORLD LEVEL" Style="{StaticResource StatLabel}"/>
+                                <TextBlock Text="{loc:Loc overview_world_level}" Style="{StaticResource StatLabel}"/>
                                 <TextBlock Text="{Binding Data.Snapshot.WorldLevel}" Style="{StaticResource Text.Value}"
                                            Margin="0,2,0,0"/>
                             </StackPanel>
@@ -78,21 +78,33 @@
                             </StackPanel>
                             <StackPanel>
                                 <TextBlock Text="{loc:Loc overview_created}" Style="{StaticResource StatLabel}"/>
-                                <TextBlock Text="{Binding Data.Snapshot.CreatedText}" Style="{StaticResource Text.Meta}"
-                                           FontSize="12" Margin="0,9,0,0"/>
+                                <TextBlock Text="{Binding Data.Snapshot.CreatedTextShort}" Style="{StaticResource Text.Meta}"
+                                           FontSize="12" Margin="0,9,0,0" TextTrimming="CharacterEllipsis"
+                                           ToolTip="{Binding Data.Snapshot.CreatedText}"/>
                             </StackPanel>
                         </UniformGrid>
 
                         <Border Grid.Row="2" BorderBrush="{DynamicResource Brush.Line.Soft}"
                                 BorderThickness="0,1,0,0" Padding="0,12,0,0" Margin="0,20,0,0">
                             <Grid>
-                                <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="MISSION" Style="{StaticResource StatLabel}"
-                                               Foreground="{DynamicResource Brush.Text.Secondary}" Margin="0,0,10,0"/>
-                                    <TextBlock Text="{Binding Data.Snapshot.MainMission}" Style="{StaticResource Text.Body}"
-                                               Foreground="{DynamicResource Brush.Text.Secondary}" TextTrimming="CharacterEllipsis"/>
-                                </StackPanel>
-                                <TextBlock Style="{StaticResource Text.MonoSmall}" HorizontalAlignment="Right">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <Grid Grid.Column="0" Margin="0,0,12,0">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Text="{loc:Loc overview_mission}" Style="{StaticResource StatLabel}"
+                                               Foreground="{DynamicResource Brush.Text.Secondary}" Margin="0,0,10,0"
+                                               VerticalAlignment="Center"/>
+                                    <TextBlock Grid.Column="1" Text="{Binding Data.Snapshot.MainMissionText}"
+                                               Style="{StaticResource Text.Body}"
+                                               Foreground="{DynamicResource Brush.Text.Secondary}"
+                                               TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
+                                </Grid>
+                                <TextBlock Grid.Column="1" Style="{StaticResource Text.MonoSmall}" VerticalAlignment="Center">
                                     <Run Text="{loc:Loc overview_last_login}"/><Run Text=": "/><Run Text="{Binding Data.Snapshot.LastLoginText, Mode=OneWay}"/>
                                 </TextBlock>
                             </Grid>
@@ -174,7 +186,7 @@
                 </Border>
                 <Border Style="{StaticResource CardBorder}" Padding="14" Width="180" Margin="0,0,8,10">
                     <StackPanel>
-                        <TextBlock Text="BATTLE PASS" Style="{StaticResource StatLabel}"/>
+                        <TextBlock Text="{loc:Loc overview_battle_pass}" Style="{StaticResource StatLabel}"/>
                         <TextBlock Text="{Binding Data.Snapshot.BpText}" Style="{StaticResource Text.Value}"
                                    FontSize="24" Margin="0,2,0,0"/>
                         <TextBlock Text="{loc:Loc resource_bp_hint}" Style="{StaticResource Text.Meta}" FontSize="11"/>

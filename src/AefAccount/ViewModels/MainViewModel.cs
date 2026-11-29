@@ -1,6 +1,7 @@
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.IO;
+using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Windows.Input;
 using AefAccount.Localization;
@@ -23,6 +24,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
     private int _loadGeneration;
     private int? _selectionDuringRefresh;
     private CancellationTokenSource? _artCts;
+    private CancellationTokenSource? _snapshotCts;
     private Task _artTask = Task.CompletedTask;
     private int _artGeneration = -1;
     private bool _artFetching;
@@ -65,6 +67,12 @@ public sealed class MainViewModel : INotifyPropertyChanged
     private ArtPackStatus _artStatus = ArtPackStatus.None;
     private bool _artBusy;
     private double _artProgress;
+    private int _artFetchCompleted;
+    private int _artFetchTotal;
+    private bool _suppressFilterReset;
+    private bool _snapshotFailureVisible;
+    private string _snapshotFailureText = "";
+    private string _snapshotFailureDetail = "";
 
     public MainViewModel()
     {
@@ -75,6 +83,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
         localization.LanguageChanged += OnLanguageChanged;
         localization.LanguagesChanged += OnLanguagesChanged;
 
+        Snapshots.CollectionChanged += (_, _) => OnPropertyChanged(nameof(ShowSnapshotsEmpty));
         RarityOptions.Add(new LocalizedOption { Key = FilterAllKey, LabelKey = "filter_all" });
         RarityOptions.Add(new LocalizedOption { Key = "6", Fallback = "6★" });
         RarityOptions.Add(new LocalizedOption { Key = "5", Fallback = "5★" });
@@ -103,6 +112,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
             snapshot => SelectSnapshotAsync(snapshot?.Id), allowConcurrent: true);
         OpenSnapshotCommand = new AsyncRelayCommand<SnapshotSummary>(snapshot => OpenSnapshotAsync(snapshot));
         ClearStatusCommand = new RelayCommand(() => StatusMessage = "");
+        DismissSnapshotFailureCommand = new RelayCommand(ClearSnapshotFailure);
         AddTestOperatorCommand = new RelayCommand(AddTestOperator);
         AddVesperCommand = new RelayCommand(AddVesper);
         LoadDevProfileCommand = new RelayCommand(() => LoadDevProfile());
@@ -138,7 +148,28 @@ public sealed class MainViewModel : INotifyPropertyChanged
 
     public string RepoRoot => _dataService.RepoRoot;
     public string DbPath => _dataService.DbPath;
+    public string ScriptsPath => Path.Combine(RepoRoot, "scripts", "snapshot.py");
     public bool DatabaseExists => _dataService.DatabaseExists;
+
+    public string AppVersion { get; } = ReadAppVersion();
+
+    private static string ReadAppVersion()
+    {
+        var version = Assembly.GetEntryAssembly()?.GetName().Version;
+        return version is null ? "—" : $"{version.Major}.{version.Minor}.{version.Build}";
+    }
+
+    public bool HasSnapshotFailure => _snapshotFailureVisible;
+    public string SnapshotFailureText => _snapshotFailureText;
+    public string SnapshotFailureDetail => _snapshotFailureDetail;
+
+    public bool IsArtFetching => _artFetching;
+    public int ArtFetchCompleted => _artFetchCompleted;
+    public int ArtFetchTotal => _artFetchTotal;
+    public double ArtFetchProgress => _artFetchTotal > 0 ? _artFetchCompleted * 100.0 / _artFetchTotal : 0;
+    public string ArtFetchProgressText => _artFetchTotal > 0
+        ? L.T("settings_art_auto_progress", _artFetchCompleted, _artFetchTotal)
+        : "";
 
     public ObservableCollection<SnapshotSummary> Snapshots { get; } = [];
     public ObservableCollection<OperatorModel> FilteredOperators { get; } = [];
@@ -167,6 +198,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
     public ICommand SelectSnapshotCommand { get; }
     public ICommand OpenSnapshotCommand { get; }
     public ICommand ClearStatusCommand { get; }
+    public ICommand DismissSnapshotFailureCommand { get; }
     public ICommand AddTestOperatorCommand { get; }
     public ICommand AddVesperCommand { get; }
     public ICommand LoadDevProfileCommand { get; }
@@ -183,6 +215,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
             {
                 UpdateFreshness();
                 OnPropertyChanged(nameof(LatestText));
+                OnPropertyChanged(nameof(ShowSnapshotsEmpty));
             }
         }
     }
@@ -207,6 +240,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
                 OnPropertyChanged(nameof(OverviewDiffLines));
                 OnPropertyChanged(nameof(DiffEmptyText));
                 OnPropertyChanged(nameof(ShowArtBanner));
+                if (value == null) ResetFilters();
             }
         }
     }
@@ -242,6 +276,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
         : L.T("diff_empty_none");
 
     public SnapshotSummary? FirstSnapshot => Snapshots.LastOrDefault();
+    public bool ShowSnapshotsEmpty => Meta != null && Snapshots.Count == 0;
 
     public SnapshotSummary? SelectedSnapshot
     {
@@ -419,6 +454,9 @@ public sealed class MainViewModel : INotifyPropertyChanged
     public void Shutdown()
     {
         CancelArtFetch();
+        _snapshotCts?.Cancel();
+        _snapshotCts?.Dispose();
+        _snapshotCts = null;
         _loadGeneration++;
         LocalizationService.Instance.LanguageChanged -= OnLanguageChanged;
         LocalizationService.Instance.LanguagesChanged -= OnLanguagesChanged;
@@ -434,6 +472,32 @@ public sealed class MainViewModel : INotifyPropertyChanged
     {
         StatusMessage = message;
         StatusIsError = error;
+    }
+
+    private void ShowSnapshotFailure(string? output, string? error, string? failureCode = null)
+    {
+        var info = SnapshotErrorFormatter.Format(output, error, failureCode);
+        _snapshotFailureText = info.Message;
+        _snapshotFailureDetail = info.Detail;
+        _snapshotFailureVisible = true;
+        OnPropertyChanged(nameof(HasSnapshotFailure));
+        OnPropertyChanged(nameof(SnapshotFailureText));
+        OnPropertyChanged(nameof(SnapshotFailureDetail));
+        // Плашка уже показывает ошибку; вторую строку статуса не дублируем.
+        StatusIsError = true;
+        StatusMessage = "";
+    }
+
+    private void ClearSnapshotFailure()
+    {
+        if (!_snapshotFailureVisible) return;
+        _snapshotFailureVisible = false;
+        _snapshotFailureText = "";
+        _snapshotFailureDetail = "";
+        OnPropertyChanged(nameof(HasSnapshotFailure));
+        OnPropertyChanged(nameof(SnapshotFailureText));
+        OnPropertyChanged(nameof(SnapshotFailureDetail));
+        if (StatusIsError) StatusMessage = "";
     }
 
     public string PageTitle
@@ -709,6 +773,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
                 CompareHint = "";
                 ApplyRosterFilters();
                 ApplyAchievementFilters();
+                ClearSnapshotFailure();
                 StatusIsError = true;
                 StatusMessage = L.T("status_no_snapshots");
                 return;
@@ -729,8 +794,11 @@ public sealed class MainViewModel : INotifyPropertyChanged
         }
         catch (Exception exception)
         {
-            StatusIsError = true;
-            StatusMessage = exception.Message;
+            if (!HasSnapshotFailure)
+            {
+                StatusIsError = true;
+                StatusMessage = exception.Message;
+            }
         }
         finally
         {
@@ -793,14 +861,18 @@ public sealed class MainViewModel : INotifyPropertyChanged
             // когда файлы реально появятся.
             StartArtFetch(data.Operators, generation);
             ApplyData(data);
+            ClearSnapshotFailure();
             StatusIsError = false;
             StatusMessage = "";
         }
         catch (Exception exception)
         {
             if (generation != _loadGeneration) return;
-            StatusIsError = true;
-            StatusMessage = exception.Message;
+            if (!HasSnapshotFailure)
+            {
+                StatusIsError = true;
+                StatusMessage = exception.Message;
+            }
             RevertSelectionToShownData();
         }
         finally
@@ -845,6 +917,13 @@ public sealed class MainViewModel : INotifyPropertyChanged
         _artCts = cts;
         _artGeneration = generation;
         _artFetching = true;
+        _artFetchCompleted = 0;
+        _artFetchTotal = pending.Count;
+        OnPropertyChanged(nameof(IsArtFetching));
+        OnPropertyChanged(nameof(ArtFetchCompleted));
+        OnPropertyChanged(nameof(ArtFetchTotal));
+        OnPropertyChanged(nameof(ArtFetchProgress));
+        OnPropertyChanged(nameof(ArtFetchProgressText));
         OnPropertyChanged(nameof(ShowArtBanner));
         _artTask = FetchArtQueuedAsync(previous, operators, pending, generation, cts);
     }
@@ -882,8 +961,17 @@ public sealed class MainViewModel : INotifyPropertyChanged
         var completed = false;
         try
         {
+            var progress = new Progress<ArtFetchProgress>(value =>
+            {
+                _artFetchCompleted = value.Completed;
+                _artFetchTotal = value.Total;
+                OnPropertyChanged(nameof(ArtFetchCompleted));
+                OnPropertyChanged(nameof(ArtFetchTotal));
+                OnPropertyChanged(nameof(ArtFetchProgress));
+                OnPropertyChanged(nameof(ArtFetchProgressText));
+            });
             // Task.Run уводит файловый I/O и HTTP с UI-контекста.
-            await Task.Run(() => OperatorArtCache.EnsureAsync(pending, cts.Token), cts.Token);
+            await Task.Run(() => OperatorArtCache.EnsureAsync(pending, cts.Token, progress), cts.Token);
             completed = !cts.IsCancellationRequested;
         }
         catch (OperationCanceledException)
@@ -901,6 +989,13 @@ public sealed class MainViewModel : INotifyPropertyChanged
                 _artCts = null;
                 _artFetching = false;
                 _artGeneration = -1;
+                _artFetchCompleted = 0;
+                _artFetchTotal = 0;
+                OnPropertyChanged(nameof(IsArtFetching));
+                OnPropertyChanged(nameof(ArtFetchCompleted));
+                OnPropertyChanged(nameof(ArtFetchTotal));
+                OnPropertyChanged(nameof(ArtFetchProgress));
+                OnPropertyChanged(nameof(ArtFetchProgressText));
                 OnPropertyChanged(nameof(ShowArtBanner));
             }
             cts.Dispose();
@@ -934,7 +1029,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
 
         var categories = data.Achievements.Select(item => item.Category).Where(item => !string.IsNullOrWhiteSpace(item)).Distinct().OrderBy(item => item).ToList();
         var selectedCategoryKey = SelectedAchievementCategory?.Key ?? FilterAllKey;
-        ReplaceOptions(AchievementCategories, BuildValueOptions(categories!));
+        ReplaceOptions(AchievementCategories, BuildAchievementCategoryOptions(categories!));
         SelectedAchievementCategory = AchievementCategories.FirstOrDefault(item => item.Key == selectedCategoryKey) ?? AchievementCategories[0];
 
         ApplyRosterFilters();
@@ -960,12 +1055,55 @@ public sealed class MainViewModel : INotifyPropertyChanged
         }),
     ];
 
+    private static List<LocalizedOption> BuildAchievementCategoryOptions(IEnumerable<string> values) =>
+    [
+        new LocalizedOption { Key = FilterAllKey, LabelKey = "filter_all" },
+        .. values.Select(value => new LocalizedOption
+        {
+            Key = value,
+            Fallback = ContentCatalog.AchievementGroup(value),
+        }),
+    ];
+
     private static void ReplaceOptions<T>(ObservableCollection<T> target, IEnumerable<T> values)
     {
         var list = values.ToList();
         if (target.SequenceEqual(list)) return;
         target.Clear();
         foreach (var value in list) target.Add(value);
+    }
+
+    /// <summary>
+    /// Сброс фильтров при исчезновении данных: иначе после пустого снимка
+    /// остаются чужие условия и пользователь видит «ничего не найдено».
+    /// </summary>
+    private void ResetFilters()
+    {
+        if (_suppressFilterReset) return;
+        _suppressFilterReset = true;
+        try
+        {
+            _rosterSearch = "";
+            _achievementSearch = "";
+            _selectedRarity = RarityOptions.FirstOrDefault();
+            _selectedElement = ElementOptions.FirstOrDefault();
+            _selectedClass = ClassOptions.FirstOrDefault();
+            _selectedSort = SortOptions.FirstOrDefault();
+            _selectedAchievementCategory = AchievementCategories.FirstOrDefault();
+            OnPropertyChanged(nameof(RosterSearch));
+            OnPropertyChanged(nameof(AchievementSearch));
+            OnPropertyChanged(nameof(SelectedRarity));
+            OnPropertyChanged(nameof(SelectedElement));
+            OnPropertyChanged(nameof(SelectedClass));
+            OnPropertyChanged(nameof(SelectedSort));
+            OnPropertyChanged(nameof(SelectedAchievementCategory));
+        }
+        finally
+        {
+            _suppressFilterReset = false;
+        }
+        ApplyRosterFilters();
+        ApplyAchievementFilters();
     }
 
     private void ApplyRosterFilters()
@@ -977,6 +1115,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
         {
             FilteredOperators.Clear();
             RosterCountText = "";
+            OnPropertyChanged(nameof(HasRosterResults));
             return;
         }
 
@@ -990,7 +1129,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
             if (elementKey != FilterAllKey && op.Element != elementKey) return false;
             if (classKey != FilterAllKey && op.Class != classKey) return false;
             return query.Length == 0 ||
-                   $"{op.Name} {op.DisplayName} {op.WeaponName} {op.Class} {op.Element} {op.ClassText} {op.ElementText}".Contains(query, StringComparison.OrdinalIgnoreCase);
+                   $"{op.Name} {op.DisplayName} {op.WeaponName} {op.WeaponNameText} {op.Class} {op.Element} {op.ClassText} {op.ElementText}".Contains(query, StringComparison.OrdinalIgnoreCase);
         }).ToList();
 
         filtered = (SelectedSort?.Key ?? "rarity") switch
@@ -1012,6 +1151,9 @@ public sealed class MainViewModel : INotifyPropertyChanged
         if (Data == null)
         {
             FilteredAchievements.Clear();
+            OnPropertyChanged(nameof(HasAchievementResults));
+            OnPropertyChanged(nameof(AchievementCountText));
+            OnPropertyChanged(nameof(AchievementCategoryCount));
             return;
         }
 
@@ -1019,7 +1161,9 @@ public sealed class MainViewModel : INotifyPropertyChanged
         var categoryKey = SelectedAchievementCategory?.Key ?? FilterAllKey;
         var filtered = Data.Achievements.Where(item =>
             (categoryKey == FilterAllKey || item.Category == categoryKey) &&
-            (query.Length == 0 || $"{item.Name} {item.Category}".Contains(query, StringComparison.OrdinalIgnoreCase)));
+            (query.Length == 0 ||
+             $"{item.Name} {item.DisplayName} {item.DescriptionText} {item.ConditionText} {item.Category} {item.GroupText}"
+                 .Contains(query, StringComparison.OrdinalIgnoreCase)));
         FilteredAchievements.Clear();
         foreach (var item in filtered) FilteredAchievements.Add(item);
         OnPropertyChanged(nameof(HasAchievementResults));
@@ -1158,6 +1302,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
         var summary = Snapshots.FirstOrDefault(item => item.Id == snapshotId);
         if (summary != null) SelectSnapshotSilently(summary);
         ApplyData(data);
+        ClearSnapshotFailure();
         StatusIsError = false;
         StatusMessage = "";
         UpdateFreshness();
@@ -1229,7 +1374,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
         _testOperatorSeq = 0;
         _devData.Clear();
         _devProfile = null;
-        _showTestOperators = true;
+        _showTestOperators = false;
         OnPropertyChanged(nameof(ShowTestOperators));
 
         if (_useDevProfile)
@@ -1264,6 +1409,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
     {
         SetPage(_currentPageKey);
         StatusMessage = "";
+        ClearSnapshotFailure();
         SettingsStatus = L.T("settings_status_language_changed");
 
         foreach (var item in NavItems) item.Refresh();
@@ -1319,21 +1465,26 @@ public sealed class MainViewModel : INotifyPropertyChanged
             return;
         }
         CancelArtFetch();
+        ClearSnapshotFailure();
+        _snapshotCts?.Cancel();
+        _snapshotCts?.Dispose();
+        var snapshotCts = new CancellationTokenSource();
+        _snapshotCts = snapshotCts;
         EnterBusy(L.T("status_taking_snapshot"));
         StatusIsError = false;
         StatusMessage = L.T("status_starting_snapshot");
         try
         {
-            var result = await _updateService.RunAsync(_autoDownloadArt);
+            var result = await _updateService.RunAsync(_autoDownloadArt, snapshotCts.Token);
             if (!result.Ok)
             {
-                StatusIsError = true;
-                StatusMessage = string.IsNullOrWhiteSpace(result.Error) ? result.Output : result.Error;
+                ShowSnapshotFailure(result.Output, result.Error, result.FailureCode);
                 return;
             }
             await RefreshAsync(true);
             RefreshArtStatus();
             var latestId = Meta?.Latest?.Id;
+            ClearSnapshotFailure();
             StatusIsError = false;
             StatusMessage = latestId is null
                 ? L.T("status_snapshot_ready", result.Duration.TotalSeconds)
@@ -1341,11 +1492,15 @@ public sealed class MainViewModel : INotifyPropertyChanged
         }
         catch (Exception exception)
         {
-            StatusIsError = true;
-            StatusMessage = exception.Message;
+            ShowSnapshotFailure(null, exception.Message);
         }
         finally
         {
+            if (ReferenceEquals(_snapshotCts, snapshotCts))
+            {
+                _snapshotCts = null;
+                snapshotCts.Dispose();
+            }
             LeaveBusy();
         }
     }
