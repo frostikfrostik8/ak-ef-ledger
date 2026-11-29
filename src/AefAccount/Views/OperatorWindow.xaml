@@ -136,9 +136,7 @@
                                                        Foreground="{DynamicResource Brush.Text.Faint}"
                                                        HorizontalAlignment="Center" VerticalAlignment="Center"
                                                        Visibility="{Binding HasFullArt, Converter={StaticResource InverseBoolToVisibility}}"/>
-                                            <Image Source="{Binding ArtFull}" Stretch="UniformToFill" Margin="8"
-                                                   VerticalAlignment="Center"
-                                                   RenderOptions.BitmapScalingMode="HighQuality"/>
+                                            <controls:OperatorArtView Source="{Binding ArtFull}" Margin="8"/>
                                             <Border Width="24" Height="24" Background="#B3000000"
                                                     HorizontalAlignment="Left" VerticalAlignment="Top" Margin="8">
                                                 <TextBlock Text="{Binding ClassCode}" FontFamily="{StaticResource Font.Mono}"

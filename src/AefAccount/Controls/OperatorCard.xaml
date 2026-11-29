@@ -40,14 +40,7 @@
                            FontSize="36" FontWeight="SemiBold" Foreground="{DynamicResource Brush.Text.Faint}"
                            HorizontalAlignment="Center" VerticalAlignment="Center"
                            Visibility="{Binding HasPortraitArt, Converter={StaticResource InverseBoolToVisibility}}"/>
-                <Image Source="{Binding ArtPortrait}"
-                       Stretch="UniformToFill" VerticalAlignment="Top"
-                       RenderOptions.BitmapScalingMode="HighQuality"
-                       SnapsToDevicePixels="True">
-                    <Image.Clip>
-                        <RectangleGeometry Rect="0,0,166,215"/>
-                    </Image.Clip>
-                </Image>
+                <controls:OperatorArtView Source="{Binding ArtPortrait}"/>
 
                 <Border Width="24" Height="24" Background="#B3000000"
                         HorizontalAlignment="Left" VerticalAlignment="Top" Margin="8">

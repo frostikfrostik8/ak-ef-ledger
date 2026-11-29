@@ -8,8 +8,12 @@
   word is abbreviated (`Вылазка в Грав-ство`), the full text stays in the tooltip.
 - Dynamics compare A/B now highlights the selected range on the chart and
   shows the delta for that range; both selectors are explicitly two-way.
-- Operator detail art is square and fills more of the panel; the stats column
-  is compact instead of stretching across empty space.
+- Operator detail art is square, trimmed to its visible alpha bounds, scaled
+  to fit and centered; it is never cropped or corner-shifted. Roster portraits
+  use the same adaptive view. The stats column is compact instead of stretching
+  across empty space.
+- Added `tools/cards_smoke.ps1` + contact-sheet generation for opening every
+  operator card and reviewing the art before a card/art commit.
 - Operator detail window uses the dark application palette and a compact grid;
   weapon names and skill types are localized.
 - Skport key screen uses the same buttons and surfaces as the rest of the app.

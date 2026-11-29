@@ -90,11 +90,17 @@ public partial class MainWindow : Window
         var operatorArg = Environment.GetCommandLineArgs()
             .FirstOrDefault(arg => arg.StartsWith("--operator=", StringComparison.OrdinalIgnoreCase))
             ?.Split('=', 2)[1];
-        if (!string.IsNullOrWhiteSpace(operatorArg))
+        var operatorIdArg = Environment.GetCommandLineArgs()
+            .FirstOrDefault(arg => arg.StartsWith("--operator-id=", StringComparison.OrdinalIgnoreCase))
+            ?.Split('=', 2)[1];
+        if (!string.IsNullOrWhiteSpace(operatorArg) || !string.IsNullOrWhiteSpace(operatorIdArg))
         {
             var op = ViewModel.Data?.Operators.FirstOrDefault(item =>
-                item.Name.Equals(operatorArg, StringComparison.OrdinalIgnoreCase) ||
-                item.DisplayName.Equals(operatorArg, StringComparison.OrdinalIgnoreCase));
+                (!string.IsNullOrWhiteSpace(operatorIdArg) &&
+                 item.CharId?.Equals(operatorIdArg, StringComparison.OrdinalIgnoreCase) == true) ||
+                (!string.IsNullOrWhiteSpace(operatorArg) &&
+                 (item.Name.Equals(operatorArg, StringComparison.OrdinalIgnoreCase) ||
+                  item.DisplayName.Equals(operatorArg, StringComparison.OrdinalIgnoreCase))));
             if (op != null)
             {
                 new OperatorWindow(op) { Owner = this }.Show();

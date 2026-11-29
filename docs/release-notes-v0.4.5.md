@@ -11,8 +11,9 @@ UI and localization release. No database schema changes.
   middle (`Вылазка в Грав-ство`); the full string stays in the tooltip.
 - The dynamics A/B selector highlights the chosen range on the chart and shows
   the delta for that range; both selectors are explicitly two-way.
-- The operator detail image is square and larger; the stats column is compact
-  instead of stretching across empty space.
+- The operator detail image is square, trimmed to its visible alpha bounds,
+  scaled to fit and centered; it is never cropped or shifted into a corner.
+  Roster portraits use the same adaptive view. The stats column is compact.
 - The operator detail window uses the dark application palette and a compact
   grid. Weapon names, skill types and rarity are localized; the bright paper
   layer is gone.
