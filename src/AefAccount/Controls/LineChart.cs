@@ -85,6 +85,25 @@ public sealed class LineChart : FrameworkElement
             DrawText(drawingContext, label, 10, faint, new Point(left - 10, y), TextAlignment.Right, VerticalAlignment.Center, Mono());
         }
 
+        if (chart.RangeStartId is int rangeStart && chart.RangeEndId is int rangeEnd)
+        {
+            var startIndex = chart.Points.FindIndex(point => point.SnapshotId == rangeStart);
+            var endIndex = chart.Points.FindIndex(point => point.SnapshotId == rangeEnd);
+            if (startIndex >= 0 && endIndex >= 0)
+            {
+                if (startIndex > endIndex) (startIndex, endIndex) = (endIndex, startIndex);
+                var x1 = X(startIndex);
+                var x2 = X(endIndex);
+                drawingContext.DrawRectangle(
+                    Brush("Brush.Accent.Wash"),
+                    null,
+                    new Rect(x1, top, Math.Max(1, x2 - x1), height - top - bottom));
+                var rangePen = new Pen(accent, 1) { DashStyle = new DashStyle(new double[] { 2, 2 }, 0) };
+                drawingContext.DrawLine(rangePen, new Point(x1, top), new Point(x1, height - bottom));
+                drawingContext.DrawLine(rangePen, new Point(x2, top), new Point(x2, height - bottom));
+            }
+        }
+
         var linePen = new Pen(accent, 2) { StartLineCap = PenLineCap.Flat, EndLineCap = PenLineCap.Flat, LineJoin = PenLineJoin.Miter };
         for (var index = 1; index < chart.Points.Count; index++)
         {

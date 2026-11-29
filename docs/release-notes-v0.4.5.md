@@ -7,7 +7,12 @@ UI and localization release. No database schema changes.
 - The roster card now shows six rarity stars on the left and the operator
   level on the right instead of the old chevrons.
 - Long translated labels are shortened only when they do not fit the available
-  width (`Эндминистратор` → `Энд-тор`); the full string stays in the tooltip.
+  width (`Эндминистратор` → `Энд-тор`). Long words are abbreviated in the
+  middle (`Вылазка в Грав-ство`); the full string stays in the tooltip.
+- The dynamics A/B selector highlights the chosen range on the chart and shows
+  the delta for that range; both selectors are explicitly two-way.
+- The operator detail image is square and larger; the stats column is compact
+  instead of stretching across empty space.
 - The operator detail window uses the dark application palette and a compact
   grid. Weapon names, skill types and rarity are localized; the bright paper
   layer is gone.
@@ -45,7 +50,12 @@ UI and localization release. No database schema changes.
 - Карточка ростера: шесть звёзд редкости слева, уровень оперативника
   справа вместо старых стрелок.
 - Длинные переводы сокращаются только при реальном переполнении
-  (`Эндминистратор` → `Энд-тор`); полная строка остаётся в ToolTip.
+  (`Эндминистратор` → `Энд-тор`). У длинных слов сокращается середина
+  (`Вылазка в Грав-ство`); полная строка остаётся в ToolTip.
+- Сравнение A/B в «Динамике» подсвечивает выбранный диапазон на графике и
+  показывает дельту за этот диапазон; оба селектора явно TwoWay.
+- Арт в окне оперативника стал квадратным и крупнее; колонка показателей
+  компактная, без растягивания на пустое место.
 - Окно оперативника переведено на тёмные тона приложения и компактную
   сетку. Названия оружия, типы навыков и редкость — по-русски; яркий
   бумажный слой убран.

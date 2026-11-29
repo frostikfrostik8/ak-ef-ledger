@@ -633,6 +633,8 @@ public sealed class ChartModel
     public List<ChartPoint> Points { get; init; } = [];
     public string ValueText { get; init; } = "";
     public string DeltaText { get; init; } = "";
+    public int? RangeStartId { get; init; }
+    public int? RangeEndId { get; init; }
 }
 
 public sealed class MetricOption : INotifyPropertyChanged

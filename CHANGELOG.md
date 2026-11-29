@@ -4,6 +4,12 @@
 
 - Roster cards: rarity chevrons replaced with six stars, operator level moved
   to the right side; long labels shorten only when they overflow.
+- Long translations adapt by width, not by fixed strings: the middle of a long
+  word is abbreviated (`Вылазка в Грав-ство`), the full text stays in the tooltip.
+- Dynamics compare A/B now highlights the selected range on the chart and
+  shows the delta for that range; both selectors are explicitly two-way.
+- Operator detail art is square and fills more of the panel; the stats column
+  is compact instead of stretching across empty space.
 - Operator detail window uses the dark application palette and a compact grid;
   weapon names and skill types are localized.
 - Skport key screen uses the same buttons and surfaces as the rest of the app.

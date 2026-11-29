@@ -415,7 +415,7 @@
   "counter_inventory_equip_copies": "Gear copies",
   "counter_inventory_tactical": "Tactical items",
   "counter_ship_rooms": "Ship rooms",
-  "counter_ship_room_level": "Room {0} level",
+  "counter_ship_room_level": "Room {0}: level",
   "counter_domain_money_count": "Region treasury",
   "counter_domain_money_total": "Region treasury (total)",
   "counter_event_highest": "highest risk",
@@ -448,5 +448,7 @@
   "achievement_no_description": "No description in the source.",
   "counter_domain_money_count_named": "Region {0} treasury",
   "counter_domain_money_total_named": "Region {0} treasury (total)",
-  "achievement_no_condition": "No condition in the source."
+  "achievement_no_condition": "No condition in the source.",
+  "chart_delta_compare": " · #{0} → #{1}: {2}",
+  "chart_delta_compare_zero": " · #{0} → #{1}: no changes"
 }

@@ -278,10 +278,12 @@ public static class DiffService
 
             var delta = oldValue is not null && newValue is not null ? newValue - oldValue : null;
             var deltaText = delta is null or 0 ? "" : $" ({(delta > 0 ? "+" : "")}{Format(delta.Value)})";
+            var label = newItem.DisplayLabel;
+            var separator = label.EndsWith(':') ? " " : ": ";
             result.Add(new DiffLine
             {
                 Kind = delta is null or 0 ? DiffKind.Neutral : delta > 0 ? DiffKind.Up : DiffKind.Down,
-                Text = $"{newItem.DisplayLabel}: {oldItem.Display} → {newItem.Display}{deltaText}",
+                Text = $"{label}{separator}{oldItem.Display} → {newItem.Display}{deltaText}",
             });
         }
         return result;

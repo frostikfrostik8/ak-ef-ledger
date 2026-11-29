@@ -17,34 +17,44 @@ public static class TextShortener
         if (value.Length == 0 || maxLength < 4 || value.Length <= maxLength) return value;
 
         var words = value.Split(' ', StringSplitOptions.RemoveEmptyEntries);
-        if (words.Length == 2)
+        if (words.Length > 1)
         {
-            var first = words[0];
-            var last = words[1];
-            if (first.Length + last.Length + 1 <= maxLength) return $"{first} {last}";
-            if (maxLength >= 7) return $"{first[..3]}-{last[^3..]}";
-            return first.Length <= maxLength - 1 ? first + "…" : first[..Math.Max(2, maxLength - 1)] + "…";
-        }
-        if (words.Length > 2)
-        {
-            var builder = new System.Text.StringBuilder();
-            foreach (var word in words)
+            // Сначала пробуем сократить только длинные слова, сохранив
+            // остальные: «Вылазка в Гравирпространство» →
+            // «Вылазка в Грав-ство». Это адаптивно: бюджет приходит из
+            // фактической ширины контрола, а не из конкретного перевода.
+            foreach (var wordBudget in new[] { 9, 7, 5, 4 })
             {
-                if (builder.Length + word.Length + 1 > maxLength - 1) break;
-                if (builder.Length > 0) builder.Append(' ');
-                builder.Append(word);
+                var candidate = string.Join(" ", words.Select(word =>
+                    word.Length > wordBudget ? AbbreviateWord(word, wordBudget) : word));
+                if (candidate.Length <= maxLength) return candidate;
             }
-            if (builder.Length > 0) return builder + "…";
-            return words[0].Length <= maxLength - 1 ? words[0] + "…" : words[0][..Math.Max(2, maxLength - 1)] + "…";
+
+            // Совсем узкое место: оставляем первое и последнее слово,
+            // середину сокращаем до узнаваемых краёв.
+            var first = AbbreviateWord(words[0], Math.Min(7, maxLength / 2));
+            var last = AbbreviateWord(words[^1], Math.Min(7, maxLength - first.Length - 2));
+            var fallback = $"{first} {last}";
+            if (fallback.Length <= maxLength) return fallback;
+
+            // Последний резерв — обрезать по границе символов, не ломая
+            // Unicode-строку.
+            return value[..Math.Max(2, maxLength - 1)] + "…";
         }
 
-        // Одно слово: «Эндминистратор» → «Энд-тор». Для обычного бюджета
-        // держим по три символа с каждого края; для очень узкого места
-        // укладываемся в maxLength ровно.
+        // Одно слово: «Эндминистратор» → «Энд-тор».
         if (maxLength >= 7) return $"{value[..3]}-{value[^3..]}";
-        var head = Math.Max(1, maxLength / 2);
-        var tail = Math.Max(1, maxLength - head - 1);
-        return $"{value[..head]}-{value[^tail..]}";
+        return AbbreviateWord(value, maxLength);
+    }
+
+    private static string AbbreviateWord(string word, int budget)
+    {
+        if (word.Length <= budget) return word;
+        if (budget >= 9) return $"{word[..4]}-{word[^4..]}";
+
+        var head = Math.Max(1, budget / 2);
+        var tail = Math.Max(1, budget - head - 1);
+        return $"{word[..head]}-{word[^tail..]}";
     }
 
     /// <summary>Приблизительный бюджет символов под ширину и кегль.</summary>

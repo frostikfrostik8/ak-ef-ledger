@@ -225,7 +225,8 @@
                         <TextBlock Text="{loc:Loc resource_seek}" Style="{StaticResource StatLabel}"/>
                         <TextBlock Text="{Binding Data.Snapshot.SeekText}" Style="{StaticResource Text.Value}"
                                    FontSize="18" Margin="0,7,0,0"/>
-                        <TextBlock Text="{loc:Loc resource_seek_hint}" Style="{StaticResource Text.Meta}" FontSize="11"/>
+                        <TextBlock Text="{loc:Loc resource_seek_hint}" Style="{StaticResource Text.Meta}"
+                                   FontSize="11" TextWrapping="Wrap"/>
                         <ProgressBar Style="{StaticResource AefProgress}" Value="{Binding Data.Snapshot.SeekPercent, Mode=OneWay}" Foreground="{Binding Data.Snapshot.SeekPercent, Converter={StaticResource ProgressBrush}}" Margin="0,10,0,0"/>
                     </StackPanel>
                 </Border>

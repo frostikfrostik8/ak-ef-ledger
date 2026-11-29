@@ -65,7 +65,7 @@
   "resource_weekly_hint": "до недельного сброса",
   "resource_credits": "КРЕДИТЫ",
   "resource_seek": "ВЫЛАЗКА",
-  "resource_seek_hint": "показатели вылазки",
+  "resource_seek_hint": "в Гравирпространство · показатели операции",
   "overview_since_last": "// С ПРОШЛОГО СНИМКА",
   "overview_next_snapshot_shows": "// СЛЕДУЮЩИЙ СНИМОК ПОКАЖЕТ",
   "overview_next_01": "01   Новые оперативники, потенциалы и уровни",
@@ -415,7 +415,7 @@
   "counter_inventory_equip_copies": "Копии снаряжения",
   "counter_inventory_tactical": "Тактические предметы",
   "counter_ship_rooms": "Комнат на корабле",
-  "counter_ship_room_level": "Комната {0} — уровень",
+  "counter_ship_room_level": "Комната {0}: уровень",
   "counter_domain_money_count": "Казна региона",
   "counter_domain_money_total": "Казна региона (всего)",
   "counter_event_highest": "макс. риск",
@@ -448,5 +448,7 @@
   "achievement_no_description": "Описание не найдено в источнике.",
   "counter_domain_money_count_named": "Казна региона {0}",
   "counter_domain_money_total_named": "Казна региона {0} (всего)",
-  "achievement_no_condition": "Условие не найдено в источнике."
+  "achievement_no_condition": "Условие не найдено в источнике.",
+  "chart_delta_compare": " · #{0} → #{1}: {2}",
+  "chart_delta_compare_zero": " · #{0} → #{1}: без изменений"
 }

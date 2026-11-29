@@ -665,7 +665,11 @@ public sealed class MainViewModel : INotifyPropertyChanged
         set
         {
             if (!Set(ref _compareA, value)) return;
-            if (!_suppressCompare) _ = LoadCompareAsync();
+            if (!_suppressCompare)
+            {
+                BuildChart();
+                _ = LoadCompareAsync();
+            }
         }
     }
 
@@ -675,7 +679,11 @@ public sealed class MainViewModel : INotifyPropertyChanged
         set
         {
             if (!Set(ref _compareB, value)) return;
-            if (!_suppressCompare) _ = LoadCompareAsync();
+            if (!_suppressCompare)
+            {
+                BuildChart();
+                _ = LoadCompareAsync();
+            }
         }
     }
 
@@ -1188,19 +1196,47 @@ public sealed class MainViewModel : INotifyPropertyChanged
             });
         }
 
-        var first = points.FirstOrDefault()?.Value;
-        var last = points.LastOrDefault()?.Value;
+        ChartPoint? firstPoint = null;
+        ChartPoint? lastPoint = null;
+        int? rangeStart = null;
+        int? rangeEnd = null;
+        if (CompareA is { } compareA && CompareB is { } compareB && compareA.Id != compareB.Id)
+        {
+            var pointA = points.FirstOrDefault(point => point.SnapshotId == compareA.Id);
+            var pointB = points.FirstOrDefault(point => point.SnapshotId == compareB.Id);
+            if (pointA != null && pointB != null)
+            {
+                firstPoint = pointA;
+                lastPoint = pointB;
+                rangeStart = Math.Min(compareA.Id, compareB.Id);
+                rangeEnd = Math.Max(compareA.Id, compareB.Id);
+            }
+        }
+
+        firstPoint ??= points.FirstOrDefault();
+        lastPoint ??= points.LastOrDefault();
+        var first = firstPoint?.Value;
+        var last = lastPoint?.Value;
         var delta = points.Count > 1 && first != null && last != null ? last - first : null;
+        var deltaText = delta is null or 0
+            ? null
+            : $"{(delta > 0 ? "+" : "")}{FormatMetric(delta.Value)}";
         Chart = new ChartModel
         {
             Label = SelectedMetric.Label,
             Points = points,
             ValueText = last == null ? "—" : FormatMetric(last.Value),
-            DeltaText = delta == null
+            DeltaText = delta is null
                 ? ""
                 : delta == 0
-                    ? L.T("chart_no_changes")
-                    : L.T("chart_delta_period", $"{(delta > 0 ? "+" : "")}{FormatMetric(delta.Value)}"),
+                    ? rangeStart is not null && rangeEnd is not null && CompareA is { } aZero && CompareB is { } bZero
+                        ? L.T("chart_delta_compare_zero", aZero.Id, bZero.Id)
+                        : L.T("chart_no_changes")
+                    : rangeStart is not null && rangeEnd is not null && CompareA is { } a && CompareB is { } b
+                        ? L.T("chart_delta_compare", a.Id, b.Id, deltaText)
+                        : L.T("chart_delta_period", deltaText),
+            RangeStartId = rangeStart,
+            RangeEndId = rangeEnd,
         };
     }
 
@@ -1213,6 +1249,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
             : CompareB;
         _suppressCompare = false;
         CompareDiff = null;
+        BuildChart();
         _ = LoadCompareAsync();
     }
 

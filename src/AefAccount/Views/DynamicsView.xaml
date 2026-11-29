@@ -17,21 +17,24 @@
                     </Grid.ColumnDefinitions>
                     <StackPanel Orientation="Horizontal">
                         <TextBlock Text="{loc:Loc dynamics_metric}" Style="{StaticResource Text.Kicker}" VerticalAlignment="Center" Margin="0,0,8,0"/>
-                        <ComboBox Width="190" ItemsSource="{Binding Metrics}" SelectedItem="{Binding SelectedMetric}">
+                        <ComboBox Width="190" ItemsSource="{Binding Metrics}" SelectedItem="{Binding SelectedMetric, Mode=TwoWay}">
                             <ComboBox.ItemTemplate>
-                                <DataTemplate><TextBlock Text="{Binding Label}" FontSize="12"/></DataTemplate>
+                                <DataTemplate>
+                                    <controls:ShortTextBlock FullText="{Binding Label}" FontSize="12"
+                                                             ToolTip="{Binding Label}"/>
+                                </DataTemplate>
                             </ComboBox.ItemTemplate>
                         </ComboBox>
                     </StackPanel>
                     <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
                         <TextBlock Text="{loc:Loc dynamics_compare}" Style="{StaticResource Text.Kicker}" VerticalAlignment="Center" Margin="0,0,8,0"/>
-                        <ComboBox Width="168" ItemsSource="{Binding Snapshots}" SelectedItem="{Binding CompareA}" Margin="0,0,6,0">
+                        <ComboBox Width="168" ItemsSource="{Binding Snapshots}" SelectedItem="{Binding CompareA, Mode=TwoWay}" Margin="0,0,6,0">
                             <ComboBox.ItemTemplate>
                                 <DataTemplate><TextBlock Text="{Binding DisplayLabelShort}" FontSize="11"/></DataTemplate>
                             </ComboBox.ItemTemplate>
                         </ComboBox>
                         <TextBlock Text="→" Foreground="{DynamicResource Brush.Text.Muted}" Margin="0,0,6,0" VerticalAlignment="Center"/>
-                        <ComboBox Width="168" ItemsSource="{Binding Snapshots}" SelectedItem="{Binding CompareB}">
+                        <ComboBox Width="168" ItemsSource="{Binding Snapshots}" SelectedItem="{Binding CompareB, Mode=TwoWay}">
                             <ComboBox.ItemTemplate>
                                 <DataTemplate><TextBlock Text="{Binding DisplayLabelShort}" FontSize="11"/></DataTemplate>
                             </ComboBox.ItemTemplate>
