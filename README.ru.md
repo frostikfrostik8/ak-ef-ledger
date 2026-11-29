@@ -10,7 +10,7 @@
 > for Windows: roster, resources, achievements, regions, snapshot history and
 > dynamics. Built with .NET 10 / WPF and SQLite. No web server, no telemetry.
 
-![Обзор аккаунта: ресурсы, прогресс и diff](docs/screenshots/overview.png)
+![Обзор аккаунта: ресурсы, прогресс и diff](docs/screenshots/ru/overview.png)
 <sub>AK:EF Ledger v0.4.5 · Windows 11 · 1480×920</sub>
 
 ## Что это
@@ -71,20 +71,20 @@ Endfield на ПК» — это оно.
 
 | Обзор | Ростер |
 |---|---|
-| ![Обзор: ресурсы и diff](docs/screenshots/overview.png) | ![Ростер оперативников](docs/screenshots/roster.png) |
+| ![Обзор: ресурсы и diff](docs/screenshots/ru/overview.png) | ![Ростер оперативников](docs/screenshots/ru/roster.png) |
 | <sub>AK:EF Ledger v0.4.5 · 1480×920</sub> | <sub>AK:EF Ledger v0.4.5 · 1480×920</sub> |
 
 | Динамика | Ключ Skport |
 |---|---|
-| ![График рассудка и сравнение A/B](docs/screenshots/dynamics.png) | ![Экран ввода ключа](docs/screenshots/key.png) |
+| ![График рассудка и сравнение A/B](docs/screenshots/ru/dynamics.png) | ![Экран ввода ключа](docs/screenshots/ru/key.png) |
 | <sub>AK:EF Ledger v0.4.5 · Рассудок · #17 → #23</sub> | <sub>AK:EF Ledger v0.4.5 · 1480×920</sub> |
 
 | Достижения | Снимки |
 |---|---|
-| ![Кликабельные карточки достижений](docs/screenshots/achievements.png) | ![Архив снимков](docs/screenshots/snapshots.png) |
+| ![Кликабельные карточки достижений](docs/screenshots/ru/achievements.png) | ![Архив снимков](docs/screenshots/ru/snapshots.png) |
 | <sub>AK:EF Ledger v0.4.5 · RU-контент</sub> | <sub>AK:EF Ledger v0.4.5 · 1480×920</sub> |
 
-![Настройки: язык и арт-пак](docs/screenshots/settings.png)
+![Настройки: язык и арт-пак](docs/screenshots/ru/settings.png)
 <sub>AK:EF Ledger v0.4.5 · Windows 11 · 1480×920</sub>
 
 Скриншоты показывают локальную сборку с опциональным арт-паком; сами файлы

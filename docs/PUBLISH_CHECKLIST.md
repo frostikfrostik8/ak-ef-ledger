@@ -12,7 +12,8 @@ The repository is **public** since v0.4.1; this list remains the release gate.
       `data/snapshots` and no `data/art_cache`.
 - [ ] Real operator art files are not committed; only
       `src/AefAccount/Assets/Operators/vesper/` is present. Screenshots under
-      `docs/screenshots/` are illustrative; art files themselves are not tracked.
+      `docs/screenshots/ru/` and `docs/screenshots/en/` are illustrative; art
+      files themselves are not tracked.
 
 ## Build and release
 
@@ -50,9 +51,9 @@ The repository is **public** since v0.4.1; this list remains the release gate.
 - [ ] `docs/art-pack.md` matches the actual manifest and folder layout.
 - [ ] `LICENSE` and `THIRD-PARTY-NOTICES.md` are present.
 - [ ] `SECURITY.md` explains token handling.
-- [ ] Screenshots contain no account nickname, UID, token or private paths;
-      `overview.png` uses a sanitized DB and `settings.png` has the creator
-      block redacted.
+- [ ] Screenshots contain no account UID, token or private paths;
+      `overview.png` uses a sanitized DB; the creator block in `settings.png`
+      is public by design.
 
 ## Visibility
 
