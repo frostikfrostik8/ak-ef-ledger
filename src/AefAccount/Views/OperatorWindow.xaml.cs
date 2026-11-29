@@ -12,6 +12,7 @@ public partial class OperatorWindow : Window
     {
         _operator = op;
         InitializeComponent();
+        MaxHeight = Math.Max(MinHeight, SystemParameters.WorkArea.Height - 40);
         DataContext = op;
         UpdateTitle();
         LocalizationService.Instance.LanguageChanged += OnLanguageChanged;

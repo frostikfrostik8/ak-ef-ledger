@@ -102,7 +102,8 @@
                                     <TextBlock Grid.Column="1" Text="{Binding Data.Snapshot.MainMissionText}"
                                                Style="{StaticResource Text.Body}"
                                                Foreground="{DynamicResource Brush.Text.Secondary}"
-                                               TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
+                                               TextTrimming="CharacterEllipsis" VerticalAlignment="Center"
+                                               ToolTip="{Binding Data.Snapshot.MainMissionText}"/>
                                 </Grid>
                                 <TextBlock Grid.Column="1" Style="{StaticResource Text.MonoSmall}" VerticalAlignment="Center">
                                     <Run Text="{loc:Loc overview_last_login}"/><Run Text=": "/><Run Text="{Binding Data.Snapshot.LastLoginText, Mode=OneWay}"/>
@@ -243,7 +244,7 @@
                     <StackPanel>
                         <Grid>
                             <TextBlock Text="{loc:Loc overview_since_last}" Style="{StaticResource Text.Kicker}"/>
-                            <TextBlock Text="{Binding Data.DiffSummary}" Style="{StaticResource Text.MonoSmall}"
+                            <TextBlock Text="{Binding Data.DiffSummaryText}" Style="{StaticResource Text.MonoSmall}"
                                        HorizontalAlignment="Right"/>
                         </Grid>
 

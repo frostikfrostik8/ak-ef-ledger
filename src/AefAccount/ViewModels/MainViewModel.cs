@@ -665,6 +665,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
         set
         {
             if (!Set(ref _compareA, value)) return;
+            OnPropertyChanged(nameof(CompareEmptyText));
             if (!_suppressCompare)
             {
                 BuildChart();
@@ -679,6 +680,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
         set
         {
             if (!Set(ref _compareB, value)) return;
+            OnPropertyChanged(nameof(CompareEmptyText));
             if (!_suppressCompare)
             {
                 BuildChart();
@@ -697,6 +699,10 @@ public sealed class MainViewModel : INotifyPropertyChanged
     }
 
     public bool HasCompareDiff => CompareDiff is { HasChanges: true };
+
+    public string CompareEmptyText => CompareA is null || CompareB is null || CompareA.Id == CompareB.Id
+        ? L.T("dynamics_pick_two")
+        : L.T("diff_no_changes");
     public string CompareHint
     {
         get => _compareHint;

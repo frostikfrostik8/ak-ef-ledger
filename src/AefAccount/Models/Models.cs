@@ -129,6 +129,7 @@ public sealed class SnapshotData
     public int? NextId { get; init; }
     public string DiffSummary => Diff?.Summary
         ?? (string.IsNullOrWhiteSpace(Snapshot.DiffSummaryText) ? L.T("diff_first_snapshot") : Snapshot.DiffSummaryText);
+    public string DiffSummaryText => Snapshot.DiffSummaryText;
 
     public IEnumerable<CollectionModel> Collections => Domains.SelectMany(domain => domain.Collections);
     public int PlatedCount => Achievements.Count(item => item.IsPlated);

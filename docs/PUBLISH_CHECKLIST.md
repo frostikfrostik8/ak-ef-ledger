@@ -17,10 +17,14 @@ The repository is **public** since v0.4.1; this list remains the release gate.
 ## Build and release
 
 - [ ] `build.cmd` passes on a clean Windows machine with .NET 10 SDK.
+- [ ] Public zip is built by `tools/build_public_release.ps1` from a clean
+      `HEAD` (never from a working tree with real art).
 - [ ] GitHub Actions `build` workflow is green.
 - [ ] `AK-EF-Ledger-v0.4.5-win-x64.zip` extracts, `init_db.cmd` creates the DB,
       `launch.cmd` opens the app, DEV profile works without a token.
 - [ ] `lang/ru.json` and `lang/en.json` are present in the release package.
+- [ ] `content/ru.json` is present and RU achievement titles work even if the
+      external `content/` folder is removed (embedded fallback).
 - [ ] Release package contains no real operator art. Vesper is embedded in
       the exe, so an empty or absent `assets/` folder is expected.
 - [ ] `AkEfLedger.exe` is ~6.2 MB and does not embed real operator art.

@@ -42,7 +42,7 @@
     <None Remove="Localization\Content\content.ru.json" />
     <Content Include="Localization\Content\content.ru.json" Link="content\ru.json"
              CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
-    <EmbeddedResource Include="Localization\Content\content.ru.json" />
+    <EmbeddedResource Include="Localization\Content\content.ru.json" WithCulture="false" />
   </ItemGroup>
 
   <!-- Языковые файлы: внешние lang/*.json рядом с exe + встроенный резерв. -->

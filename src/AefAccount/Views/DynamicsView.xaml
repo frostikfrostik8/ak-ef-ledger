@@ -143,7 +143,7 @@
                                 </DataTemplate>
                             </ItemsControl.ItemTemplate>
                         </ItemsControl>
-                        <TextBlock Text="{loc:Loc dynamics_pick_two}" Style="{StaticResource Text.Meta}" Margin="0,12,0,0"
+                        <TextBlock Text="{Binding CompareEmptyText}" Style="{StaticResource Text.Meta}" Margin="0,12,0,0"
                                    Visibility="{Binding HasCompareDiff, Converter={StaticResource InverseBoolToVisibility}}"/>
                     </StackPanel>
                 </Border>

@@ -1,9 +1,14 @@
 param(
-  [string]$Exe = "C:\AEF\dist\AK-EF-Ledger\AkEfLedger.exe",
-  [string]$DbPath = "C:\AEF\dist\AK-EF-Ledger\data\aef.db",
-  [string]$OutDir = "C:\AEF\dist\screenshots\cards-smoke",
+  [string]$Exe = "",
+  [string]$DbPath = "",
+  [string]$OutDir = "",
   [int]$WaitSeconds = 4
 )
+
+$distRoot = Split-Path (Split-Path $PSScriptRoot -Parent) -Parent
+if (-not $Exe) { $Exe = Join-Path $distRoot "AK-EF-Ledger\AkEfLedger.exe" }
+if (-not $DbPath) { $DbPath = Join-Path $distRoot "AK-EF-Ledger\data\aef.db" }
+if (-not $OutDir) { $OutDir = Join-Path $distRoot "screenshots\cards-smoke" }
 
 $ErrorActionPreference = "Stop"
 Add-Type -AssemblyName System.Drawing
