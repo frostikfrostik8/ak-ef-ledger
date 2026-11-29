@@ -8,7 +8,7 @@
 > server, no browser, no telemetry.
 
 ![Account overview: resources, progress and diff](docs/screenshots/overview.png)
-<sub>AK:EF Ledger v0.4.1 · Windows 11 · 1480×920</sub>
+<sub>AK:EF Ledger v0.4.5 · Windows 11 · 1480×920</sub>
 
 ## What it is
 
@@ -72,15 +72,20 @@ themselves are not part of the repository. -->
 | Overview | Roster |
 |---|---|
 | ![Overview: resources and diff](docs/screenshots/overview.png) | ![Operator roster](docs/screenshots/roster.png) |
-| <sub>AK:EF Ledger v0.4.1 · 1480×920</sub> | <sub>AK:EF Ledger v0.4.1 · 1480×920</sub> |
+| <sub>AK:EF Ledger v0.4.5 · 1480×920</sub> | <sub>AK:EF Ledger v0.4.5 · 1480×920</sub> |
 
 | Dynamics | Skport key |
 |---|---|
-| ![Snapshot chart and comparison](docs/screenshots/dynamics.png) | ![Skport key screen](docs/screenshots/key.png) |
-| <sub>AK:EF Ledger v0.4.1 · test snapshots</sub> | <sub>AK:EF Ledger v0.4.1 · 1480×920</sub> |
+| ![Sanity chart and A/B comparison](docs/screenshots/dynamics.png) | ![Skport key screen](docs/screenshots/key.png) |
+| <sub>AK:EF Ledger v0.4.5 · Sanity · #17 → #23</sub> | <sub>AK:EF Ledger v0.4.5 · 1480×920</sub> |
 
-![Settings: language, art pack, creator](docs/screenshots/settings.png)
-<sub>AK:EF Ledger v0.4.1 · Windows 11 · 1480×920</sub>
+| Achievements | Snapshots |
+|---|---|
+| ![Clickable achievement cards](docs/screenshots/achievements.png) | ![Snapshot archive](docs/screenshots/snapshots.png) |
+| <sub>AK:EF Ledger v0.4.5 · RU content</sub> | <sub>AK:EF Ledger v0.4.5 · 1480×920</sub> |
+
+![Settings: language and art pack](docs/screenshots/settings.png)
+<sub>AK:EF Ledger v0.4.5 · Windows 11 · 1024×700</sub>
 
 Screenshots show a local build with an optional art pack; the art files
 themselves are not part of the repository.
@@ -133,9 +138,10 @@ The repository is **public**. The main app build contains no real operator art
 and no keys; the art pack is a separate release. See the
 [releases](https://github.com/frostikfrostik8/ak-ef-ledger/releases).
 
-**v0.4.4** fixes art loading/snapshot switching and makes automatic art
-download opt-in (off by default); **v0.4.3** added operator-art caching and
-`char_id` lookup. README screenshots are from v0.4.1.
+**v0.4.5** adds Russian achievements/weapons/missions, clickable achievement
+cards, adaptive labels, A/B chart range and resilient snapshots; **v0.4.4**
+fixed art loading/snapshot switching; **v0.4.3** added operator-art caching and
+`char_id` lookup.
 
 ## Installation (release package)
 

@@ -107,6 +107,29 @@ public partial class MainWindow : Window
             }
         }
 
+        var metricArg = Environment.GetCommandLineArgs()
+            .FirstOrDefault(arg => arg.StartsWith("--metric=", StringComparison.OrdinalIgnoreCase))
+            ?.Split('=', 2)[1];
+        if (!string.IsNullOrWhiteSpace(metricArg))
+        {
+            var metric = ViewModel.Metrics.FirstOrDefault(item =>
+                item.Key.Equals(metricArg, StringComparison.OrdinalIgnoreCase));
+            if (metric != null) ViewModel.SelectedMetric = metric;
+        }
+
+        var compareArg = Environment.GetCommandLineArgs()
+            .FirstOrDefault(arg => arg.StartsWith("--compare=", StringComparison.OrdinalIgnoreCase))
+            ?.Split('=', 2)[1];
+        if (!string.IsNullOrWhiteSpace(compareArg))
+        {
+            var ids = compareArg.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+            if (ids.Length == 2 && int.TryParse(ids[0], out var compareA) && int.TryParse(ids[1], out var compareB))
+            {
+                ViewModel.CompareA = ViewModel.Snapshots.FirstOrDefault(item => item.Id == compareA);
+                ViewModel.CompareB = ViewModel.Snapshots.FirstOrDefault(item => item.Id == compareB);
+            }
+        }
+
         var achievementArg = Environment.GetCommandLineArgs()
             .FirstOrDefault(arg => arg.StartsWith("--achievement=", StringComparison.OrdinalIgnoreCase))
             ?.Split('=', 2)[1];

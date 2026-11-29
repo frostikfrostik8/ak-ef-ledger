@@ -46,7 +46,9 @@ The repository is **public** since v0.4.1; this list remains the release gate.
 - [ ] `docs/art-pack.md` matches the actual manifest and folder layout.
 - [ ] `LICENSE` and `THIRD-PARTY-NOTICES.md` are present.
 - [ ] `SECURITY.md` explains token handling.
-- [ ] Screenshots (if added) contain no account names, tokens or private data.
+- [ ] Screenshots contain no account nickname, UID, token or private paths;
+      `overview.png` uses a sanitized DB and `settings.png` has the creator
+      block redacted.
 
 ## Visibility
 
