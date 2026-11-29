@@ -10,6 +10,7 @@ if (git -C $repo status --porcelain) {
   throw "Рабочее дерево не чистое: публичный релиз собирается только из закоммиченного HEAD."
 }
 
+$revision = (git -C $repo rev-parse --short HEAD).Trim()
 $name = "AK-EF-Ledger-v$Version-win-x64"
 $root = Join-Path $OutRoot "v$Version"
 $stage = Join-Path $root $name
@@ -25,6 +26,7 @@ Expand-Archive -Path $archive -DestinationPath $extract -Force
 dotnet publish (Join-Path $extract "src\AefAccount\AefAccount.csproj") `
   -c Release -r win-x64 --self-contained false `
   -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true `
+  -p:SourceRevisionId=$revision `
   -o $stage --nologo -v:quiet
 if ($LASTEXITCODE -ne 0) { throw "dotnet publish failed" }
 
