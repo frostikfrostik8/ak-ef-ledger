@@ -1,5 +1,5 @@
 param(
-  [string]$Version = "0.4.5",
+  [string]$Version = "0.4.6",
   [string]$OutRoot = "C:\AEF\dist\release",
   [string]$AppDir = "C:\AEF\dist\AK-EF-Ledger"
 )

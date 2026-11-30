@@ -1,6 +1,6 @@
 # Changelog
 
-## v0.4.6 - hardening and UI cleanup (unreleased, 2026-11-30)
+## v0.4.6 - hardening and UI cleanup (2026-12-01)
 
 - A global dispatcher exception handler writes a sanitized crash log to
   `%LOCALAPPDATA%\AkEfLedger\logs`; account ids, Bearer/JSON token fields and

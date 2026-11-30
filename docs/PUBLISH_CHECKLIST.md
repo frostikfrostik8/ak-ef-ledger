@@ -21,7 +21,7 @@ The repository is **public** since v0.4.1; this list remains the release gate.
 - [ ] Public zip is built by `tools/build_public_release.ps1` from a clean
       `HEAD` (never from a working tree with real art).
 - [ ] GitHub Actions `build` workflow is green.
-- [ ] `AK-EF-Ledger-v0.4.5-win-x64.zip` extracts, `init_db.cmd` creates the DB,
+- [ ] `AK-EF-Ledger-v0.4.6-win-x64.zip` extracts, `init_db.cmd` creates the DB,
       `launch.cmd` opens the app, DEV profile works without a token.
 - [ ] `lang/ru.json` and `lang/en.json` are present in the release package.
 - [ ] `content/ru.json` is present and RU achievement titles work even if the
@@ -58,7 +58,7 @@ The repository is **public** since v0.4.1; this list remains the release gate.
 ## Visibility
 
 - [ ] Repository is still public (`gh repo view --json visibility`).
-- [ ] Release v0.4.5 is the latest public release.
+- [ ] Release v0.4.6 is the latest public release.
 - [ ] Watch issues/security advisories after publication.
 
 ## After publication

@@ -1,8 +1,8 @@
-# AK:EF Ledger v0.4.6 - hardening and UI cleanup (unreleased)
+# AK:EF Ledger v0.4.6 - hardening and UI cleanup
 
 ## English
 
-Prepared maintenance release; not published yet. No database schema changes.
+Maintenance release. No database schema changes.
 
 - A global dispatcher exception handler now writes a sanitized crash log to
   `%LOCALAPPDATA%\AkEfLedger\logs`. Account ids, Bearer/JSON token fields and
@@ -41,8 +41,7 @@ Prepared maintenance release; not published yet. No database schema changes.
 
 ## Русский
 
-Подготовленный обслуживающий релиз; ещё не опубликован. Схема базы данных не
-меняется.
+Обслуживающий релиз. Схема базы данных не меняется.
 
 - Глобальный обработчик исключений пишет очищенный лог в
   `%LOCALAPPDATA%\AkEfLedger\logs`. UID аккаунта, строки, похожие на токены, и
