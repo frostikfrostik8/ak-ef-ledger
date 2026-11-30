@@ -77,7 +77,7 @@ PC" — this is it.
 | Achievements | Snapshots |
 |---|---|
 | ![Clickable achievement cards](docs/screenshots/en/achievements.png) | ![Snapshot archive](docs/screenshots/en/snapshots.png) |
-| <sub>AK:EF Ledger · 164 achievements</sub> | <sub>AK:EF Ledger · 1480×920</sub> |
+| <sub>AK:EF Ledger · achievement cards</sub> | <sub>AK:EF Ledger · 1480×920</sub> |
 
 ![Settings: language and art pack](docs/screenshots/en/settings.png)
 <sub>AK:EF Ledger · Windows 11 · 1480×920</sub>
