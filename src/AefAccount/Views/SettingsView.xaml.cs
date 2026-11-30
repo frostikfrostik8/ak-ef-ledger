@@ -146,7 +146,8 @@ public partial class SettingsView : UserControl
         await RunArtOperationAsync(
             () => ArtPack.Remove(),
             "settings_art_removed",
-            "settings_art_remove_failed");
+            "settings_art_remove_failed",
+            refreshOnError: true);
     }
 
     private void OpenArtFolder_Click(object sender, RoutedEventArgs e)
@@ -166,7 +167,8 @@ public partial class SettingsView : UserControl
     private async Task RunArtOperationAsync(
         Func<ArtPackStatus> operation,
         string successKey,
-        string? errorKey = null)
+        string? errorKey = null,
+        bool refreshOnError = false)
     {
         if (ViewModel is not { } viewModel) return;
 
@@ -178,6 +180,19 @@ public partial class SettingsView : UserControl
         }
         catch (Exception exception)
         {
+            if (refreshOnError)
+            {
+                try
+                {
+                    // Операция могла частично изменить папку — показываем
+                    // фактическое состояние, а не старый счётчик.
+                    viewModel.RefreshArtStatus();
+                }
+                catch (Exception)
+                {
+                    // Ошибка обновления не должна скрывать исходную ошибку.
+                }
+            }
             ShowArtError(exception, errorKey);
         }
         finally
@@ -197,15 +212,16 @@ public partial class SettingsView : UserControl
 
     private void ShowArtError(Exception exception, string? errorKey = null)
     {
-        var message = !string.IsNullOrWhiteSpace(errorKey)
-            ? L.T(errorKey)
-            : exception is InvalidDataException { Message: "art_pack_too_large" or "image too large" }
-                ? L.T("settings_art_too_large")
-                : exception is InvalidDataException or FileNotFoundException
-                    ? L.T("settings_art_invalid")
-                    : exception is IOException && exception.Message == "settings_write_failed"
-                        ? L.T("settings_art_save_failed")
-                        : exception.Message;
+        var message =
+            exception is IOException && exception.Message == "settings_write_failed"
+                ? L.T("settings_art_save_failed")
+                : !string.IsNullOrWhiteSpace(errorKey)
+                    ? L.T(errorKey)
+                    : exception is InvalidDataException { Message: "art_pack_too_large" or "image too large" }
+                        ? L.T("settings_art_too_large")
+                        : exception is InvalidDataException or FileNotFoundException
+                            ? L.T("settings_art_invalid")
+                            : exception.Message;
         Ask(message, MessageBoxButton.OK, MessageBoxImage.Error);
     }
 

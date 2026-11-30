@@ -65,6 +65,7 @@ internal static class AppSettings
             try
             {
                 var values = LoadAll();
+                if (values is null) return false;
                 if (string.IsNullOrWhiteSpace(value)) values.Remove(key);
                 else values[key] = value;
 
@@ -92,14 +93,17 @@ internal static class AppSettings
         }
     }
 
-    private static Dictionary<string, string> LoadAll()
+    private static Dictionary<string, string>? LoadAll()
     {
+        if (!File.Exists(FilePath))
+            return new Dictionary<string, string>(StringComparer.Ordinal);
+
         var values = new Dictionary<string, string>(StringComparer.Ordinal);
         try
         {
-            if (!File.Exists(FilePath)) return values;
             using var document = JsonDocument.Parse(File.ReadAllText(FilePath));
-            if (document.RootElement.ValueKind != JsonValueKind.Object) return values;
+            if (document.RootElement.ValueKind != JsonValueKind.Object)
+                return null;
             foreach (var property in document.RootElement.EnumerateObject())
             {
                 if (property.Value.ValueKind == JsonValueKind.String)
@@ -109,7 +113,8 @@ internal static class AppSettings
         catch (Exception exception) when (exception is IOException or UnauthorizedAccessException
             or JsonException or ArgumentException or NotSupportedException)
         {
-            // Битый файл настроек перезапишется при следующем сохранении.
+            // Не перезаписываем нечитаемый файл: иначе потеряем остальные настройки.
+            return null;
         }
         return values;
     }

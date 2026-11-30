@@ -130,8 +130,8 @@ python tools/make_art_pack.py `
 ```
 
 `--force` is required when `--out` already exists and is not empty: the script
-would otherwise refuse to delete it. `--out` must not equal `--source` or be
-its parent.
+would otherwise refuse to delete it. `--out` must not equal, be inside, or be a
+parent of `--source`, and it must not be a drive root.
 
 Add `--catalog <path-to-catalog.json>` if you have a catalog of extra
 operators: optional JSON (a list or `{"operators": [...]}`) with `slug`,

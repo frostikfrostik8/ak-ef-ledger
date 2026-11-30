@@ -97,9 +97,9 @@ AK:EF Ledger (WPF, Microsoft.Data.Sqlite)
 
 The app does not fetch operator art for viewing unless **Settings → Operator
 art → Download art automatically** is enabled (off by default). Python is
-needed only for the snapshot updater: `snapshot.py` reads the key from
-`.secrets/` and calls the Skport API. Viewing, filters, charts and diff work
-fully offline.
+needed for `init_db.cmd` and the snapshot updater: `snapshot.py` reads the key
+from `.secrets/` and calls the Skport API. Viewing, filters, charts and diff
+work fully offline.
 
 ## Key and privacy
 
@@ -107,7 +107,8 @@ fully offline.
   order.
 - The app never sends the key anywhere or writes it to logs. Only the snapshot
   scripts (`snapshot.py` and its `sync.py` module) pass it to the Skport API;
-  `TokenService` only checks that the active file is non-empty.
+  `TokenService` reads/validates the active file and saves the key entered on
+  first run, but never sends or logs it.
 - No cloud, no accounts, no analytics. Network is used only for explicit
   snapshots and, if enabled, operator-art downloads.
 
@@ -115,7 +116,8 @@ fully offline.
 
 The UI translation is a **draft**: RU/EN already exist, but wording and terms
 will be refined. Achievement names, their descriptions, weapons and main
-missions are translated from the verified catalogue in `content.ru.json`.
+missions are translated from the local catalogue in `content.ru.json`; six
+v1.7 titles without an official source are marked `translation_unverified`.
 Regions, outposts, collections, events, gear and skill names still come from
 the API and are shown as-is.
 

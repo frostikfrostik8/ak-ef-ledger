@@ -383,8 +383,18 @@ public sealed class MainViewModel : INotifyPropertyChanged
         get => _autoDownloadArt;
         set
         {
+            var previous = _autoDownloadArt;
             if (!Set(ref _autoDownloadArt, value)) return;
-            AppSettings.SaveAutoDownloadArt(value);
+            if (!AppSettings.SaveAutoDownloadArt(value))
+            {
+                // Не показываем «включено», если после перезапуска настройка
+                // снова окажется выключенной.
+                _autoDownloadArt = previous;
+                OnPropertyChanged(nameof(AutoDownloadArt));
+                SettingsStatus = L.T("settings_art_save_failed");
+                OnPropertyChanged(nameof(ShowArtBanner));
+                return;
+            }
 
             if (value && Data?.Operators is { Count: > 0 } operators)
             {
@@ -437,8 +447,13 @@ public sealed class MainViewModel : INotifyPropertyChanged
 
         // После установки пака догрузка могла стать ненужной, после удаления —
         // наоборот. Перезапускаем её только при явно включённой опции.
+        // Очередь могла быть посчитана по старому состоянию, поэтому сначала
+        // отменяем текущую загрузку.
         if (_autoDownloadArt && Data?.Operators is { Count: > 0 } active)
+        {
+            CancelArtFetch();
             StartArtFetch(active, _loadGeneration);
+        }
     }
 
     /// <summary>Отменить фоновую загрузку арта при закрытии/смене профиля.</summary>

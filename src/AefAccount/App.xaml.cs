@@ -47,22 +47,39 @@ public partial class App : Application
 
         try
         {
-            if (MainWindow is AefAccount.MainWindow window)
+            if (MainWindow is AefAccount.MainWindow window && window.IsLoaded)
             {
                 window.ViewModel.SetStatus(L.T("crash_logged", path ?? "-"), true);
-            }
-            else
-            {
-                MessageBox.Show(
-                    L.T("crash_message", path ?? "-"),
-                    L.T("crash_title"),
-                    MessageBoxButton.OK,
-                    MessageBoxImage.Warning);
+                return;
             }
         }
         catch (Exception)
         {
             // The log is the last resort; never throw from the handler.
+        }
+
+        // Исключение до появления рабочего окна: без Shutdown процесс остался
+        // бы висеть без окон (ShutdownMode=OnLastWindowClose).
+        try
+        {
+            MessageBox.Show(
+                L.T("crash_message", path ?? "-"),
+                L.T("crash_title"),
+                MessageBoxButton.OK,
+                MessageBoxImage.Warning);
+        }
+        catch (Exception)
+        {
+            // Нет локализации/UI — всё равно завершаемся.
+        }
+
+        try
+        {
+            Shutdown(1);
+        }
+        catch (Exception)
+        {
+            // Shutdown уже мог начаться.
         }
     }
 }

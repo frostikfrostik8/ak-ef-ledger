@@ -1,8 +1,8 @@
-# AK:EF Ledger v0.4.6 - hardening and UI cleanup
+# AK:EF Ledger v0.4.6 - hardening and UI cleanup (unreleased)
 
 ## English
 
-Maintenance release. No database schema changes.
+Prepared maintenance release; not published yet. No database schema changes.
 
 - A global dispatcher exception handler now writes a sanitized crash log to
   `%LOCALAPPDATA%\AkEfLedger\logs`. Account ids, token-like strings and the
@@ -28,16 +28,17 @@ Maintenance release. No database schema changes.
   before writing its legacy report.
 - The duplicated "Core" block is removed from Overview.
 - Achievements open in batches: the first 16 cards are built immediately and
-  the rest follow at background priority. First layout is about 147 ms instead
-  of about 1209 ms on the reference machine; the page is no longer built twice
-  on startup.
+  the rest follow at background priority. A local one-run measurement at
+  1480×920 gave about 147 ms for the first layout instead of about 1209 ms;
+  the page is no longer built twice on startup.
 - README RU/EN were trimmed: no obvious Skport-key feature bullet, no version
   history, no "not committed" line, no duplicated FAQ entries and no version
   labels in screenshot captions.
 
 ## Русский
 
-Обслуживающий релиз. Схема базы данных не меняется.
+Подготовленный обслуживающий релиз; ещё не опубликован. Схема базы данных не
+меняется.
 
 - Глобальный обработчик исключений пишет очищенный лог в
   `%LOCALAPPDATA%\AkEfLedger\logs`. UID аккаунта, строки, похожие на токены, и
@@ -63,8 +64,9 @@ Maintenance release. No database schema changes.
   отчёта.
 - Дублирующий блок «Ядро» убран из «Обзора».
 - «Достижения» открываются пачками: первые 16 карточек строятся сразу,
-  остальные добавляются в фоне. Первый layout — около 147 мс вместо ~1209 мс
-  на референсной машине; страница больше не создаётся дважды при старте.
+  остальные добавляются в фоне. Локальный замер в один прогон при 1480×920:
+  первый layout — около 147 мс вместо ~1209 мс; страница больше не создаётся
+  дважды при старте.
 - README RU/EN сокращены: убраны очевидный пункт про экран ключа Skport,
   история версий, строка «не коммитятся», дубли в FAQ и номера версий в
   подписях скриншотов.

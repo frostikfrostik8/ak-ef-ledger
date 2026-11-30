@@ -1,6 +1,6 @@
 # Changelog
 
-## v0.4.6 - hardening and UI cleanup (2026-11-30)
+## v0.4.6 - hardening and UI cleanup (unreleased, 2026-11-30)
 
 - A global dispatcher exception handler writes a sanitized crash log to
   `%LOCALAPPDATA%\AkEfLedger\logs`; account ids, token-like strings and the
@@ -28,13 +28,12 @@
 - Removed the duplicated "Core" block from Overview; the roster already covers
   those operators.
 - Achievements open in batches: the first 16 cards are built immediately and
-  the rest are added at background dispatcher priority. First layout measured
-  ~147 ms instead of ~1209 ms; the page also no longer gets built twice on
-  startup.
-- README RU/EN were reduced to installation, usage and privacy facts: removed
-  the obvious Skport-key feature bullet, the version history, the
-  "not committed" line, duplicated FAQ entries and version labels in screenshot
-  captions.
+  the rest are added at background dispatcher priority. A local one-run
+  measurement at 1480×920 gave ~147 ms for the first layout instead of
+  ~1209 ms; the page also no longer gets built twice on startup.
+- README RU/EN were trimmed: removed the obvious Skport-key feature bullet,
+  the version history, the "not committed" line, duplicated FAQ entries and
+  version labels in screenshot captions.
 - No database schema changes; existing snapshots remain compatible.
 
 ## v0.4.5 - UI, Russian content and snapshot resilience (2026-11-30)

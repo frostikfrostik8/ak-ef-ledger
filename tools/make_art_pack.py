@@ -107,7 +107,18 @@ def same_path(first: str, second: str) -> bool:
 def is_inside(path: str, parent: str) -> bool:
     path_key = os.path.normcase(os.path.realpath(path))
     parent_key = os.path.normcase(os.path.realpath(parent))
-    return path_key.startswith(parent_key + os.sep)
+    if path_key == parent_key:
+        return False
+    try:
+        return os.path.commonpath([path_key, parent_key]) == parent_key
+    except ValueError:
+        # Разные диски/UNC-корни — пути не вложены.
+        return False
+
+
+def is_drive_root(path: str) -> bool:
+    drive, tail = os.path.splitdrive(os.path.realpath(path))
+    return bool(drive) and tail in ("\\", "/")
 
 
 def build(
@@ -124,10 +135,14 @@ def build(
     if not os.path.isdir(source):
         sys.exit(f"Нет папки-источника: {source}")
 
+    if is_drive_root(out):
+        sys.exit("--out не должен быть корнем диска.")
     if same_path(out, source):
         sys.exit("--out не должен совпадать с --source: --force удалил бы источник.")
     if is_inside(source, out):
         sys.exit("--source не должен лежать внутри --out: --force удалил бы источник.")
+    if is_inside(out, source):
+        sys.exit("--out не должен лежать внутри --source: --force удалил бы исходный арт.")
 
     slugs = sorted(
         name

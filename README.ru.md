@@ -5,10 +5,6 @@
 > **AK:EF Ledger** — неофициальный локальный дашборд для **Arknights: Endfield**:
 > ростер, ресурсы, достижения, регионы, история снимков и динамика. Windows,
 > .NET 10 / WPF, SQLite. Без веб-сервера, без телеметрии, без облака.
->
-> **AK:EF Ledger** is an unofficial local **Arknights: Endfield** account dashboard
-> for Windows: roster, resources, achievements, regions, snapshot history and
-> dynamics. Built with .NET 10 / WPF and SQLite. No web server, no telemetry.
 
 ![Обзор аккаунта: ресурсы, прогресс и diff](docs/screenshots/ru/overview.png)
 <sub>AK:EF Ledger · Windows 11 · 1480×920</sub>
@@ -100,9 +96,9 @@ AK:EF Ledger (WPF, Microsoft.Data.Sqlite)
 
 Приложение не скачивает арт операторов для просмотра, если в
 **Настройки → Арт оперативников → Скачивать арт автоматически** не включена
-эта опция (по умолчанию выключена). Python нужен только для обновления
-снимка: `snapshot.py` читает ключ из `.secrets/` и обращается к Skport API.
-Просмотр, фильтры, графики и diff работают полностью офлайн.
+эта опция (по умолчанию выключена). Python нужен для `init_db.cmd` и
+обновления снимка: `snapshot.py` читает ключ из `.secrets/` и обращается к
+Skport API. Просмотр, фильтры, графики и diff работают полностью офлайн.
 
 ## Ключ и приватность
 
@@ -110,7 +106,8 @@ AK:EF Ledger (WPF, Microsoft.Data.Sqlite)
   `SECURITY.md`.
 - Приложение не отправляет ключ в сеть и не пишет его в логи. В Skport API
   его передают только скрипты снимка (`snapshot.py` и его модуль `sync.py`);
-  `TokenService` лишь проверяет, что активный файл не пуст.
+  `TokenService` читает/проверяет активный файл и сохраняет ключ, введённый
+  при первом запуске, но не отправляет и не логирует его.
 - Приложение не использует облако, аккаунты и аналитику. Сеть нужна только
   для явных снимков и, если включена опция, для догрузки арта.
 

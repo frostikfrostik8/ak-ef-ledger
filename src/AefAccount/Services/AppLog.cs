@@ -64,11 +64,15 @@ public static class AppLog
 
         value = Regex.Replace(
             value,
-            @"(?i)\b(token|cred|sign|cookie|authorization)\s*[=:]\s*[^\s&,;]+",
+            @"(?i)\b(authorization|auth)\s*[:=]\s*(?:bearer\s+)?[^\s&,;""']+",
             "$1=<redacted>");
         value = Regex.Replace(
             value,
-            @"(?i)\b(uid|user_?id|role_?id|char_?id)\s*[=:]\s*[A-Za-z0-9_-]+",
+            @"(?i)[""']?\b([\w.-]*(?:token|cred|sign|cookie|secret|password)[\w.-]*)\b[""']?\s*[:=]\s*[""']?[^\s&,;""']+[""']?",
+            "$1=<redacted>");
+        value = Regex.Replace(
+            value,
+            @"(?i)[""']?\b(uid|user_?id|role_?id|char_?id)\b[""']?\s*[:=]\s*[""']?[A-Za-z0-9_-]+[""']?",
             "$1=<id>");
         value = Regex.Replace(value, @"\d{6,}", "<id>");
         value = Regex.Replace(value, @"[A-Za-z0-9+/_\-]{32,}={0,2}", "<redacted>");
