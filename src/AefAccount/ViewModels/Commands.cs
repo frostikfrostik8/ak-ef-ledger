@@ -49,6 +49,10 @@ public sealed class AsyncRelayCommand : ICommand
         {
             await _execute();
         }
+        catch (OperationCanceledException)
+        {
+            // Отмена — штатный путь для длинных операций.
+        }
         catch (Exception exception)
         {
             // async void не должен ронять приложение: ошибка уходит в лог,
@@ -96,6 +100,10 @@ public sealed class AsyncRelayCommand<T> : ICommand
         try
         {
             await _execute((T?)parameter);
+        }
+        catch (OperationCanceledException)
+        {
+            // Отмена — штатный путь для длинных операций.
         }
         catch (Exception exception)
         {
