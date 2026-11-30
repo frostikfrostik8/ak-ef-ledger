@@ -5,24 +5,28 @@
 Prepared maintenance release; not published yet. No database schema changes.
 
 - A global dispatcher exception handler now writes a sanitized crash log to
-  `%LOCALAPPDATA%\AkEfLedger\logs`. Account ids, token-like strings and the
-  current user name are redacted; the app keeps running and shows the log path
-  in the status bar.
+  `%LOCALAPPDATA%\AkEfLedger\logs`. Account ids, Bearer/JSON token fields and
+  the current user name are redacted; the app keeps running and shows the log
+  path in the status bar. A startup exception before the main window is loaded
+  shows a message and shuts down instead of leaving an invisible process.
 - `AsyncRelayCommand` catches and logs exceptions from `async void` instead of
   sending them to the dispatcher.
-- Art operations are honest about failures: removing a locked art pack now
-  reports an error instead of a fake success, and a failed `settings.json`
-  write is shown as a localized message. Settings reads/writes are serialized.
+- Art operations are honest about failures: removing a locked art pack reports
+  an error, and a manually selected folder inside the downloaded pack is not
+  deleted. Settings reads/writes are serialized; an unreadable `settings.json`
+  is preserved, an empty/corrupt one is backed up to `.bad`, and the auto-art
+  toggle reverts if saving fails.
 - Defensive parsing: `LoadRooms` only accepts a JSON array, invalid
   `chars_json` is caught, and temporary art archives are deleted safely.
 - Horizontal scrollbars scroll in the normal direction; vertical scrollbars
   keep their old behavior.
 - Art downloads are size-limited: 4 MB for an icon, 24 MB for full art, 64 MB
-  for the art-pack zip and 32 MB for `snapshot.py`'s art cache. Both
-  `Content-Length` and the bytes actually read are checked.
+  for the art-pack zip, 256 MB unpacked and 32 MB for `snapshot.py`'s art
+  cache. Both `Content-Length` and the bytes actually read are checked.
 - The operator-art queue no longer scans files on the UI thread. `CollectPending`
-  runs in the background, and the dictionaries it reads are thread-safe; rapid
-  snapshot switching stays responsive.
+  runs in the background, accepts cancellation, and reads thread-safe operator
+  dictionaries; stale progress callbacks are ignored. Rapid snapshot switching
+  stays responsive.
 - `make_art_pack.py` requires `--force` to replace a non-empty output folder and
   refuses to use the source folder as output. `sync.py` creates `context/`
   before writing its legacy report.
@@ -30,7 +34,7 @@ Prepared maintenance release; not published yet. No database schema changes.
 - Achievements open in batches: the first 16 cards are built immediately and
   the rest follow at background priority. A local one-run measurement at
   1480×920 gave about 147 ms for the first layout instead of about 1209 ms;
-  the page is no longer built twice on startup.
+  the page is no longer built twice on startup or from button navigation.
 - README RU/EN were trimmed: no obvious Skport-key feature bullet, no version
   history, no "not committed" line, no duplicated FAQ entries and no version
   labels in screenshot captions.

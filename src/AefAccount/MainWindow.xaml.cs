@@ -317,8 +317,18 @@ public partial class MainWindow : Window
     public void NavigateTo(string key)
     {
         var index = ViewModel.NavItems.ToList().FindIndex(item => item.Key == key);
-        if (index >= 0) NavList.SelectedIndex = index;
-        ShowPage(key);
+        if (index < 0)
+        {
+            ShowPage(key);
+            return;
+        }
+
+        // SelectionChanged создаёт страницу; явный вызов нужен только когда
+        // SelectedIndex уже совпал и события не будет.
+        if (NavList.SelectedIndex == index)
+            ShowPage(key);
+        else
+            NavList.SelectedIndex = index;
     }
 
     private void ShowPage(string key)

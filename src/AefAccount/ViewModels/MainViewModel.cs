@@ -966,7 +966,9 @@ public sealed class MainViewModel : INotifyPropertyChanged
             IReadOnlyList<PendingArt> pending;
             try
             {
-                pending = await Task.Run(() => OperatorArtCache.CollectPending(operators), cts.Token);
+                pending = await Task.Run(
+                    () => OperatorArtCache.CollectPending(operators, cts.Token),
+                    cts.Token);
             }
             catch (OperationCanceledException)
             {
@@ -1020,6 +1022,8 @@ public sealed class MainViewModel : INotifyPropertyChanged
         {
             var progress = new Progress<ArtFetchProgress>(value =>
             {
+                // Колбэк мог быть поставлен в очередь до отмены этой загрузки.
+                if (!ReferenceEquals(_artCts, cts)) return;
                 _artFetchCompleted = value.Completed;
                 _artFetchTotal = value.Total;
                 OnPropertyChanged(nameof(ArtFetchCompleted));

@@ -188,15 +188,17 @@ public static class OperatorArt
         var slug = identity?.Slug;
         var id = NormalizeFolder(charId);
         var file = FileName(kind) + ".png";
+        var root = _root;
+        var apiRoot = _apiCacheRoot;
 
-        if (!string.IsNullOrWhiteSpace(_root) && Directory.Exists(_root))
+        if (!string.IsNullOrWhiteSpace(root) && Directory.Exists(root))
         {
-            if (IsSafeFolder(slug) && IsUsableFile(Path.Combine(_root, slug!, file))) return true;
-            if (IsSafeFolder(id) && IsUsableFile(Path.Combine(_root, id!, file))) return true;
+            if (IsSafeFolder(slug) && IsUsableFile(Path.Combine(root, slug!, file))) return true;
+            if (IsSafeFolder(id) && IsUsableFile(Path.Combine(root, id!, file))) return true;
         }
 
-        if (!string.IsNullOrWhiteSpace(_apiCacheRoot) && IsSafeFolder(id) &&
-            IsUsableFile(Path.Combine(_apiCacheRoot, id!, file)))
+        if (!string.IsNullOrWhiteSpace(apiRoot) && IsSafeFolder(id) &&
+            IsUsableFile(Path.Combine(apiRoot, id!, file)))
         {
             return true;
         }
@@ -207,14 +209,15 @@ public static class OperatorArt
     /// <summary>Есть ли у оператора хоть какой-то арт в курируемом паке.</summary>
     public static bool HasArtPackArt(string? name, string? charId, OperatorArtKind kind)
     {
-        if (string.IsNullOrWhiteSpace(_root) || !Directory.Exists(_root)) return false;
+        var root = _root;
+        if (string.IsNullOrWhiteSpace(root) || !Directory.Exists(root)) return false;
 
         var identity = Resolve(name) ?? ResolveByCharId(charId);
         var slug = identity?.Slug;
         var id = NormalizeFolder(charId);
 
-        if (IsSafeFolder(slug) && FindInRoot(_root, slug!, kind, Fallbacks(kind)) != null) return true;
-        if (IsSafeFolder(id) && FindInRoot(_root, id!, kind, Fallbacks(kind)) != null) return true;
+        if (IsSafeFolder(slug) && FindInRoot(root, slug!, kind, Fallbacks(kind)) != null) return true;
+        if (IsSafeFolder(id) && FindInRoot(root, id!, kind, Fallbacks(kind)) != null) return true;
         return false;
     }
 
@@ -287,19 +290,22 @@ public static class OperatorArt
         if (Paths.TryGetValue(cacheKey, out var cached)) return cached;
 
         var found = new List<string>(4);
+        // Снимок ссылки: Initialize может обнулить _root на UI-потоке.
+        var root = _root;
+        var apiRoot = _apiCacheRoot;
 
         // 1. Curated local art pack: by slug, then by charId folder.
-        if (!string.IsNullOrWhiteSpace(_root) && Directory.Exists(_root))
+        if (!string.IsNullOrWhiteSpace(root) && Directory.Exists(root))
         {
-            if (IsSafeFolder(slug)) AddExisting(found, _root, slug!, Fallbacks(kind));
-            if (IsSafeFolder(normalizedCharId)) AddExisting(found, _root, normalizedCharId!, Fallbacks(kind));
+            if (IsSafeFolder(slug)) AddExisting(found, root, slug!, Fallbacks(kind));
+            if (IsSafeFolder(normalizedCharId)) AddExisting(found, root, normalizedCharId!, Fallbacks(kind));
         }
 
         // 2. API cache written by snapshot.py: data/art_cache/<char_id>/.
-        if (!string.IsNullOrWhiteSpace(_apiCacheRoot) && IsSafeFolder(normalizedCharId) &&
-            Directory.Exists(_apiCacheRoot))
+        if (!string.IsNullOrWhiteSpace(apiRoot) && IsSafeFolder(normalizedCharId) &&
+            Directory.Exists(apiRoot))
         {
-            AddExisting(found, _apiCacheRoot, normalizedCharId!, CacheFallbacks(kind));
+            AddExisting(found, apiRoot, normalizedCharId!, CacheFallbacks(kind));
         }
 
         var result = found.Distinct(StringComparer.OrdinalIgnoreCase).ToArray();

@@ -313,6 +313,7 @@
   "settings_art_too_large": "The art pack or image is larger than the allowed size.",
   "settings_art_download_failed": "Could not download the art pack.\nCheck the connection and retry, or download the zip manually: {0}\n\nOpen the release page?",
   "settings_art_invalid": "No operator art (icon/portrait/full) found in the folder or archive.",
+  "settings_art_custom_inside_local": "The manually selected folder is inside the downloaded art pack. Choose another folder or move the art first so it is not deleted.",
   "settings_art_confirm_remove": "Remove the art pack? Downloaded files will be deleted; the folder next to the exe and a manually picked folder stay.",
   "art_banner_text": "Operator art is not installed: cards show letters. Install the pack or enable automatic download in Settings.",
   "art_banner_action": "Settings",

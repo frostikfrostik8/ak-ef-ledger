@@ -55,13 +55,18 @@ public static class OperatorArtCache
     /// Считает очередь чтением файлов и словарей <see cref="OperatorArt"/>.
     /// WPF-объекты не трогает, поэтому вызывать нужно из фонового потока.
     /// </summary>
-    public static IReadOnlyList<PendingArt> CollectPending(IEnumerable<OperatorModel> operators)
+    public static IReadOnlyList<PendingArt> CollectPending(
+        IEnumerable<OperatorModel> operators,
+        CancellationToken cancellationToken = default)
     {
-        if (string.IsNullOrWhiteSpace(_root)) return [];
+        // Снимок ссылки: Initialize на UI-потоке может обнулить _root.
+        var root = _root;
+        if (string.IsNullOrWhiteSpace(root)) return [];
 
         var result = new List<PendingArt>();
         foreach (var op in operators)
         {
+            cancellationToken.ThrowIfCancellationRequested();
             var charId = op.CharId?.Trim();
             if (!IsSafeFolder(charId)) continue;
 
@@ -73,7 +78,7 @@ public static class OperatorArtCache
             var fullUrl = string.IsNullOrWhiteSpace(op.IllustrationUrl)
                 ? iconUrl
                 : op.IllustrationUrl.Trim();
-            var folder = Path.Combine(_root, charId!);
+            var folder = Path.Combine(root, charId!);
 
             // Нужно не только «файла нет», но и «файл не подтверждён URL».
             // Это лечит старые/ложные source.json и битые PNG в фоне.
@@ -95,7 +100,7 @@ public static class OperatorArtCache
 
     /// <summary>
     /// Догружает отсутствующие арты. Вызывать из фонового потока; очередь
-    /// должна быть получена через <see cref="CollectPending"/> на UI-потоке.
+    /// должна быть получена через <see cref="CollectPending"/> до запуска.
     /// Ошибки сети не являются ошибкой приложения.
     /// </summary>
     public static async Task EnsureAsync(

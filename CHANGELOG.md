@@ -3,12 +3,17 @@
 ## v0.4.6 - hardening and UI cleanup (unreleased, 2026-11-30)
 
 - A global dispatcher exception handler writes a sanitized crash log to
-  `%LOCALAPPDATA%\AkEfLedger\logs`; account ids, token-like strings and the
-  current user name are redacted. Async commands also log their exceptions
-  instead of leaving an unobserved `async void`.
-- `settings.json` reads/writes are serialized, and art operations report
-  failures instead of pretending to succeed: `ArtPack.Remove` now throws when
-  a locked pack cannot be deleted, and a failed settings write is shown as a
+  `%LOCALAPPDATA%\AkEfLedger\logs`; account ids, Bearer/JSON token fields and
+  the current user name are redacted. Startup exceptions before the main
+  window is loaded show a message and shut down instead of leaving an
+  invisible process. Async commands also log their exceptions instead of
+  leaving an unobserved `async void`.
+- `settings.json` reads/writes are serialized. An unreadable file is not
+  overwritten; an empty or corrupt file is backed up to `.bad` and recreated.
+  The auto-art toggle reverts when the setting cannot be saved. Art operations
+  report failures instead of pretending to succeed: `ArtPack.Remove` throws
+  when a locked pack cannot be deleted, refuses to delete a manually selected
+  folder inside the downloaded pack, and a failed settings write is shown as a
   localized error.
 - Defensive parsing: `LoadRooms` accepts only a JSON array, and the invalid
   `chars_json` branch is caught. Temporary art archives are deleted with the
@@ -17,11 +22,12 @@
   unchanged.
 - Art cache and art-pack downloads have response-size limits (4 MB icon,
   24 MB full art, 64 MB pack zip, 32 MB in `snapshot.py`), checked against both
-  `Content-Length` and the bytes actually read. The crash-log and error paths
-  keep temporary files out of the cache.
+  `Content-Length` and the bytes actually read; the unpacked zip is capped at
+  256 MB. The crash-log and error paths keep temporary files out of the cache.
 - The download queue no longer scans files on the UI thread: `CollectPending`
-  runs in the background, and the operator dictionaries it reads are
-  thread-safe. This also makes snapshot switching more responsive.
+  runs in the background, accepts a cancellation token, and reads thread-safe
+  operator dictionaries. Stale progress callbacks from an old queue are
+  ignored. This also makes snapshot switching more responsive.
 - `make_art_pack.py` refuses to delete a non-empty `--out` without `--force`
   and rejects `--out == --source` or a source inside the output folder.
   `sync.py` creates `context/` before writing its legacy report.
@@ -30,7 +36,8 @@
 - Achievements open in batches: the first 16 cards are built immediately and
   the rest are added at background dispatcher priority. A local one-run
   measurement at 1480×920 gave ~147 ms for the first layout instead of
-  ~1209 ms; the page also no longer gets built twice on startup.
+  ~1209 ms; the page also no longer gets built twice on startup or when
+  navigating from a button.
 - README RU/EN were trimmed: removed the obvious Skport-key feature bullet,
   the version history, the "not committed" line, duplicated FAQ entries and
   version labels in screenshot captions.

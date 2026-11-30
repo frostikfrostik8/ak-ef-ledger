@@ -111,7 +111,8 @@ hash before replacing the active pack.
 
 Installation is atomic: the archive is extracted into `operators.tmp`, checked,
 and only then swapped with the active folder. A failed install keeps the old
-pack.
+pack. The unpacked size is capped at 256 MB so a malicious or accidental zip
+cannot fill `%LOCALAPPDATA%`.
 
 ## Building the pack
 

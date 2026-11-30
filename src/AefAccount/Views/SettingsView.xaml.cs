@@ -85,7 +85,8 @@ public partial class SettingsView : UserControl
 
         await RunArtOperationAsync(
             () => ArtPack.InstallFromZip(dialog.FileName),
-            "settings_art_installed");
+            "settings_art_installed",
+            refreshOnError: true);
     }
 
     private async void DownloadArt_Click(object sender, RoutedEventArgs e)
@@ -113,6 +114,15 @@ public partial class SettingsView : UserControl
         }
         catch (Exception exception)
         {
+            try
+            {
+                // InstallFromZip мог успеть заменить папку до ошибки записи.
+                viewModel.RefreshArtStatus();
+            }
+            catch (Exception)
+            {
+                // Не скрываем исходную ошибку.
+            }
             ShowArtError(exception);
         }
         finally
@@ -213,15 +223,17 @@ public partial class SettingsView : UserControl
     private void ShowArtError(Exception exception, string? errorKey = null)
     {
         var message =
-            exception is IOException && exception.Message == "settings_write_failed"
-                ? L.T("settings_art_save_failed")
-                : !string.IsNullOrWhiteSpace(errorKey)
-                    ? L.T(errorKey)
-                    : exception is InvalidDataException { Message: "art_pack_too_large" or "image too large" }
-                        ? L.T("settings_art_too_large")
-                        : exception is InvalidDataException or FileNotFoundException
-                            ? L.T("settings_art_invalid")
-                            : exception.Message;
+            exception is InvalidOperationException && exception.Message == "art_custom_inside_local"
+                ? L.T("settings_art_custom_inside_local")
+                : exception is IOException && exception.Message == "settings_write_failed"
+                    ? L.T("settings_art_save_failed")
+                    : !string.IsNullOrWhiteSpace(errorKey)
+                        ? L.T(errorKey)
+                        : exception is InvalidDataException { Message: "art_pack_too_large" or "image too large" }
+                            ? L.T("settings_art_too_large")
+                            : exception is InvalidDataException or FileNotFoundException
+                                ? L.T("settings_art_invalid")
+                                : exception.Message;
         Ask(message, MessageBoxButton.OK, MessageBoxImage.Error);
     }
 

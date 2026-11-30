@@ -1,5 +1,6 @@
 using System.IO;
 using System.Text.Json;
+using AefAccount.Services;
 
 namespace AefAccount.Localization;
 
@@ -101,21 +102,46 @@ internal static class AppSettings
         var values = new Dictionary<string, string>(StringComparer.Ordinal);
         try
         {
-            using var document = JsonDocument.Parse(File.ReadAllText(FilePath));
+            var text = File.ReadAllText(FilePath);
+            if (string.IsNullOrWhiteSpace(text))
+                return values;
+
+            using var document = JsonDocument.Parse(text);
             if (document.RootElement.ValueKind != JsonValueKind.Object)
-                return null;
+                return PreserveCorrupt() ? values : null;
+
             foreach (var property in document.RootElement.EnumerateObject())
             {
                 if (property.Value.ValueKind == JsonValueKind.String)
                     values[property.Name] = property.Value.GetString() ?? "";
             }
+            return values;
+        }
+        catch (JsonException)
+        {
+            // Битый JSON сохраняем рядом и начинаем с чистых настроек.
+            return PreserveCorrupt() ? values : null;
         }
         catch (Exception exception) when (exception is IOException or UnauthorizedAccessException
-            or JsonException or ArgumentException or NotSupportedException)
+            or ArgumentException or NotSupportedException)
         {
             // Не перезаписываем нечитаемый файл: иначе потеряем остальные настройки.
             return null;
         }
-        return values;
+    }
+
+    private static bool PreserveCorrupt()
+    {
+        try
+        {
+            var backup = FilePath + ".bad";
+            File.Move(FilePath, backup, true);
+            AppLog.Error("settings", new InvalidDataException($"settings.json was corrupt; moved to {backup}"));
+            return true;
+        }
+        catch (Exception)
+        {
+            return false;
+        }
     }
 }

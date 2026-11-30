@@ -73,6 +73,7 @@ public static class ArtPack
     private const string ManifestFileName = "manifest.json";
     private const string TestSlug = "vesper";
     private const long MaxPackBytes = 64L * 1024 * 1024;
+    private const long MaxUncompressedBytes = 256L * 1024 * 1024;
     private static readonly string[] ArtFiles = ["icon.png", "portrait.png", "full.png"];
     private static readonly JsonSerializerOptions JsonOptions = new()
     {
@@ -134,6 +135,14 @@ public static class ArtPack
     /// <summary>Убрать выбранную папку или удалить скачанный пак. Папку рядом с exe не трогаем.</summary>
     public static ArtPackStatus Remove()
     {
+        var custom = AppSettings.LoadArtDirectory();
+        if (!string.IsNullOrWhiteSpace(custom) && IsInside(custom, LocalRoot))
+        {
+            // В этой папке могут лежать файлы пользователя: удалять её вместе
+            // со скачанным паком нельзя.
+            throw new InvalidOperationException("art_custom_inside_local");
+        }
+
         // Сначала удаляем пак: если файл занят, настройка остаётся прежней,
         // и пользователь видит честную ошибку, а не «успешное» удаление.
         if (Directory.Exists(LocalRoot))
@@ -168,6 +177,7 @@ public static class ArtPack
             using (var archive = ZipFile.OpenRead(zipPath))
             {
                 var prefix = DetectPrefix(archive);
+                long extracted = 0;
 
                 foreach (var entry in archive.Entries)
                 {
@@ -180,6 +190,11 @@ public static class ArtPack
                     // В zip арт лежит в operators/, но корень установки — сам operators.
                     if (relative.StartsWith("operators/", StringComparison.OrdinalIgnoreCase))
                         relative = relative["operators/".Length..];
+
+                    var length = Math.Max(0, entry.Length);
+                    if (length > MaxUncompressedBytes - extracted)
+                        throw new InvalidDataException("art_pack_too_large");
+                    extracted += length;
 
                     var destination = Path.Combine(staging, relative);
                     EnsureInside(staging, destination);
@@ -393,6 +408,24 @@ public static class ArtPack
         {
             if (!Directory.Exists(target) && Directory.Exists(backup)) Directory.Move(backup, target);
             throw;
+        }
+    }
+
+    private static bool IsInside(string path, string root)
+    {
+        try
+        {
+            var fullPath = Path.GetFullPath(path)
+                .TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
+            var fullRoot = Path.GetFullPath(root)
+                .TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
+            return fullPath.Equals(fullRoot, StringComparison.OrdinalIgnoreCase) ||
+                   fullPath.StartsWith(fullRoot + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase);
+        }
+        catch (Exception exception) when (exception is ArgumentException or NotSupportedException
+            or PathTooLongException)
+        {
+            return false;
         }
     }
 
