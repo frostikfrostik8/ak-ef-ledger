@@ -9,9 +9,9 @@
     <AssemblyName>AkEfLedger</AssemblyName>
     <Product>AK:EF Ledger</Product>
     <Title>AK:EF Ledger</Title>
-    <Version>0.4.5</Version>
-    <FileVersion>0.4.5.0</FileVersion>
-    <AssemblyVersion>0.4.5.0</AssemblyVersion>
+    <Version>0.4.6</Version>
+    <FileVersion>0.4.6.0</FileVersion>
+    <AssemblyVersion>0.4.6.0</AssemblyVersion>
     <ApplicationIcon>Assets\akef.ico</ApplicationIcon>
   </PropertyGroup>
 
