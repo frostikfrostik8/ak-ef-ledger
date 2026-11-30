@@ -84,8 +84,14 @@ public partial class MainWindow : Window
             .FirstOrDefault(arg => arg.StartsWith("--page=", StringComparison.OrdinalIgnoreCase))
             ?.Split('=', 2)[1];
         var index = pageArg == null ? 0 : ViewModel.NavItems.ToList().FindIndex(item => item.Key == pageArg);
-        NavList.SelectedIndex = index >= 0 ? index : 0;
-        ShowPage(index >= 0 ? ViewModel.NavItems[index].Key : "overview");
+        var targetIndex = index >= 0 ? index : 0;
+        // SelectionChanged сам создаёт страницу. Явный вызов нужен только
+        // когда SelectedIndex уже совпал и события не будет — иначе страница
+        // строится дважды.
+        if (NavList.SelectedIndex == targetIndex)
+            ShowPage(ViewModel.NavItems[targetIndex].Key);
+        else
+            NavList.SelectedIndex = targetIndex;
 
         var operatorArg = Environment.GetCommandLineArgs()
             .FirstOrDefault(arg => arg.StartsWith("--operator=", StringComparison.OrdinalIgnoreCase))

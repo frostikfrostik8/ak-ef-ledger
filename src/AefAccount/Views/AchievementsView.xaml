@@ -107,7 +107,7 @@
 
         <Grid Grid.Row="2">
             <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
-                <ItemsControl ItemsSource="{Binding FilteredAchievements}" Margin="0,0,4,0">
+                <ItemsControl ItemsSource="{Binding VisibleAchievements}" Margin="0,0,4,0">
                     <ItemsControl.ItemsPanel>
                         <ItemsPanelTemplate><WrapPanel/></ItemsPanelTemplate>
                     </ItemsControl.ItemsPanel>
@@ -133,10 +133,10 @@
                                     </Border>
 
                                     <StackPanel Grid.Column="1" Margin="10,0,8,0">
-                                        <controls:ShortTextBlock FullText="{Binding DisplayName}"
-                                                                 ShortText="{Binding ShortDisplayName}"
-                                                                 Style="{StaticResource Text.H3}" FontSize="12.5"
-                                                                 TextTrimming="CharacterEllipsis"/>
+                                        <TextBlock Text="{Binding DisplayName}"
+                                                   Style="{StaticResource Text.H3}" FontSize="12.5"
+                                                   TextTrimming="CharacterEllipsis"
+                                                   ToolTip="{Binding DisplayName}"/>
                                         <TextBlock Text="{Binding DescriptionOrCondition}"
                                                    Style="{StaticResource Text.Meta}" FontSize="11"
                                                    TextWrapping="Wrap" TextTrimming="CharacterEllipsis"

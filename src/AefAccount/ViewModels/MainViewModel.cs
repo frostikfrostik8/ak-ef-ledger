@@ -3,7 +3,9 @@ using System.ComponentModel;
 using System.IO;
 using System.Reflection;
 using System.Runtime.CompilerServices;
+using System.Windows;
 using System.Windows.Input;
+using System.Windows.Threading;
 using AefAccount.Localization;
 using AefAccount.Models;
 using AefAccount.Services;
@@ -13,6 +15,7 @@ namespace AefAccount.ViewModels;
 public sealed class MainViewModel : INotifyPropertyChanged
 {
     private const string FilterAllKey = "all";
+    private const int AchievementBatchSize = 16;
 
     private readonly DataService _dataService;
     private readonly UpdateService _updateService;
@@ -49,6 +52,8 @@ public sealed class MainViewModel : INotifyPropertyChanged
     private string _rosterCountText = "";
     private string _achievementSearch = "";
     private LocalizedOption? _selectedAchievementCategory;
+    private bool _achievementsActive;
+    private int _achievementFillGeneration;
     private MetricOption? _selectedMetric;
     private ChartModel? _chart;
     private SnapshotSummary? _compareA;
@@ -175,6 +180,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
     public ObservableCollection<OperatorModel> FilteredOperators { get; } = [];
     public ObservableCollection<OperatorModel> TestOperators { get; } = [];
     public ObservableCollection<AchievementModel> FilteredAchievements { get; } = [];
+    public ObservableCollection<AchievementModel> VisibleAchievements { get; } = [];
     public ObservableCollection<LanguageOption> LanguageOptions => LocalizationService.Instance.AvailableLanguages;
     public ObservableCollection<LocalizedOption> RarityOptions { get; } = [];
     public ObservableCollection<LocalizedOption> ElementOptions { get; } = [];
@@ -235,7 +241,6 @@ public sealed class MainViewModel : INotifyPropertyChanged
                 OnPropertyChanged(nameof(PlayerName));
                 OnPropertyChanged(nameof(PlayerMeta));
                 OnPropertyChanged(nameof(PlayerInitial));
-                OnPropertyChanged(nameof(TopOperators));
                 OnPropertyChanged(nameof(HasDiffChanges));
                 OnPropertyChanged(nameof(OverviewDiffLines));
                 OnPropertyChanged(nameof(DiffEmptyText));
@@ -258,17 +263,6 @@ public sealed class MainViewModel : INotifyPropertyChanged
         ? L.T("snapshot_not_loaded")
         : $"LV {Data.Snapshot.PlayerLevel?.ToString() ?? "—"} · WL {Data.Snapshot.WorldLevel?.ToString() ?? "—"} · v{Data.Snapshot.GameVersion ?? "?"}";
     public string PlayerInitial => string.IsNullOrWhiteSpace(PlayerName) || PlayerName == L.T("no_data") ? "?" : PlayerName.Trim()[..1].ToUpperInvariant();
-    public IEnumerable<OperatorModel> TopOperators => ActiveOperators.Take(8);
-
-    private IEnumerable<OperatorModel> ActiveOperators
-    {
-        get
-        {
-            var operators = Data?.Operators.AsEnumerable() ?? Enumerable.Empty<OperatorModel>();
-            if (ShowTestOperators) operators = operators.Concat(TestOperators);
-            return operators;
-        }
-    }
     public bool HasDiffChanges => Data?.Diff?.HasChanges == true;
     public IEnumerable<DiffLine> OverviewDiffLines => Data?.Diff?.AllLines.Take(8) ?? [];
     public string DiffEmptyText => Data?.Diff == null
@@ -304,7 +298,6 @@ public sealed class MainViewModel : INotifyPropertyChanged
         {
             if (!Set(ref _showTestOperators, value)) return;
             ApplyRosterFilters();
-            OnPropertyChanged(nameof(TopOperators));
             SettingsStatus = L.T(value ? "settings_status_test_visible" : "settings_status_test_hidden");
         }
     }
@@ -915,16 +908,6 @@ public sealed class MainViewModel : INotifyPropertyChanged
         // повторное включение тумблера не должно дублировать загрузки.
         if (_artFetching && generation == _artGeneration && _artCts is { IsCancellationRequested: false }) return;
 
-        // OperatorArt использует обычные словари; очередь считаем на UI-потоке.
-        var pending = OperatorArtCache.CollectPending(operators);
-        if (pending.Count == 0)
-        {
-            // Нечего догружать: не создаём CTS и не переинициализируем
-            // OperatorArt — карточки уже показывают локальный арт/букву.
-            OnPropertyChanged(nameof(ShowArtBanner));
-            return;
-        }
-
         CancelArtFetch();
         var previous = _artTask;
         var cts = new CancellationTokenSource();
@@ -932,38 +915,82 @@ public sealed class MainViewModel : INotifyPropertyChanged
         _artGeneration = generation;
         _artFetching = true;
         _artFetchCompleted = 0;
-        _artFetchTotal = pending.Count;
+        _artFetchTotal = 0;
         OnPropertyChanged(nameof(IsArtFetching));
         OnPropertyChanged(nameof(ArtFetchCompleted));
         OnPropertyChanged(nameof(ArtFetchTotal));
         OnPropertyChanged(nameof(ArtFetchProgress));
         OnPropertyChanged(nameof(ArtFetchProgressText));
         OnPropertyChanged(nameof(ShowArtBanner));
-        _artTask = FetchArtQueuedAsync(previous, operators, pending, generation, cts);
+        _artTask = FetchArtQueuedAsync(previous, operators, generation, cts);
     }
 
     /// <summary>
     /// Дожидается завершения предыдущей пачки, чтобы отменённая загрузка не
-    /// дописала файл/source.json после новой. Отмена остаётся быстрой: старый
-    /// HTTP/файловый поток прерывается по CTS.
+    /// дописала файл/source.json после новой. Очередь считается в фоне:
+    /// <see cref="OperatorArtCache.CollectPending"/> читает файлы и
+    /// потокобезопасные словари <see cref="OperatorArt"/>, не трогая WPF.
     /// </summary>
     private async Task FetchArtQueuedAsync(
         Task previous,
         IReadOnlyList<OperatorModel> operators,
-        IReadOnlyList<PendingArt> pending,
         int generation,
         CancellationTokenSource cts)
     {
         try
         {
-            await previous;
-        }
-        catch (Exception)
-        {
-            // Прошлая пачка уже сообщила о своей ошибке; очередь не рушим.
-        }
+            try
+            {
+                await previous;
+            }
+            catch (Exception)
+            {
+                // Прошлая пачка уже сообщила о своей ошибке; очередь не рушим.
+            }
 
-        await FetchArtAsync(operators, pending, generation, cts);
+            IReadOnlyList<PendingArt> pending;
+            try
+            {
+                pending = await Task.Run(() => OperatorArtCache.CollectPending(operators), cts.Token);
+            }
+            catch (OperationCanceledException)
+            {
+                CompleteArtFetch(cts);
+                return;
+            }
+            catch (Exception exception)
+            {
+                AppLog.Error("art-queue", exception);
+                CompleteArtFetch(cts);
+                return;
+            }
+
+            if (cts.IsCancellationRequested || generation != _loadGeneration)
+            {
+                CompleteArtFetch(cts);
+                return;
+            }
+
+            if (pending.Count == 0)
+            {
+                // Нечего догружать: карточки уже показывают локальный арт/букву.
+                CompleteArtFetch(cts);
+                OnPropertyChanged(nameof(ShowArtBanner));
+                return;
+            }
+
+            _artFetchTotal = pending.Count;
+            OnPropertyChanged(nameof(ArtFetchTotal));
+            OnPropertyChanged(nameof(ArtFetchProgress));
+            OnPropertyChanged(nameof(ArtFetchProgressText));
+            await FetchArtAsync(operators, pending, generation, cts);
+        }
+        finally
+        {
+            // Страховка на непредвиденное исключение до FetchArtAsync.
+            if (ReferenceEquals(_artCts, cts) && _artFetching)
+                CompleteArtFetch(cts);
+        }
     }
 
     private async Task FetchArtAsync(
@@ -973,6 +1000,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
         CancellationTokenSource cts)
     {
         var completed = false;
+        var wasCurrent = false;
         try
         {
             var progress = new Progress<ArtFetchProgress>(value =>
@@ -992,30 +1020,18 @@ public sealed class MainViewModel : INotifyPropertyChanged
         {
             // Штатная отмена при смене снимка/закрытии.
         }
-        catch (Exception)
+        catch (Exception exception)
         {
             // Сеть/файлы не должны мешать уже показанному снимку.
+            AppLog.Error("art-fetch", exception);
         }
         finally
         {
-            if (ReferenceEquals(_artCts, cts))
-            {
-                _artCts = null;
-                _artFetching = false;
-                _artGeneration = -1;
-                _artFetchCompleted = 0;
-                _artFetchTotal = 0;
-                OnPropertyChanged(nameof(IsArtFetching));
-                OnPropertyChanged(nameof(ArtFetchCompleted));
-                OnPropertyChanged(nameof(ArtFetchTotal));
-                OnPropertyChanged(nameof(ArtFetchProgress));
-                OnPropertyChanged(nameof(ArtFetchProgressText));
-                OnPropertyChanged(nameof(ShowArtBanner));
-            }
-            cts.Dispose();
+            wasCurrent = ReferenceEquals(_artCts, cts);
+            CompleteArtFetch(cts);
         }
 
-        if (!completed || generation != _loadGeneration) return;
+        if (!completed || !wasCurrent || generation != _loadGeneration) return;
 
         // Продолжение после await Task.Run возвращается в UI-контекст.
         try
@@ -1024,10 +1040,33 @@ public sealed class MainViewModel : INotifyPropertyChanged
             foreach (var op in operators) op.RefreshArt();
             OnPropertyChanged(nameof(ShowArtBanner));
         }
-        catch (Exception)
+        catch (Exception exception)
         {
             // Не уведомили карточки — не критично; они обновятся при смене страницы.
+            AppLog.Error("art-refresh", exception);
         }
+    }
+
+    private void CompleteArtFetch(CancellationTokenSource cts)
+    {
+        if (!ReferenceEquals(_artCts, cts))
+        {
+            cts.Dispose();
+            return;
+        }
+
+        _artCts = null;
+        _artFetching = false;
+        _artGeneration = -1;
+        _artFetchCompleted = 0;
+        _artFetchTotal = 0;
+        OnPropertyChanged(nameof(IsArtFetching));
+        OnPropertyChanged(nameof(ArtFetchCompleted));
+        OnPropertyChanged(nameof(ArtFetchTotal));
+        OnPropertyChanged(nameof(ArtFetchProgress));
+        OnPropertyChanged(nameof(ArtFetchProgressText));
+        OnPropertyChanged(nameof(ShowArtBanner));
+        cts.Dispose();
     }
 
     private void ApplyData(SnapshotData data)
@@ -1165,6 +1204,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
         if (Data == null)
         {
             FilteredAchievements.Clear();
+            RestartVisibleAchievements();
             OnPropertyChanged(nameof(HasAchievementResults));
             OnPropertyChanged(nameof(AchievementCountText));
             OnPropertyChanged(nameof(AchievementCategoryCount));
@@ -1180,9 +1220,64 @@ public sealed class MainViewModel : INotifyPropertyChanged
                  .Contains(query, StringComparison.OrdinalIgnoreCase)));
         FilteredAchievements.Clear();
         foreach (var item in filtered) FilteredAchievements.Add(item);
+        RestartVisibleAchievements();
         OnPropertyChanged(nameof(HasAchievementResults));
         OnPropertyChanged(nameof(AchievementCountText));
         OnPropertyChanged(nameof(AchievementCategoryCount));
+    }
+
+    /// <summary>
+    /// Открытие «Достижений» не строит все 164 карточки сразу: первая пачка
+    /// добавляется синхронно, остальные — в фоновых проходах диспетчера.
+    /// </summary>
+    public void ActivateAchievements()
+    {
+        _achievementsActive = true;
+        var generation = _achievementFillGeneration;
+        var dispatcher = Application.Current?.Dispatcher;
+        if (dispatcher == null)
+        {
+            FillVisibleAchievements(generation, schedule: true);
+            return;
+        }
+
+        // Первую пачку уже показали при загрузке данных; следующую добавляем
+        // после первого кадра, чтобы открытие не блокировалось лишним layout.
+        dispatcher.BeginInvoke(
+            new Action(() => FillVisibleAchievements(generation, schedule: true)),
+            DispatcherPriority.Background);
+    }
+
+    public void DeactivateAchievements()
+    {
+        _achievementsActive = false;
+        // Оставляем только первую пачку: следующее открытие снова быстрое.
+        RestartVisibleAchievements();
+    }
+
+    private void RestartVisibleAchievements()
+    {
+        _achievementFillGeneration++;
+        VisibleAchievements.Clear();
+        FillVisibleAchievements(_achievementFillGeneration, schedule: _achievementsActive);
+    }
+
+    private void FillVisibleAchievements(int generation, bool schedule)
+    {
+        if (generation != _achievementFillGeneration) return;
+
+        var source = FilteredAchievements;
+        var end = Math.Min(VisibleAchievements.Count + AchievementBatchSize, source.Count);
+        for (var index = VisibleAchievements.Count; index < end; index++)
+            VisibleAchievements.Add(source[index]);
+
+        if (!schedule || end >= source.Count) return;
+
+        var dispatcher = Application.Current?.Dispatcher;
+        if (dispatcher == null) return;
+        dispatcher.BeginInvoke(
+            new Action(() => FillVisibleAchievements(generation, schedule: true)),
+            DispatcherPriority.Background);
     }
 
     private void BuildChart()
@@ -1388,7 +1483,6 @@ public sealed class MainViewModel : INotifyPropertyChanged
         _showTestOperators = true;
         OnPropertyChanged(nameof(ShowTestOperators));
         ApplyRosterFilters();
-        OnPropertyChanged(nameof(TopOperators));
         SettingsStatus = L.T("settings_status_stub_added", name);
         RequestNavigate("roster");
     }
@@ -1406,7 +1500,6 @@ public sealed class MainViewModel : INotifyPropertyChanged
         _showTestOperators = true;
         OnPropertyChanged(nameof(ShowTestOperators));
         ApplyRosterFilters();
-        OnPropertyChanged(nameof(TopOperators));
         SettingsStatus = L.T("settings_status_vesper_added");
         RequestNavigate("roster");
     }
@@ -1429,7 +1522,6 @@ public sealed class MainViewModel : INotifyPropertyChanged
         else
         {
             ApplyRosterFilters();
-            OnPropertyChanged(nameof(TopOperators));
         }
 
         SettingsStatus = L.T("settings_status_reset");
