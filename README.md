@@ -8,7 +8,7 @@
 > server, no browser, no telemetry.
 
 ![Account overview: resources, progress and diff](docs/screenshots/en/overview.png)
-<sub>AK:EF Ledger v0.4.5 · Windows 11 · 1480×920</sub>
+<sub>AK:EF Ledger · Windows 11 · 1480×920</sub>
 
 ## What it is
 
@@ -56,9 +56,7 @@ PC" — this is it.
 - **Achievements** — search, categories, badges, clickable cards with a
   description and a detail window.
 - **Snapshots** — dense archive, Markdown report and raw JSON.
-- **Settings** — RU/EN interface, test operators, DEV profile, art pack.
-- **Skport key** — a separate first-run screen: masked input `*`, Skport links,
-  and **Exit** / **Save** buttons.
+- **Settings** — RU/EN interface and art pack.
 - **Operator art** — an external art folder (`assets/operators/`) with `icon` /
   `portrait` / `full`; install from a folder, a zip or GitHub Releases.
 - **No telemetry** — the app sends no analytics; network is used only for
@@ -66,30 +64,26 @@ PC" — this is it.
 
 ## Screenshots
 
-<!-- Screenshots show a local build with an optional art pack; the art files
-themselves are not part of the repository. -->
-
 | Overview | Roster |
 |---|---|
 | ![Overview: resources and diff](docs/screenshots/en/overview.png) | ![Operator roster](docs/screenshots/en/roster.png) |
-| <sub>AK:EF Ledger v0.4.5 · 1480×920</sub> | <sub>AK:EF Ledger v0.4.5 · 1480×920</sub> |
+| <sub>AK:EF Ledger · 1480×920</sub> | <sub>AK:EF Ledger · 1480×920</sub> |
 
 | Dynamics | Skport key |
 |---|---|
 | ![Sanity chart and A/B comparison](docs/screenshots/en/dynamics.png) | ![Skport key screen](docs/screenshots/en/key.png) |
-| <sub>AK:EF Ledger v0.4.5 · Sanity · #17 → #23</sub> | <sub>AK:EF Ledger v0.4.5 · 1480×920</sub> |
+| <sub>AK:EF Ledger · Sanity · #17 → #23</sub> | <sub>AK:EF Ledger · 1480×920</sub> |
 
 | Achievements | Snapshots |
 |---|---|
 | ![Clickable achievement cards](docs/screenshots/en/achievements.png) | ![Snapshot archive](docs/screenshots/en/snapshots.png) |
-| <sub>AK:EF Ledger v0.4.5 · 164 achievements</sub> | <sub>AK:EF Ledger v0.4.5 · 1480×920</sub> |
+| <sub>AK:EF Ledger · 164 achievements</sub> | <sub>AK:EF Ledger · 1480×920</sub> |
 
 ![Settings: language and art pack](docs/screenshots/en/settings.png)
-<sub>AK:EF Ledger v0.4.5 · Windows 11 · 1480×920</sub>
+<sub>AK:EF Ledger · Windows 11 · 1480×920</sub>
 
-Screenshots show a local build with an optional art pack; the art files
-themselves are not part of the repository. Russian screenshots are in
-[README.ru.md](README.ru.md).
+Screenshots show a local build with an optional art pack. Russian screenshots
+are in [README.ru.md](README.ru.md).
 
 ## How it works
 
@@ -104,20 +98,16 @@ AK:EF Ledger (WPF, Microsoft.Data.Sqlite)
 The app does not fetch operator art for viewing unless **Settings → Operator
 art → Download art automatically** is enabled (off by default). Python is
 needed only for the snapshot updater: `snapshot.py` reads the key from
-`.secrets/` and calls the Skport API. The in-app snapshot action passes
-`--no-art-cache` unless **Download art automatically** is enabled. Running
-`update_snapshot.cmd` directly bypasses this and may cache art.
-Viewing, filters, charts and diff work fully offline.
+`.secrets/` and calls the Skport API. Viewing, filters, charts and diff work
+fully offline.
 
 ## Key and privacy
 
-- The Skport key is entered in the app and stored in `.secrets/` — the active
-  file is the first non-empty of `endfield_token`, `endfield_token.txt`,
-  `token`, `token.txt` (`SECURITY.md` lists the order).
+- The Skport key is stored in `.secrets/`; `SECURITY.md` lists the exact file
+  order.
 - The app never sends the key anywhere or writes it to logs. Only the snapshot
   scripts (`snapshot.py` and its `sync.py` module) pass it to the Skport API;
   `TokenService` only checks that the active file is non-empty.
-- `data/aef.db`, `data/snapshots/` and `.secrets/` are not committed.
 - No cloud, no accounts, no analytics. Network is used only for explicit
   snapshots and, if enabled, operator-art downloads.
 
@@ -138,11 +128,6 @@ working after an update** — back up `data/` before upgrading.
 The repository is **public**. The main app build contains no real operator art
 and no keys; the art pack is a separate release. See the
 [releases](https://github.com/frostikfrostik8/ak-ef-ledger/releases).
-
-**v0.4.5** adds Russian achievements/weapons/missions, clickable achievement
-cards, adaptive labels, A/B chart range and resilient snapshots; **v0.4.4**
-fixed art loading/snapshot switching; **v0.4.3** added operator-art caching and
-`char_id` lookup.
 
 ## Installation (release package)
 
@@ -184,30 +169,13 @@ progress.
 No. AK:EF Ledger is an unofficial fan project, not affiliated with HYPERGRYPH,
 GRYPHLINE or Skport.
 
-**Where does the data come from?**
-From the Skport API through `scripts/snapshot.py`. The app only reads the local
-SQLite database.
-
 **Does it work offline?**
 Yes for viewing, filters, charts and diff. Internet is needed to take a new
 snapshot and, optionally, to download missing operator-art images.
 
-**Is it safe to enter the key?**
-The key is stored locally in `.secrets/`, is not logged and is not sent by the
-app. Only the snapshot scripts (`snapshot.py` / `sync.py`) use it for the
-Skport API call.
-
 **Why are operator arts missing?**
 Official art is copyrighted and large. It is not part of the main app package;
 the art pack is installed separately.
-
-**Will old snapshots keep working?**
-Not guaranteed. The format may change; back up `data/` before upgrading.
-
-**Why isn't the translation perfect?**
-The UI translation is a draft. Achievements, their descriptions, weapons and
-main missions use the verified RU catalogue; regions, outposts, collections,
-events, gear and skill names still come from the API as-is.
 
 ## License
 
