@@ -1,4 +1,5 @@
 using System.Windows.Input;
+using AefAccount.Services;
 
 namespace AefAccount.ViewModels;
 
@@ -48,6 +49,12 @@ public sealed class AsyncRelayCommand : ICommand
         {
             await _execute();
         }
+        catch (Exception exception)
+        {
+            // async void не должен ронять приложение: ошибка уходит в лог,
+            // а не в DispatcherUnhandledException.
+            AppLog.Error("async-command", exception);
+        }
         finally
         {
             _running = false;
@@ -89,6 +96,10 @@ public sealed class AsyncRelayCommand<T> : ICommand
         try
         {
             await _execute((T?)parameter);
+        }
+        catch (Exception exception)
+        {
+            AppLog.Error("async-command", exception);
         }
         finally
         {

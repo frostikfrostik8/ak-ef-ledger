@@ -18,6 +18,9 @@ public sealed record ArtFetchProgress(int Completed, int Total);
 /// </summary>
 public static class OperatorArtCache
 {
+    private const long MaxIconBytes = 4L * 1024 * 1024;
+    private const long MaxFullBytes = 24L * 1024 * 1024;
+
     private static readonly HttpClient Http = new() { Timeout = TimeSpan.FromSeconds(10) };
     private static readonly byte[] PngSignature = [0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A];
     private static readonly byte[] PngHeader = [0x00, 0x00, 0x00, 0x0D, 0x49, 0x48, 0x44, 0x52];
@@ -35,12 +38,22 @@ public static class OperatorArtCache
     public static void Initialize(string? root)
     {
         if (!string.IsNullOrWhiteSpace(root))
-            _root = Path.GetFullPath(root);
+        {
+            try
+            {
+                _root = Path.GetFullPath(root);
+            }
+            catch (Exception exception) when (exception is ArgumentException or NotSupportedException
+                or PathTooLongException)
+            {
+                _root = null;
+            }
+        }
     }
 
     /// <summary>
-    /// Считает очередь на UI-потоке: <see cref="OperatorArt"/> использует
-    /// обычные словари, которые нельзя читать из фонового потока.
+    /// Считает очередь чтением файлов и словарей <see cref="OperatorArt"/>.
+    /// WPF-объекты не трогает, поэтому вызывать нужно из фонового потока.
     /// </summary>
     public static IReadOnlyList<PendingArt> CollectPending(IEnumerable<OperatorModel> operators)
     {
@@ -150,7 +163,8 @@ public static class OperatorArtCache
         {
             try
             {
-                iconDownloaded = await DownloadAsync(iconUrl, iconPath, cancellationToken).ConfigureAwait(false);
+                iconDownloaded = await DownloadAsync(
+                    iconUrl, iconPath, MaxIconBytes, cancellationToken).ConfigureAwait(false);
                 iconFailed = !iconDownloaded;
             }
             catch (OperationCanceledException)
@@ -169,7 +183,8 @@ public static class OperatorArtCache
         {
             try
             {
-                fullDownloaded = await DownloadAsync(fullUrl, fullPath, cancellationToken).ConfigureAwait(false);
+                fullDownloaded = await DownloadAsync(
+                    fullUrl, fullPath, MaxFullBytes, cancellationToken).ConfigureAwait(false);
                 fullFailed = !fullDownloaded;
             }
             catch (OperationCanceledException)
@@ -296,7 +311,11 @@ public static class OperatorArtCache
         }
     }
 
-    private static async Task<bool> DownloadAsync(string? url, string targetPath, CancellationToken cancellationToken)
+    private static async Task<bool> DownloadAsync(
+        string? url,
+        string targetPath,
+        long maxBytes,
+        CancellationToken cancellationToken)
     {
         if (!TryValidateUrl(url, out var uri)) return false;
 
@@ -318,10 +337,22 @@ public static class OperatorArtCache
                 throw new InvalidDataException("unexpected redirect");
             }
 
+            if (response.Content.Headers.ContentLength is { } length && length > maxBytes)
+                throw new InvalidDataException("image too large");
+
             await using (var source = await response.Content.ReadAsStreamAsync(cancellationToken).ConfigureAwait(false))
             await using (var target = File.Create(temporary))
             {
-                await source.CopyToAsync(target, cancellationToken).ConfigureAwait(false);
+                var buffer = new byte[81920];
+                long total = 0;
+                int read;
+                while ((read = await source.ReadAsync(buffer, cancellationToken).ConfigureAwait(false)) > 0)
+                {
+                    total += read;
+                    if (total > maxBytes)
+                        throw new InvalidDataException("image too large");
+                    await target.WriteAsync(buffer.AsMemory(0, read), cancellationToken).ConfigureAwait(false);
+                }
             }
 
             if (new FileInfo(temporary).Length == 0)

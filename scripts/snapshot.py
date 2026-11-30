@@ -24,7 +24,6 @@ import gzip
 import hashlib
 import json
 import re
-import shutil
 import sqlite3
 import sys
 import time
@@ -45,6 +44,7 @@ LATEST_MD = ROOT / "context" / "account-sync.md"
 HISTORY_MD = ROOT / "context" / "account-history.md"
 VERSION_FILE = ROOT / "data" / "game_version.txt"
 ART_CACHE_DIR = ROOT / "data" / "art_cache"
+MAX_ART_BYTES = 32 * 1024 * 1024
 SERVER_TZ = timezone(timedelta(hours=8))
 
 GEAR_SLOTS = (
@@ -979,7 +979,18 @@ def download_image(url: str, target: Path) -> None:
     )
     try:
         with urllib.request.urlopen(request, timeout=30) as response, open(temporary, "wb") as handle:
-            shutil.copyfileobj(response, handle, length=1 << 20)
+            length = response.headers.get("Content-Length")
+            if length and length.isdigit() and int(length) > MAX_ART_BYTES:
+                raise RuntimeError("image too large")
+            total = 0
+            while True:
+                chunk = response.read(1 << 20)
+                if not chunk:
+                    break
+                total += len(chunk)
+                if total > MAX_ART_BYTES:
+                    raise RuntimeError("image too large")
+                handle.write(chunk)
         if temporary.stat().st_size == 0:
             raise RuntimeError("empty image")
         with temporary.open("rb") as handle:

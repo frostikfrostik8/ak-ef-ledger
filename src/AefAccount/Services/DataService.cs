@@ -338,17 +338,20 @@ public sealed class DataService
                 try
                 {
                     using var document = JsonDocument.Parse(json);
-                    foreach (var item in document.RootElement.EnumerateArray())
+                    if (document.RootElement.ValueKind == JsonValueKind.Array)
                     {
-                        chars.Add(new ShipCharacterModel
+                        foreach (var item in document.RootElement.EnumerateArray())
                         {
-                            CharId = Text(item, "char_id"),
-                            Favorability = Number(item, "favorability"),
-                            PhysicalStrength = Number(item, "physical_strength"),
-                        });
+                            chars.Add(new ShipCharacterModel
+                            {
+                                CharId = Text(item, "char_id"),
+                                Favorability = Number(item, "favorability"),
+                                PhysicalStrength = Number(item, "physical_strength"),
+                            });
+                        }
                     }
                 }
-                catch (JsonException)
+                catch (Exception exception) when (exception is JsonException or InvalidOperationException)
                 {
                     // Пустой/invalid JSON — просто без операторов.
                 }

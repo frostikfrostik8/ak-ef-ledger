@@ -60,9 +60,12 @@ public static class OperatorArt
         ["Vesper"] = new("vesper", "Веспер", "Vesper"),
     };
 
-    private static readonly Dictionary<string, OperatorIdentity> Aliases = new(StringComparer.OrdinalIgnoreCase);
-    private static readonly Dictionary<string, OperatorIdentity> BySlug = new(StringComparer.OrdinalIgnoreCase);
-    private static readonly Dictionary<string, OperatorIdentity> ByCharId = new(StringComparer.OrdinalIgnoreCase);
+    // Очередь фоновой догрузки читает алиасы/charId вне UI-потока, поэтому
+    // словари должны быть потокобезопасными. Identities только читается после
+    // статического конструктора и не меняется.
+    private static readonly ConcurrentDictionary<string, OperatorIdentity> Aliases = new(StringComparer.OrdinalIgnoreCase);
+    private static readonly ConcurrentDictionary<string, OperatorIdentity> BySlug = new(StringComparer.OrdinalIgnoreCase);
+    private static readonly ConcurrentDictionary<string, OperatorIdentity> ByCharId = new(StringComparer.OrdinalIgnoreCase);
 
     private static readonly ConcurrentDictionary<string, BitmapImage?> Cache = new();
     private static readonly ConcurrentDictionary<string, string[]> Paths = new();
@@ -90,7 +93,18 @@ public static class OperatorArt
     public static void Initialize(string? apiCacheRoot = null)
     {
         if (!string.IsNullOrWhiteSpace(apiCacheRoot))
-            _apiCacheRoot = Path.GetFullPath(apiCacheRoot);
+        {
+            try
+            {
+                _apiCacheRoot = Path.GetFullPath(apiCacheRoot);
+            }
+            catch (Exception exception) when (exception is ArgumentException or NotSupportedException
+                or PathTooLongException)
+            {
+                // Битая настройка пути не должна мешать запуску приложения.
+                _apiCacheRoot = null;
+            }
+        }
 
         _root = ArtPack.Status.Root;
         Cache.Clear();
@@ -120,7 +134,8 @@ public static class OperatorArt
                     }
                 }
             }
-            catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
+            catch (Exception exception) when (exception is IOException or UnauthorizedAccessException
+                or ArgumentException or NotSupportedException)
             {
                 // Недоступная папка кэша не должна мешать запуску приложения.
                 HasApiCache = false;

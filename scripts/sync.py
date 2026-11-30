@@ -336,6 +336,7 @@ def write_md(rows: list[dict], detail: dict) -> None:
             f"{r['class'] or '-'} | P{r['potential']} | {r['level']} | "
             f"{r['weapon'] or '-'} | {r['weapon_refine'] if r['weapon_refine'] is not None else '-'} |"
         )
+    MD_PATH.parent.mkdir(parents=True, exist_ok=True)
     MD_PATH.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 

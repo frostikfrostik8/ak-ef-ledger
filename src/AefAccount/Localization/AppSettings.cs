@@ -14,6 +14,8 @@ internal static class AppSettings
     private const string ArtDirectoryKey = "artDir";
     private const string AutoArtKey = "autoArtDownload";
 
+    private static readonly object Gate = new();
+
     private static string FilePath => Path.Combine(
         Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
         "AkEfLedger",
@@ -21,62 +23,72 @@ internal static class AppSettings
 
     public static string? LoadLanguagePreference() => Read(LanguageKey);
 
-    public static void SaveLanguagePreference(string code) => Write(LanguageKey, code);
+    public static bool SaveLanguagePreference(string code) => Write(LanguageKey, code);
 
     public static string? LoadArtDirectory() => Read(ArtDirectoryKey);
 
-    public static void SaveArtDirectory(string? path) => Write(ArtDirectoryKey, path);
+    public static bool SaveArtDirectory(string? path) => Write(ArtDirectoryKey, path);
 
     /// <summary>По умолчанию выключено: приложение не ходит в сеть без согласия.</summary>
     public static bool LoadAutoDownloadArt() =>
         string.Equals(Read(AutoArtKey), "true", StringComparison.OrdinalIgnoreCase);
 
-    public static void SaveAutoDownloadArt(bool value) =>
+    public static bool SaveAutoDownloadArt(bool value) =>
         Write(AutoArtKey, value ? "true" : null);
 
     private static string? Read(string key)
     {
-        try
+        lock (Gate)
         {
-            if (!File.Exists(FilePath)) return null;
-            using var document = JsonDocument.Parse(File.ReadAllText(FilePath));
-            return document.RootElement.ValueKind == JsonValueKind.Object &&
-                   document.RootElement.TryGetProperty(key, out var value) &&
-                   value.ValueKind == JsonValueKind.String
-                ? value.GetString()
-                : null;
-        }
-        catch (Exception exception) when (exception is IOException or UnauthorizedAccessException or JsonException)
-        {
-            return null;
+            try
+            {
+                if (!File.Exists(FilePath)) return null;
+                using var document = JsonDocument.Parse(File.ReadAllText(FilePath));
+                return document.RootElement.ValueKind == JsonValueKind.Object &&
+                       document.RootElement.TryGetProperty(key, out var value) &&
+                       value.ValueKind == JsonValueKind.String
+                    ? value.GetString()
+                    : null;
+            }
+            catch (Exception exception) when (exception is IOException or UnauthorizedAccessException
+                or JsonException or ArgumentException or NotSupportedException)
+            {
+                return null;
+            }
         }
     }
 
-    private static void Write(string key, string? value)
+    private static bool Write(string key, string? value)
     {
-        try
+        lock (Gate)
         {
-            var values = LoadAll();
-            if (string.IsNullOrWhiteSpace(value)) values.Remove(key);
-            else values[key] = value;
-
-            var directory = Path.GetDirectoryName(FilePath);
-            if (!string.IsNullOrWhiteSpace(directory)) Directory.CreateDirectory(directory);
-
-            var temporary = FilePath + ".tmp";
-            using (var stream = File.Create(temporary))
-            using (var writer = new Utf8JsonWriter(stream, new JsonWriterOptions { Indented = true }))
+            try
             {
-                writer.WriteStartObject();
-                foreach (var (name, text) in values.OrderBy(pair => pair.Key, StringComparer.Ordinal))
-                    writer.WriteString(name, text);
-                writer.WriteEndObject();
+                var values = LoadAll();
+                if (string.IsNullOrWhiteSpace(value)) values.Remove(key);
+                else values[key] = value;
+
+                var directory = Path.GetDirectoryName(FilePath);
+                if (!string.IsNullOrWhiteSpace(directory)) Directory.CreateDirectory(directory);
+
+                var temporary = FilePath + ".tmp";
+                using (var stream = File.Create(temporary))
+                using (var writer = new Utf8JsonWriter(stream, new JsonWriterOptions { Indented = true }))
+                {
+                    writer.WriteStartObject();
+                    foreach (var (name, text) in values.OrderBy(pair => pair.Key, StringComparer.Ordinal))
+                        writer.WriteString(name, text);
+                    writer.WriteEndObject();
+                }
+                File.Move(temporary, FilePath, true);
+                return true;
             }
-            File.Move(temporary, FilePath, true);
-        }
-        catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
-        {
-            // Настройка не критична: при следующем запуске снова сработает автоопределение.
+            catch (Exception exception) when (exception is IOException or UnauthorizedAccessException
+                or ArgumentException or NotSupportedException)
+            {
+                // Настройка не критична: при следующем запуске снова сработает автоопределение.
+                return false;
+            }
         }
     }
 
@@ -94,7 +106,8 @@ internal static class AppSettings
                     values[property.Name] = property.Value.GetString() ?? "";
             }
         }
-        catch (Exception exception) when (exception is IOException or UnauthorizedAccessException or JsonException)
+        catch (Exception exception) when (exception is IOException or UnauthorizedAccessException
+            or JsonException or ArgumentException or NotSupportedException)
         {
             // Битый файл настроек перезапишется при следующем сохранении.
         }

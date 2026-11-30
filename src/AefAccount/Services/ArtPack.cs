@@ -72,6 +72,7 @@ public static class ArtPack
 {
     private const string ManifestFileName = "manifest.json";
     private const string TestSlug = "vesper";
+    private const long MaxPackBytes = 64L * 1024 * 1024;
     private static readonly string[] ArtFiles = ["icon.png", "portrait.png", "full.png"];
     private static readonly JsonSerializerOptions JsonOptions = new()
     {
@@ -124,26 +125,32 @@ public static class ArtPack
         if (!Directory.Exists(full)) throw new DirectoryNotFoundException(full);
         if (CountOperators(full) == 0)
             throw new InvalidDataException("art_not_found");
+        if (!AppSettings.SaveArtDirectory(full))
+            throw new IOException("settings_write_failed");
 
-        AppSettings.SaveArtDirectory(full);
         return Refresh();
     }
 
     /// <summary>Убрать выбранную папку или удалить скачанный пак. Папку рядом с exe не трогаем.</summary>
     public static ArtPackStatus Remove()
     {
-        AppSettings.SaveArtDirectory(null);
+        // Сначала удаляем пак: если файл занят, настройка остаётся прежней,
+        // и пользователь видит честную ошибку, а не «успешное» удаление.
         if (Directory.Exists(LocalRoot))
         {
             try
             {
                 Directory.Delete(LocalRoot, true);
             }
-            catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
+            catch (DirectoryNotFoundException)
             {
-                // Пак мог быть занят другим процессом; состояние всё равно перечитываем.
+                // Папку уже удалили между проверкой и вызовом — это успех.
             }
         }
+
+        if (!AppSettings.SaveArtDirectory(null))
+            throw new IOException("settings_write_failed");
+
         return Refresh();
     }
 
@@ -193,7 +200,8 @@ public static class ArtPack
             throw;
         }
 
-        AppSettings.SaveArtDirectory(null);
+        if (!AppSettings.SaveArtDirectory(null))
+            throw new IOException("settings_write_failed");
         return Refresh();
     }
 
@@ -201,26 +209,39 @@ public static class ArtPack
     public static async Task<string> DownloadAsync(IProgress<double>? progress, CancellationToken cancellationToken)
     {
         var target = Path.Combine(Path.GetTempPath(), $"aef-art-{Guid.NewGuid():N}.zip");
-        using var response = await Http.GetAsync(
-            ArtPackCatalog.DownloadUrl,
-            HttpCompletionOption.ResponseHeadersRead,
-            cancellationToken);
-        response.EnsureSuccessStatusCode();
-
-        var total = response.Content.Headers.ContentLength ?? 0;
-        await using var source = await response.Content.ReadAsStreamAsync(cancellationToken);
-        await using var file = File.Create(target);
-        var buffer = new byte[81920];
-        long read = 0;
-        int count;
-        while ((count = await source.ReadAsync(buffer, cancellationToken)) > 0)
+        try
         {
-            await file.WriteAsync(buffer.AsMemory(0, count), cancellationToken);
-            read += count;
-            if (total > 0) progress?.Report((double)read / total);
+            using var response = await Http.GetAsync(
+                ArtPackCatalog.DownloadUrl,
+                HttpCompletionOption.ResponseHeadersRead,
+                cancellationToken);
+            response.EnsureSuccessStatusCode();
+
+            var total = response.Content.Headers.ContentLength ?? 0;
+            if (total > MaxPackBytes)
+                throw new InvalidDataException("art_pack_too_large");
+
+            await using var source = await response.Content.ReadAsStreamAsync(cancellationToken);
+            await using var file = File.Create(target);
+            var buffer = new byte[81920];
+            long read = 0;
+            int count;
+            while ((count = await source.ReadAsync(buffer, cancellationToken)) > 0)
+            {
+                read += count;
+                if (read > MaxPackBytes)
+                    throw new InvalidDataException("art_pack_too_large");
+                await file.WriteAsync(buffer.AsMemory(0, count), cancellationToken);
+                if (total > 0) progress?.Report((double)read / total);
+            }
+            progress?.Report(1);
+            return target;
         }
-        progress?.Report(1);
-        return target;
+        catch
+        {
+            TryDelete(target);
+            throw;
+        }
     }
 
     private static string? ResolveRoot(string? custom)

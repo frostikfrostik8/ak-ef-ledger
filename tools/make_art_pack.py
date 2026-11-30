@@ -100,11 +100,34 @@ def load_catalog(path: str | None) -> dict[str, dict]:
     return result
 
 
-def build(source: str, out: str, max_size: int, version: str, raw: bool, catalog: dict[str, dict] | None = None) -> int:
+def same_path(first: str, second: str) -> bool:
+    return os.path.normcase(os.path.realpath(first)) == os.path.normcase(os.path.realpath(second))
+
+
+def is_inside(path: str, parent: str) -> bool:
+    path_key = os.path.normcase(os.path.realpath(path))
+    parent_key = os.path.normcase(os.path.realpath(parent))
+    return path_key.startswith(parent_key + os.sep)
+
+
+def build(
+    source: str,
+    out: str,
+    max_size: int,
+    version: str,
+    raw: bool,
+    catalog: dict[str, dict] | None = None,
+    force: bool = False,
+) -> int:
     source = os.path.abspath(source)
     out = os.path.abspath(out)
     if not os.path.isdir(source):
         sys.exit(f"Нет папки-источника: {source}")
+
+    if same_path(out, source):
+        sys.exit("--out не должен совпадать с --source: --force удалил бы источник.")
+    if is_inside(source, out):
+        sys.exit("--source не должен лежать внутри --out: --force удалил бы источник.")
 
     slugs = sorted(
         name
@@ -115,8 +138,16 @@ def build(source: str, out: str, max_size: int, version: str, raw: bool, catalog
     if not slugs:
         sys.exit("В источнике нет папок операторов с icon/portrait/full.png")
 
+    if os.path.exists(out) and not os.path.isdir(out):
+        sys.exit(f"--out существует и это не папка: {out}")
+
     if os.path.isdir(out):
-        shutil.rmtree(out)
+        if os.listdir(out):
+            if not force:
+                sys.exit(f"--out уже существует и не пуст: {out}\nДобавьте --force, чтобы пересобрать папку.")
+            shutil.rmtree(out)
+        else:
+            os.rmdir(out)
     os.makedirs(out)
 
     operators_dir = os.path.join(out, "operators")
@@ -199,8 +230,17 @@ def main() -> int:
     parser.add_argument("--version", default="1", help="Версия пака")
     parser.add_argument("--raw", action="store_true", help="Не пережимать full, копировать как есть")
     parser.add_argument("--catalog", help="JSON: slug -> charId/name/ru/en для manifest aliases")
+    parser.add_argument("--force", action="store_true", help="Пересобрать непустую --out (удалить её содержимое)")
     args = parser.parse_args()
-    return build(args.source, args.out, args.max_size, args.version, args.raw, load_catalog(args.catalog))
+    return build(
+        args.source,
+        args.out,
+        args.max_size,
+        args.version,
+        args.raw,
+        load_catalog(args.catalog),
+        args.force,
+    )
 
 
 if __name__ == "__main__":

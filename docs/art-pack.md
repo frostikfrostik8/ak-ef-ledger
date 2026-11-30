@@ -125,8 +125,13 @@ design-references/Сайт/operators/<slug>/{icon,portrait,full}.png
 python tools/make_art_pack.py `
   --source "design-references/Сайт/operators" `
   --out "release/art-v1" `
-  --version 1
+  --version 1 `
+  --force
 ```
+
+`--force` is required when `--out` already exists and is not empty: the script
+would otherwise refuse to delete it. `--out` must not equal `--source` or be
+its parent.
 
 Add `--catalog <path-to-catalog.json>` if you have a catalog of extra
 operators: optional JSON (a list or `{"operators": [...]}`) with `slug`,
